@@ -14,7 +14,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| [NTUST Eats SRS v1.1](https://github.com/Lululu525/NtustEats/blob/5f608272f4efa1866ba8e7dd420f339508bd6083/docs/waterfall/SRS.md) | 本草稿所採用的需求、業務規則及需求追溯矩陣。 |
+| [NTUST Eats SRS v1.1](https://github.com/Lululu525/NtustEats/blob/65bd8a7a1c84d35fddb4a49f765a2b17939418fe/docs/waterfall/SRS.md) | 本草稿所採用的需求、業務規則及需求追溯矩陣。 |
 | [SRS 審查 PR #160](https://github.com/Lululu525/NtustEats/pull/160) | 記錄 v1.1 的修改內容及審查狀態。 |
 | [既有 PlantUML 原始碼](https://github.com/Lululu525/NtustEats/tree/5f608272f4efa1866ba8e7dd420f339508bd6083/docs/uml/src) | 提供系統元件、領域模型與既有流程。 |
 | [NTUST Eats 需求原型](https://lululu525.github.io/NtustEats/) | 參考顧客端、店家端與管理端的操作流程及畫面。 |
@@ -58,7 +58,7 @@ flowchart LR
 | 模組 | 職責與資料 |
 |---|---|
 | 身分與授權 | 校內師生走 SSO，校外訪客走手機簡訊驗證。店家權限限定自家資料，管理者按授權執行管理及餘額退回審核。 |
-| 菜單與促銷 | `Store`、`MenuItem`、`AddOnRule`、`Promotion`。伺服器於送單重查營業、售完、價格與加購資格。DAKA 依送出時間判斷，10:00 起停止，單筆至多一份且優惠互斥；同時符合多種時，設計採使用者擇一。 |
+| 菜單與促銷 | `Store`、`MenuItem`、`AddOnRule`、`Promotion`。伺服器於送單重查營業、售完、價格與加購資格。DAKA 依訂單送出時間判斷，10:00 起停止。分別檢查是否含美式或鮮奶茶，以及是否含熱壓土司；符合前者附贈自選口味厚片一份，符合後者附贈烏瓦紅茶一份。同時符合時兩種贈品均加入訂單，每種每筆最多一份。 |
 | 結帳與訂單 | `Cart`、`Order`、`OrderLine`、`PickupSlot`。每筆訂單記錄店家、時段、金額、QR token 及處理狀態；訂單明細保存成交時品名、價格與加購選擇。 |
 | 付款與儲值 | `Payment` 保存付款方法、外部交易識別碼、狀態及結果時間。`Wallet` 保存持有人與可用餘額。`WalletTransaction` 保存時間、類型、金額、交易後餘額及唯一交易識別碼。 |
 | 停權與餘額退回 | `Suspension` 保存停權期間與觸發紀錄。`BalanceReturnRequest` 保存申請金額、時間、審核狀態與處理交易。 |
@@ -130,7 +130,7 @@ erDiagram
 
 | 需求 | 對應設計 | 驗證方式 |
 |---|---|---|
-| FR-06、FR-09 | §3.1、§3.2 菜單重查及促銷 | 售完後結帳重查；測試 09:59、10:00、促銷互斥及單筆上限。 |
+| FR-06、FR-09 | §3.1、§3.2 菜單重查及促銷 | 售完後結帳重查；測試 09:59、10:00、各優惠單獨成立、兩種同享及同種類品項買多份仍只贈一份。 |
 | FR-11～14、NFR-02 | §3.2 分店拆單與時段交易 | 多店設定獨立付款；並行搶最後一個名額，驗證零超收及送單 API p95 ≤ 1.5 秒。 |
 | FR-15、FR-18 | §3.2 獨立付款狀態及取餐守衛 | 未付款、非可取餐或跨店核對均拒絕；符合條件後只完成一次取餐。 |
 | FR-16、FR-19、FR-29 | §3.2 取消、拒單、付款逾時及退款 | 測試成功、失敗、逾時、晚到款、重複回呼及原路退款。 |
