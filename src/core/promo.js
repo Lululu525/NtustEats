@@ -24,7 +24,7 @@ export function promosFor(promotions, lines, itemOf, at) {
       if (p.triggerMatch && p.triggerMatch.some((k) => it.name.includes(k))) n += l.qty;
       if (p.triggerPromoTag && it.promoTag === p.triggerPromoTag) n += l.qty;
     }
-    if (n > 0) out.push({ promo: p, count: n });
+    if (n > 0) out.push({ promo: p, count: 1 }); // 每種優惠每筆訂單限贈一份
   }
   return out;
 }

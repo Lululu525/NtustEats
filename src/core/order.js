@@ -57,6 +57,7 @@ export function verifyPickup(orders, storeId, input) {
   if (o.store !== storeId) return { ok: false, reason: 'OTHER_STORE', order: o };
   if (o.status === 'PICKED_UP') return { ok: false, reason: 'ALREADY_PICKED_UP', order: o };
   if (o.status !== 'READY') return { ok: false, reason: 'NOT_READY', order: o };
+  if (!o.payment || o.payment.status !== 'PAID') return { ok: false, reason: 'NOT_PAID', order: o };
   return { ok: true, order: o };
 }
 

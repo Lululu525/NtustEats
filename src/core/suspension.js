@@ -8,13 +8,19 @@
  * @returns {{suspendedUntil: Date|null, permanent: boolean, total: number}}
  */
 export function evaluateSuspension(noShows, now) {
-  const n = noShows.length;
+  const DAY = 86400000;
+  const list = [...noShows].sort((a, b) => a - b);
   let suspendedUntil = null;
-  if (n >= 2) {
-    suspendedUntil = new Date(now);
-    suspendedUntil.setDate(suspendedUntil.getDate() + 14);
+  let window = []; // 尚未觸發過停權的放鳥紀錄
+  for (const t of list) {
+    window = window.filter((x) => t - x < 30 * DAY);
+    window.push(t);
+    if (window.length >= 2) {
+      suspendedUntil = new Date(t.getTime() + 14 * DAY);
+      window = []; // 已觸發停權的紀錄不重複計入
+    }
   }
-  return { suspendedUntil, permanent: false, total: n };
+  return { suspendedUntil, permanent: list.length >= 6, total: list.length };
 }
 
 /** 帳號此刻是否不能線上點餐 */
