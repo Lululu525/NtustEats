@@ -7,6 +7,11 @@ export function createWallet(owner, balance = 0) {
   return { owner: owner.id, balance, tx: [], seen: new Set() };
 }
 
+/** 同一個交易識別碼只處理一次（NFR-09）；已處理過就回傳 DUPLICATE。 */
+function duplicateOf(w, txId) {
+  return w.seen.has(txId) ? { ok: false, reason: 'DUPLICATE', balance: w.balance } : null;
+}
+
 function record(w, type, amount, txId, at) {
   w.balance += amount;
   w.seen.add(txId);
@@ -30,7 +35,8 @@ export function applyTopup(w, r) {
  * @returns {{ok:boolean, balance:number, shortBy?:number, reason?:string}}
  */
 export function pay(w, { txId, amount, at }) {
-  if (w.seen.has(txId)) return { ok: false, reason: 'DUPLICATE', balance: w.balance };
+  const dup = duplicateOf(w, txId);
+  if (dup) return dup;
   if (w.balance < amount) return { ok: false, reason: 'INSUFFICIENT', balance: w.balance, shortBy: amount - w.balance };
   record(w, 'PAY', -amount, txId, at);
   return { ok: true, balance: w.balance };
@@ -38,7 +44,8 @@ export function pay(w, { txId, amount, at }) {
 
 /** FR-16／FR-19：退款回原校園儲值卡 */
 export function refund(w, { txId, amount, at }) {
-  if (w.seen.has(txId)) return { ok: false, reason: 'DUPLICATE', balance: w.balance };
+  const dup = duplicateOf(w, txId);
+  if (dup) return dup;
   record(w, 'REFUND', amount, txId, at);
   return { ok: true, balance: w.balance };
 }
@@ -48,7 +55,8 @@ export function refund(w, { txId, amount, at }) {
  */
 export function returnBalance(w, { txId, amount, at }, suspension) {
   if (!suspension || !suspension.permanent) return { ok: false, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
-  if (w.seen.has(txId)) return { ok: false, reason: 'DUPLICATE', balance: w.balance };
+  const dup = duplicateOf(w, txId);
+  if (dup) return dup;
   if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
   record(w, 'RETURN', -amount, txId, at);
   return { ok: true, balance: w.balance };
