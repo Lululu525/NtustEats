@@ -52,7 +52,8 @@ describe('CR-02 學號與身分證字號', () => {
     expect(validTwId('A123456788')).toBe(false);
     expect(validTwId('a123456789')).toBe(false);
     expect(validTwId('A12345678')).toBe(false);
-    expect(validTwId('B000000000')).toBe(false);
+    expect(validTwId('B000000000')).toBe(true); // B=11 → 1×1+1×9=10，檢查碼剛好成立（原型的虛構測試帳號）
+    expect(validTwId('B000000001')).toBe(false);
   });
 });
 
