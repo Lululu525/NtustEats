@@ -1,0 +1,42 @@
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 單元測試與覆蓋率（src/core）
+        run: npx vitest run --coverage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: reports/coverage
+
+  mutation:
+    if: github.event_name != 'pull_request'
+    needs: unit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 突變測試（Stryker）
+        run: npx stryker run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mutation
+          path: reports/mutation
