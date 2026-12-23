@@ -1,0 +1,56 @@
+@startuml
+!include _style.iuml
+title NTUST Eats — Sequence: 儲值卡付款及個人餘額退回（FR-25～27、FR-30）
+autonumber
+actor "校內帳戶持有人" as M
+actor "授權帳務人員" as F
+participant "PWA／帳務後台" as UI
+participant "REST API" as API
+database "PostgreSQL" as DB
+
+== 儲值卡付款（UC-15） ==
+M -> UI : 查本人餘額／交易紀錄
+UI -> API : GET /wallet；GET /wallet/transactions
+API -> DB : 驗證本人資源歸屬
+API --> UI : 可用餘額及交易紀錄
+M -> UI : 選擇校園儲值卡付款
+UI -> API : POST /checkout（CAMPUS_WALLET）
+API -> DB : 查驗本店啟用及使用者具資格\n重查時段與交易識別碼
+alt 合資格且交易尚未處理
+  API -> DB : BEGIN；鎖定 Wallet，檢查可用餘額
+  alt 餘額足夠且名額仍有效
+    API -> DB : 扣款一次、記錄付款、確認名額及訂單\nCOMMIT
+    API --> UI : 已付款且訂單成立
+  else 餘額不足或其他條件不符
+    API -> DB : ROLLBACK；不扣款、釋放暫留名額
+    API --> UI : 提示不足金額／可用其他方式或重新選時段
+  end
+else 不符資格或重複請求
+  API --> UI : 拒絕或回傳既有結果
+end
+
+== 永久停權者的個人餘額退回（FR-30） ==
+M -> UI : 申請退回剩餘餘額
+UI -> API : POST /wallet/balance-returns
+API -> DB : 驗證永久停權、帳戶持有人及申請金額
+alt 合資格
+  API -> DB : 建立申請（唯一 ID、時間、金額、待審核）
+  API --> UI : 顯示申請狀態
+  F -> UI : 審核及處理退回
+  UI -> API : PATCH /finance/balance-returns/{id}
+  API -> DB : 驗證 FinanceStaff；重查可用餘額
+  alt 合法、未重複處理且退回成功
+    API -> DB : 原子扣除退回金額、建立交易紀錄、更新狀態
+    API --> UI : 退回成功
+  else 拒絕、失敗或重複處理
+    API -> DB : 不重複扣除；記錄或維持既有結果
+    API --> UI : 顯示原因或既有結果
+  end
+else 不具申請資格或金額超過可用餘額
+  API --> UI : 拒絕申請
+end
+note over F,API
+  Admin（總務處）不能審核個人餘額退回。
+  此流程不是 CR-10 的店家營收撥款。
+end note
+@enduml

@@ -1,44 +1,96 @@
 @startuml
 !include _style.iuml
 left to right direction
-title NTUST Eats — Use Case Diagram
-actor "顧客\nCustomer" as V
-actor "校內師生\nMember\n(校內價)" as M
-actor "校外訪客\nVisitor\n(校外價)" as VI
+title NTUST Eats — Use Case Diagram（SRS v1.2 目標設計）
+actor "使用者\nCustomer" as V
+actor "校內師生\nMember（校內價）" as M
+actor "校外訪客\nVisitor（校外價）" as VI
 actor "店家人員\nVendorStaff" as S
-actor "管理者\nAdmin" as A
-actor "排程器\nScheduler" as T <<system>>
-actor "校園 SSO" as SSO <<external>>
+actor "總務處\nAdmin" as A
+actor "授權帳務人員\nFinanceStaff" as F
+actor "排程器" as T <<system>>
+actor "校務驗證服務" as REG <<external>>
+actor "簡訊驗證服務" as SMS <<external>>
+actor "第三方支付服務" as PAY <<external>>
+actor "授權儲值據點" as K <<external>>
 M -|> V
 VI -|> V
 rectangle "NTUST Eats" {
-  usecase "UC-01 登入／註冊" as UC1
-  usecase "UC-02 瀏覽菜單" as UC2
-  usecase "UC-03 組合麻辣燙" as UC3
-  usecase "UC-04 下單（跨店、選時段）" as UC4
-  usecase "UC-05 查看／取消訂單" as UC5
-  usecase "UC-06 取餐核對" as UC6
-  usecase "UC-07 維護菜單／售完" as UC7
-  usecase "UC-08 處理訂單佇列" as UC8
-  usecase "UC-09 設定時段容量與促銷" as UC9
-  usecase "UC-10 管理店家" as UC10
-  usecase "UC-11 報表／匯出" as UC11
-  usecase "UC-12 放鳥處理" as UC12
-  usecase "套用加購與促銷" as PROMO
+  package "點餐與身分" {
+    usecase "UC-01 登入／註冊" as UC1
+    usecase "校內身分驗證" as CAMPUS
+    usecase "訪客手機簡訊驗證" as OTP
+    usecase "UC-02 瀏覽菜單" as UC2
+    usecase "UC-03 組合麻辣燙" as UC3
+    usecase "UC-04 跨店下單、選時段" as UC4
+    usecase "選擇付款方式\n（現場／線上）" as CHOICE
+    usecase "套用加購與促銷" as PROMO
+    usecase "UC-05 查看／取消訂單" as UC5
+  }
+  package "店家與管理" {
+    usecase "UC-06 取餐核對\n（已付款且可取餐）" as UC6
+    usecase "UC-07 維護自家菜單／售完" as UC7
+    usecase "UC-08 處理訂單佇列" as UC8
+    usecase "UC-09 設定自家時段容量、\n備餐、促銷及付款方式" as UC9
+    usecase "UC-10 管理店家及人員" as UC10
+    usecase "UC-11 報表／CSV 匯出" as UC11
+    usecase "UC-12 放鳥判定" as UC12
+    usecase "更正自家放鳥" as CORRECT
+    usecase "重算有效放鳥與停權" as REEVAL
+    usecase "確認現場收款" as ONSITE
+  }
+  package "校園儲值帳戶" {
+    usecase "UC-13 實體／線上儲值" as UC13
+    usecase "UC-14 查詢本人餘額及紀錄" as UC14
+    usecase "UC-15 儲值卡付款" as UC15
+    usecase "UC-16 申請退回剩餘餘額\n（FR-30；編號建議）" as UC16
+    usecase "設定儲值據點／管道" as POINTS
+    usecase "審核及處理餘額退回" as RETURN
+  }
 }
+UC2 -[hidden]right- UC7
+UC7 -[hidden]right- UC14
 V --> UC1
+M --> CAMPUS
+VI --> OTP
+CAMPUS -|> UC1
+OTP -|> UC1
+CAMPUS -right- REG
+OTP -right- SMS
 V --> UC2
 V --> UC3
 V --> UC4
 V --> UC5
+UC3 ..> UC4 : <<extend>>\n選了麻辣燙
+UC4 ..> PROMO : <<include>>
+UC4 ..> CHOICE : <<include>>
 S --> UC6
+S --> ONSITE
 S --> UC7
 S --> UC8
 S --> UC9
 A --> UC10
 A --> UC11
 T --> UC12
-UC1 --> SSO
-UC4 ..> PROMO : <<include>>
-UC3 ..> UC4 : <<extend>>\n選了麻辣燙
+S --> CORRECT
+UC12 ..> REEVAL : <<include>>
+CORRECT ..> REEVAL : <<include>>
+M --> UC13
+M --> UC14
+M --> UC15
+M --> UC16
+UC15 ..> UC4 : <<extend>>\n選儲值卡
+UC4 -right- PAY : 線上付款
+UC13 -right- PAY : 線上儲值
+UC13 -right- K : 實體儲值
+F --> POINTS
+F --> RETURN
+note bottom of UC16
+  限永久停權的帳戶持有人
+  審核者為 FinanceStaff，不是 Admin
+end note
+note bottom of UC4
+  未完成訂單不單獨阻擋新訂單。
+  仍需符合停權、時段、付款等條件。
+end note
 @enduml

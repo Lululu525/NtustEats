@@ -1,36 +1,65 @@
 @startuml
 !include _style.iuml
-title NTUST Eats — Component / Context Diagram
+title NTUST Eats — Component / Context Diagram（目標架構）
 actor "師生／訪客" as U
 actor "店家人員" as SV
-actor "管理者" as AD
+actor "總務處" as AD
+actor "授權帳務人員" as F
 node "使用者裝置" {
-  [學生 PWA] as PWA
+  [使用者 PWA] as PWA
   [店家平板 Web] as VEN
   [管理後台 Web] as ADM
+  [帳務後台 Web] as FIN
 }
-node "雲端容器" {
-  [API Server (REST)] as API
-  [排程器\n放鳥判定] as JOB
+node "目標雲端容器" {
+  [REST API Server] as API
+  [身分驗證與授權] as AUTH
+  [菜單、結帳、訂單] as ORD
+  [付款、退款、儲值] as WAL
+  [管理與報表] as REP
+  [排程器\n付款逾時、放鳥判定] as JOB
   [通知模組] as NOTI
-  database "PostgreSQL\n菜單・訂單・時段" as DB
+  database "PostgreSQL\n訂單、時段、帳務、放鳥與稽核" as DB
 }
-cloud "外部系統" {
-  [校園 SSO (OIDC)] as SSO
-  [Web Push Service] as PUSH
-  [簡訊驗證碼] as SMS
+cloud "正式外部服務（待介接）" {
+  [校務身分驗證\n學號／教職員編號＋身分證字號] as REG
+  [一次性簡訊驗證碼] as SMS
+  [LINE Pay／線上儲值] as PAY
+  [Web Push] as PUSH
+  [Email] as MAIL
 }
+node "授權實體儲值據點" as K
 U --> PWA
 SV --> VEN
 AD --> ADM
+F --> FIN
 PWA --> API
 VEN --> API
 ADM --> API
-API --> DB
+FIN --> API
+K --> API : 唯一交易確認
+API --> AUTH
+API --> ORD
+API --> WAL
+API --> REP
+AUTH --> REG
+AUTH --> SMS
+AUTH --> DB : 工作階段與角色
+ORD --> WAL : 交易確認
+ORD --> DB
+WAL --> DB
+WAL --> PAY
+REP --> DB
 JOB --> DB
-API --> NOTI
-JOB --> NOTI
+JOB --> WAL : 逾時釋放／晚回呼退款
+ORD --> NOTI : 訂單狀態與更正
+JOB --> NOTI : 停權／逾時
 NOTI --> PUSH
-API --> SSO
-API --> SMS : 訪客註冊
+NOTI --> MAIL
+NOTI --> API : 站內通知
+note bottom of DB
+  正式設計：不保存原始身分證字號。
+  目前原型為前端 PWA 與 localStorage；
+  此圖不代表已完成後端及外部介接。
+end note
 @enduml

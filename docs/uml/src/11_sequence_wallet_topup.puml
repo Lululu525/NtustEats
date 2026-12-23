@@ -1,0 +1,48 @@
+@startuml
+!include _style.iuml
+title NTUST Eats — Sequence: 實體／線上校園儲值（UC-13；FR-24、FR-28）
+autonumber
+actor "校內帳戶持有人" as M
+actor "授權帳務人員" as F
+participant "PWA／帳務後台" as UI
+participant "REST API" as API
+participant "授權儲值據點" as K
+participant "線上儲值服務" as PAY
+database "PostgreSQL" as DB
+F -> UI : 設定授權據點及可用管道
+UI -> API : POST／PATCH /finance/topup-points
+API -> DB : 驗證 FinanceStaff 權限並保存設定
+M -> UI : 校園帳戶儲值（實體或線上）
+UI -> API : POST /wallet/topups
+API -> DB : 驗證身分、本人帳戶、非永久停權
+alt 具資格
+  API -> DB : 建立待確認交易與唯一識別碼
+  alt 實體儲值
+    M -> K : 依授權據點流程支付
+    K -> API : POST /wallet/topups/confirmations
+  else 線上儲值
+    API -> PAY : 發起儲值交易
+    PAY -> API : 可驗證交易結果（回呼）
+  end
+  API -> DB : 驗證結果、交易識別碼及處理狀態
+  alt 經驗證成功且未入帳
+    API -> DB : BEGIN；鎖定 Wallet\n增加餘額、寫 WalletTransaction\nCOMMIT
+    API --> UI : 更新餘額、交易時間及狀態
+  else 確認失敗／取消／逾時未確認
+    API -> DB : 僅記錄對應狀態，不增加餘額
+    API --> UI : 顯示交易狀態
+    opt 後續有效成功確認且尚未入帳
+      alt 實體儲值
+        K -> API : 晚到成功結果
+      else 線上儲值
+        PAY -> API : 晚到成功結果
+      end
+      API -> DB : 同一交易僅入帳一次（原子更新）
+    end
+  else 已處理／驗證無效
+    API --> UI : 不重複入帳；失敗或既有結果
+  end
+else 不符資格
+  API --> UI : 拒絕新儲值；餘額不變
+end
+@enduml

@@ -1,38 +1,92 @@
 @startuml
 !include _style.iuml
-title NTUST Eats — Sequence: 跨店結帳與取餐 (UC-04, UC-06, UC-08)
+title NTUST Eats — Sequence: 跨店結帳、付款與取餐（UC-04 / UC-06 / UC-08）
 autonumber
-actor 學生 as S
+actor 使用者 as U
 participant "PWA" as UI
-participant "API Server" as API
+participant "REST API" as API
 database "PostgreSQL" as DB
+participant "支付／儲值帳務服務" as PAY
 participant "通知模組" as N
 actor 店家 as V
-S -> UI : 購物車（麻辣燙 + DAKA）→ 結帳
-UI -> API : GET /slots?stores=mala,daka
-API --> UI : 各店可選時段（未滿、≥ 現在＋備餐時間）
-S -> UI : 麻辣燙 12:10、DAKA 12:10
-UI -> API : POST /checkout {lines, slots}
-API -> DB : 檢查停權、售完、價格身分
-loop 每家店
-  API -> DB : BEGIN; SELECT slot FOR UPDATE
-  alt booked < capacity
-    API -> DB : booked++；INSERT order (SUBMITTED)；套用加購／促銷
-    API -> DB : COMMIT
-  else 時段已滿
-    API -> DB : ROLLBACK
-    API --> UI : 409 該時段已滿，請改選
+
+U -> UI : 結帳（購物車可跨店）
+UI -> API : GET /stores/{id}/slots
+API -> DB : 查營業時間、備餐時間及可用容量
+API --> UI : 各店可選時段與可用付款方式
+U -> UI : 每店選時段、付款方式
+UI -> API : POST /checkout {lines, slots, methods}
+API -> DB : 驗證身分、停權、價格、售完及加購資格
+note right of API
+  既有未完成訂單不單獨阻擋結帳。
+  停權、售完、資格不符等仍拒絕。
+end note
+loop 每家店各自處理結帳結果
+  API -> DB : 鎖定時段並重新檢查容量
+  alt 時段已滿或驗證失敗
+    API -> DB : 回滾；不建立該店訂單
+    API --> UI : 提示原因，要求改選或修正
+  else 時段可用
+    alt 現場付款（現金／悠遊卡）
+      API -> DB : 原子占用名額；建立 SUBMITTED 訂單\nPayment = UNPAID
+      API --> UI : 訂單號碼、QR、金額及付款方法
+      API -> N : 通知該店新訂單
+    else 線上付款（LINE Pay／校園儲值卡）
+      API -> DB : 暫留名額（最多 5 分鐘）\n記錄 CONFIRMING
+      API -> PAY : LINE Pay：發起交易／驗證結果\n儲值卡：檢查餘額資格（唯一交易識別碼）
+      PAY --> API : 交易結果／之後回呼
+      alt 期限內已驗證成功
+        API -> DB : 核對尚有效名額；原子確認交易\n錢包扣款與交易紀錄（若適用）\n建立 SUBMITTED，Payment = PAID
+        API --> UI : 訂單號碼、QR、金額及付款方法
+        API -> N : 通知該店新訂單
+      else 確認失敗或取消
+        API -> DB : 釋放名額；記錄 FAILED／CANCELLED\n不建立正式訂單
+        API --> UI : 提示失敗／取消
+      else 結果逾時仍未確認
+        API -> DB : 5 分鐘後釋放名額\n記錄 PENDING_REVIEW，不成立訂單
+        API --> UI : 付款待處理；不送店家
+        opt 之後確認已扣款
+          PAY -> API : 已驗證成功的晚到結果
+          API -> PAY : 依原付款方式全額退款（一次）
+        end
+      end
+    end
   end
 end
-API --> UI : 201 [訂單 A102 麻辣燙, 訂單 B215 DAKA]
-API -> N : 通知店家新訂單
-N -> V : 平板出現新訂單
-V -> API : PATCH /orders/A102 ACCEPTED
-V -> API : PATCH /orders/A102 READY
-API -> N : 推播給學生
-N -> S : 「A102 可取餐」(≤ 10 秒)
-S -> V : 出示 QR Code / 報號碼
-V -> API : POST /pickups {token}
-API -> DB : status = PICKED_UP
-V -> S : 交付餐點、現場收款
+
+== 已正式成立的其中一筆訂單 ==
+N -> V : 待接單佇列（按取餐時段排序）
+alt 接單前使用者取消或本店拒單（附原因）
+  alt 使用者取消
+    U -> UI : 取消訂單
+    UI -> API : 提交取消請求
+  else 店家拒單
+    V -> API : 拒單（原因）
+  end
+  API -> DB : CANCELLED／REJECTED；釋放名額
+  opt 已完成線上付款
+    API -> PAY : 依原方式全額退款，紀錄結果
+  end
+  API -> N : 通知使用者
+else 店家接單
+  V -> API : PATCH /orders/{id}/status ACCEPTED
+  V -> API : PATCH /orders/{id}/status READY
+  API -> N : 若已授權，Web Push（10 秒內）
+  N --> U : 可取餐（未授權可看訂單頁）
+  U -> V : 出示 QR 或 4 碼訂單號碼
+  opt 現場付款且尚未付款
+    U -> V : 現金／悠遊卡付款
+    V -> API : POST /orders/{id}/onsite-payment
+    API -> DB : 本店確認收款；Payment = PAID
+  end
+  V -> API : POST /pickups {token 或訂單號碼}
+  API -> DB : 驗證本店訂單、READY 且 PAID
+  alt 符合條件
+    API -> DB : 原子更新為 PICKED_UP
+    API --> V : 核對成功（重試回既有結果）
+    V -> U : 交付餐點，店家完成訂單
+  else 條件不符
+    API --> V : 拒絕取餐、提示原因；不改狀態
+  end
+end
 @enduml

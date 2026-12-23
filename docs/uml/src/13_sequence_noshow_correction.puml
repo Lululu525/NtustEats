@@ -1,0 +1,37 @@
+@startuml
+!include _style.iuml
+title NTUST Eats — Sequence: 放鳥更正與停權重算（FR-20、FR-21）
+autonumber
+actor "本店店家" as V
+participant "店家平板" as UI
+participant "REST API" as API
+database "PostgreSQL" as DB
+participant "通知模組" as N
+actor "使用者" as U
+V -> UI : 更正本店放鳥，填入原因
+UI -> API : POST /orders/{id}/no-show-corrections
+API -> DB : 驗證角色、訂單歸屬、NO_SHOW、有有效事件
+alt 合法且尚未更正
+  API -> DB : BEGIN；鎖定訂單與有效事件
+  API -> DB : 原事件標記無效、保存更正人／時間／原因\n訂單回 READY
+  API -> DB : 依有效事件時間順序重算 30 天內 2 次／14 天\n及累積 6 次永久停權（已觸發事件不重用）
+  alt 重算及寫入成功
+    API -> DB : 更新停權與點餐／儲值權限、報表統計\nCOMMIT
+    API -> N : 通知更正和權限結果
+    N --> U : Email 或站內通知
+    API --> UI : 更正成功；回到可取餐
+  else 任一更新失敗
+    API -> DB : ROLLBACK；保持資料一致
+    API --> UI : 更正失敗
+  end
+else 同一事件已更正
+  API --> UI : 回傳既有結果，不重複扣減
+else 不屬於該店或狀態不符
+  API --> UI : 拒絕更正；不變更資料
+end
+note over API,DB
+  原更正事件保留，不被相同逾時排程重複標記。
+  如果本店再確認仍未取餐且符合條件，可建立新事件。
+  不因更正而直接調整錢包餘額。
+end note
+@enduml
