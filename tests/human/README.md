@@ -26,8 +26,8 @@ agent 測試的分數：`npm run coverage:agent`、`npm run mutation:agent`。
 | `promo.js` | FR-09 | `promo.human.test.js` | 陳庭瑜 | 3 |
 | `suspension.js` | FR-21 | `suspension.human.test.js` | 陳庭瑜 | 5 |
 | `wallet.js` | FR-24～FR-28、FR-30 | `wallet.human.test.js` | 陳庭瑜 | 7 |
-| `payment.js` | FR-14、FR-29、CR-06 | — | 【尚未撰寫】 | — |
-| `identity.js` | CR-02 | — | 【尚未撰寫】 | — |
-| `settlement.js` | CR-10 | — | 【尚未撰寫】 | — |
+| `payment.js` | FR-14、FR-29、CR-06 | `payment.human.test.js` | 陳庭瑜 | 9 |
+| `identity.js` | CR-02 | `identity.human.test.js` | 陳庭瑜 | 8 |
+| `settlement.js` | CR-10 | `settlement.human.test.js` | 陳庭瑜 | 5 |
 
-合計 6 個檔案、46 個測試。
+合計 9 個檔案、68 個測試，9 個核心模組皆有涵蓋。
