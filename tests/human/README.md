@@ -22,7 +22,7 @@ agent 測試的分數：`npm run coverage:agent`、`npm run mutation:agent`。
 |---|---|---|---|---|
 | `slots.js` | FR-12、FR-13 | `slots.human.test.js` | 陳庭瑜 | 8 |
 | `order.js` | FR-15、FR-16、FR-18～FR-20 | `order-flow.human.test.js` | 陳庭瑜 | 12 |
-| `order.js` | FR-20 | `order.human.test.js` | 劉佩諭（分支 `test/human-order`，待 PR） | 3 |
+| `order.js` | FR-20 | `order.human.test.js` | 劉佩諭 | 3 |
 | `pricing.js` | FR-07、FR-08、FR-11 | `pricing.human.test.js` | 陳庭瑜 | 11 |
 | `promo.js` | FR-09 | `promo.human.test.js` | 陳庭瑜 | 3 |
 | `suspension.js` | FR-21 | `suspension.human.test.js` | 陳庭瑜 | 5 |
@@ -31,4 +31,4 @@ agent 測試的分數：`npm run coverage:agent`、`npm run mutation:agent`。
 | `identity.js` | CR-02 | `identity.human.test.js` | 陳庭瑜 | 8 |
 | `settlement.js` | CR-10 | `settlement.human.test.js` | 陳庭瑜 | 5 |
 
-合計 9 個檔案、68 個測試，9 個核心模組皆有涵蓋。
+合計 10 個檔案、71 個測試（陳庭瑜 68、劉佩諭 3），9 個核心模組皆有涵蓋。
