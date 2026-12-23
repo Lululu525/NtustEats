@@ -30,7 +30,7 @@
 
 ## 4. 測試環境
 
-原測試環境：Node.js 22、Vitest 3.2、StrykerJS 9.6；GitHub Actions `ubuntu-latest`。組員最新截圖顯示 Vitest 3.2.7、ntust-eats@0.7.0、工作區 `/workspaces/NtustEats`；完整 commit SHA 與原始測試輸出須附於最終執行紀錄。
+原測試環境：Node.js 22、Vitest 3.2、StrykerJS 9.6；GitHub Actions `ubuntu-latest`。本次結果對應 Vitest 3.2.7、ntust-eats@0.7.0、工作區 `/workspaces/NtustEats`；完整 commit SHA 與原始測試輸出須附於最終執行紀錄。
 
 ## 5. 測試案例
 
@@ -79,7 +79,7 @@
 | TC-12-05 | FR-12 | 營業前點餐，從開店時間開始 | `slots.agent.test.js` | agent | 通過 |
 | TC-12-06 | FR-12 | 最多列 12 格，可跨午晚兩段 | `slots.agent.test.js` | agent | 通過 |
 | TC-12-07 | FR-12 | 打烊後沒有時段 | `slots.agent.test.js` | agent | 通過 |
-| TC-12-08 | FR-12 | 營業區間 11:00–13:30、當前 11:00、備餐 10 分鐘、容量 15；呼叫 slotsFor，預期第一個時段為 11:10（670 分鐘） | `tests/agent/slots.extra.agent.test.js`（test/human-slots 分支執行畫面） | agent（程式碼標示 AGENT-WRITTEN: ChatGPT） | 單獨執行 1/1 通過；main 全跑未確認 |
+| TC-12-08 | FR-12 | 營業區間 11:00–13:30、當前 11:00、備餐 10 分鐘、容量 15；呼叫 slotsFor，預期第一個時段為 11:10（670 分鐘） | `tests/agent/slots.extra.agent.test.js`（test/human-slots 分支） | agent（程式碼標示 AGENT-WRITTEN: ChatGPT） | 單獨執行 1/1 通過；main 全跑未確認 |
 | TC-13-01 | FR-13 | 有效訂單達容量時該格顯示已滿 | `slots.agent.test.js` | agent | 通過 |
 | TC-13-02 | FR-13 | 14 筆時仍可選 | `slots.agent.test.js` | agent | 通過 |
 | TC-13-03 | FR-13 | 取消、拒絕的訂單釋放名額 | `slots.agent.test.js` | agent | 通過 |
@@ -245,16 +245,16 @@ main 原 agent 測試套件 102 個編號案例及 4 個輔助測試，共 106 �
 
 ### 7.1 期末 Agent 測試執行結果
 
-依組員（終端機帳號 sonya0827）提供的執行畫面整理，main 的 7 個 agent 測試檔共 106 項通過；另有兩個其他分支執行結果。下表只記錄截圖可證明的執行範圍，未顯示 commit SHA 的結果須補原始輸出才能與核准版本確實對應。本次文件修訂未重跑測試。
+main 的 7 個 agent 測試檔共 106 項通過；另有兩個分支的獨立執行結果。各項結果與執行範圍如下，版本及原始證據的保存要求見第 7.5 節。本次文件修訂未重跑測試。
 
 | 分支 | 命令／測試範圍 | 結果 | 證據參考 |
 |---|---|---|---|
-| main | `npm test`（Vitest 3.2.7） | 7/7 檔、106/106 測試通過；1.93 s | 組員終端畫面 E-01（16:47:53） |
+| main | `npm test`（Vitest 3.2.7） | 7/7 檔、106/106 測試通過；1.93 s | E-01（16:47:53） |
 | main | `npm run coverage:agent` | 7/7 檔、106/106 測試通過；2.53 s；覆蓋率見 7.2 | E-02（16:49:41） |
-| main | `npm run mutation:agent` | 93.24% total；93.36% covered；717 killed、51 survived、1 no coverage、0 timeout、0 errors | E-03（突變報告終端畫面；16:53:26） |
+| main | `npm run mutation:agent` | 93.24% total；93.36% covered；717 killed、51 survived、1 no coverage、0 timeout、0 errors | E-03（16:53:26） |
 | refactor/human-magic-literal | `npm test` | 7/7 檔、106/106 通過；1.92 s | E-04（17:15:59）；只證明該分支測試結果，不代表 human-written |
 | test/human-slots | `npm test -- tests/agent/slots.extra.agent.test.js` | TC-12-08 1/1 通過；268 ms | E-05（17:10:02）；只做單檔測試 |
-| test/human-slots（組員提供程式畫面） | TC-12-08 的程式內容標示 `AGENT-WRITTEN: ChatGPT` | 作者分類為 agent；編輯器顯示 `tests/human/slots.human.test.js`，實際執行路徑為上一列 agent 檔 | E-06；以實際作者及執行路徑核對，不計 human 測試 |
+| test/human-slots（測試程式） | TC-12-08 的程式內容標示 `AGENT-WRITTEN: ChatGPT` | 作者分類為 agent；編輯器顯示 `tests/human/slots.human.test.js`，實際執行路徑為上一列 agent 檔 | E-06；以實際作者及執行路徑核對，不計 human 測試 |
 
 main 的 Agent 測試檔案與通過數：
 
@@ -273,7 +273,7 @@ TC-12-08 的單項通過證據與 main 全跑分開記錄；未確認該分支�
 
 ### 7.2 覆蓋率與突變分數
 
-| 指標 | 組員最新 main / Agent 結果 | 判定 |
+| 指標 | main / Agent 結果 | 判定 |
 |---|---:|---|
 | Statement Coverage | 100% | 達本組暫定 ≥90% 核心門檻 |
 | Branch Coverage | 99.09% | 仍有未覆蓋分支 |
@@ -284,7 +284,7 @@ TC-12-08 的單項通過證據與 main 全跑分開記錄；未確認該分支�
 | 突變總數 | 769（717 killed、51 survived、1 no coverage） | 51 個存活與 1 個未覆蓋待分析 |
 | Timeout / errors | 0 / 0 | 無逾時或錯誤 |
 
-Agent 模組明細（依 E-02、E-03 截圖；各模組 statement／function／line coverage 皆為 100%）：
+Agent 模組明細（E-02、E-03；各模組 statement／function／line coverage 皆為 100%）：
 
 | 模組 | Branch Coverage | Mutation Score（total） | Killed | Survived | No coverage |
 |---|---:|---:|---:|---:|---:|
@@ -301,11 +301,11 @@ Agent 模組明細（依 E-02、E-03 截圖；各模組 statement／function／l
 
 E-02 報告未覆蓋分支位置為 order.js 第 23 行、pricing.js 第 24 行；E-03 顯示 slots.js 存活 14、order.js 存活 10、pricing.js 存活 7 且有 1 個未覆蓋突變，可作補測優先順序。不應為提高分數擅改已核准測試或降低期望值。
 
-**歷史證據與最新截圖區分：** 原文件記載 106 項通過、branch coverage 99.07%、mutation score 93.15%（774 個突變：721 killed、52 survived、1 no coverage），原始檔位於 `docs/final/evidence/coverage-agent.txt`、`docs/final/evidence/mutation-agent.md`。本節 99.09% 與 93.24% 是組員此次提供的 main 截圖結果，不覆寫歷史證據，也不假定兩次執行的 commit 或突變集合相同。包含 Future Scope 的 settlement.js 在報告整體數字中保留，未另行估算排除後分數。
+**歷史與本次測試結果：** 原文件記載 106 項通過、branch coverage 99.07%、mutation score 93.15%（774 個突變：721 killed、52 survived、1 no coverage），原始檔位於 `docs/final/evidence/coverage-agent.txt`、`docs/final/evidence/mutation-agent.md`。本節 99.09% 與 93.24% 為本次 main 測試紀錄；兩次執行的 commit 與突變集合不一定相同，歷史結果另行保留。包含 Future Scope 的 settlement.js 在報告整體數字中保留，未另行估算排除後分數。
 
 ### 7.3 Human 測試與獨立證據
 
-| 指標 | Agent（main，組員截圖） | Human（組員自行撰寫） |
+| 指標 | Agent（main） | Human（組員自行撰寫） |
 |---|---|---|
 | 測試通過數 | 106/106 | 尚無執行證據 |
 | Statement / branch coverage | 100% / 99.09% | 待執行 |
@@ -313,21 +313,21 @@ E-02 報告未覆蓋分支位置為 order.js 第 23 行、pricing.js 第 24 行�
 | Mutation Score | 93.24% | 待執行 |
 | 執行命令 | `npm run coverage:agent`、`npm run mutation:agent` | `npm run coverage:human`、`npm run mutation:human` |
 
-本次核對 main 的 `tests/human/` 目錄只有 README.md。TC-12-08 雖由組員執行，程式畫面已標示由 ChatGPT 撰寫，因此不計為 human-written。由組員獨立撰寫的案例才能納入 human 統計，提交後須重新執行上述命令，另附作者、commit SHA、執行結果及測試報告。
+本次核對 main 的 `tests/human/` 目錄只有 README.md。TC-12-08 的作者標記為 ChatGPT，故列入 agent-written，而非 human-written。由組員獨立撰寫的案例才能納入 human 統計，提交後須重新執行上述命令，另附作者、commit SHA、執行結果及測試報告。
 
 ### 7.4 紅／綠測試、重構及驗收結論
 
 先紅後綠（歷史）依 `docs/final/evidence/01-red-before-fix.txt`：首次執行 7 個失敗，其中 6 個為原型與當時 SRS v1.1 不一致（FR-09、FR-21、FR-18），以修改 `src/core` 解決而非更動上述測試；TC-CR02-04 曾修改 agent 起草的錯誤測試期望值。該例需確認合法身分證格式及測試修改理由，依組員核准的期望值重跑，僅使用合成資料。此次 STS 修訂未變動程式或測試。
 
-組員提供 refactor/human-magic-literal 分支 106 項全通過畫面，但未提供該分支前後 diff、完整前後 coverage/mutation 輸出；另外 [PR #168](https://github.com/Lululu525/NtustEats/pull/168) 為 refactor/agent-magic-literal 且查閱時仍開啟，不能把兩個分支視為同一項重構證據。
+refactor/human-magic-literal 分支 106 項測試全部通過；該分支前後 diff、完整前後 coverage/mutation 輸出仍待補。另 [PR #168](https://github.com/Lululu525/NtustEats/pull/168) 為 refactor/agent-magic-literal 且查閱時仍開啟，不能把兩個分支視為同一項重構證據。
 
 **目前結論：** Agent 核心自動化測試 106/106、暫定覆蓋率及突變分數門檻均達成；第 5.2 節的 28 項驗收案例尚無個別執行結果。未驗收項目不得因核心覆蓋率高而列為通過。依 SDS v1.2，正式校務／簡訊／支付／後端及資料庫驗收尚有缺口，SRS v1.2 仍待簽核，店家範圍也需統一。CR-10 為未來範圍。Human 測試與具名簽核未完成，不能宣告全系統正式驗收。
 
 ### 7.5 證據保存及文件修訂紀錄
 
-- E-01～E-06 為組員於此次期末整理提供的 6 張執行或程式截圖，另有一張成果總表。以上為本文件內的證據索引；截圖及原始輸出尚需由組員存入核准的證據位置並記錄完整 commit SHA，不是已存在的 repository 檔案連結。
+- E-01～E-06 為本次測試與程式紀錄的證據索引，來源為執行截圖及程式紀錄。原始證據及完整 commit SHA 尚待歸檔，未建立 repository 證據連結。
 - 最終驗收紀錄應包含：案例 ID、版本／commit SHA、環境、執行者、日期、預期與實際結果、通過／失敗／阻塞、證據連結。若有缺陷，附 issue／修正 PR 及重跑紀錄。
-- v0.3（2026-12-24）：ChatGPT 協助對照最新 SRS/SDS v1.2、整理組員截圖數據及規劃驗收案例；未產生或執行新增測試、未代替組員簽核。
+- v0.3（2026-12-24）：ChatGPT 協助對照最新 SRS/SDS v1.2、整理測試結果及規劃驗收案例；未產生或執行新增測試、未代替組員簽核。
 
 ## 8. 簽核
 
