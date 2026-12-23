@@ -1,16 +1,64 @@
 @startuml
 !include _style.iuml
-title NTUST Eats — State Machine: Order
-[*] --> SUBMITTED : 送出 / 佔用時段名額
-SUBMITTED --> CANCELLED : 學生取消 / 釋放名額
-SUBMITTED --> REJECTED : 店家拒絕(原因) / 釋放名額、通知
-SUBMITTED --> ACCEPTED : 店家接單
-ACCEPTED --> READY : 製作完成 / 推播學生 (≤10 s)
-READY --> PICKED_UP : 掃碼或輸入號碼核對
-READY --> NO_SHOW : 排程器 [now > 時段結束 + 30 分]
-NO_SHOW : entry / 30 天內第 2 次 → 停權 14 天
-PICKED_UP --> [*]
-CANCELLED --> [*]
-REJECTED --> [*]
-NO_SHOW --> [*]
+title NTUST Eats — State Machine（訂單與付款獨立）
+hide empty description
+state "訂單處理狀態" as ORDER {
+  state "待接單\nSUBMITTED" as SUB
+  state "已接單\nACCEPTED" as ACC
+  state "可取餐\nREADY" as READY
+  state "已取餐\nPICKED_UP" as PICKED
+  state "已取消\nCANCELLED" as CANCEL
+  state "已拒絕\nREJECTED" as REJ
+  state "放鳥\nNO_SHOW" as NOSHOW
+  [*] --> SUB : 正式成立\n[現場付款或線上付款已確認]
+  SUB --> CANCEL : 訂單本人取消 / 釋放名額
+  SUB --> REJ : 本店拒絕（附原因）/ 釋放名額、通知
+  SUB --> ACC : 本店接單
+  ACC --> READY : 製作完成 / 通知（已授權 ≤10 秒）
+  READY --> PICKED : 店家掃碼或報號核對\n[本店 && 已付款]
+  READY --> NOSHOW : 排程判定 [時段結束滿30分鐘]
+  NOSHOW --> READY : 本店更正／有效紀錄失效、保留稽核、重算停權
+  note right of NOSHOW
+    30 天內有效放鳥達 2 次：停權 14 天。
+    累積有效放鳥達 6 次：永久停權。
+    更正後依有效紀錄重算、必要時解除。
+    同一逾時事件不得自動重複標記；
+    本店確認仍未取餐時才能建立新事件。
+  end note
+  PICKED --> [*]
+  CANCEL --> [*]
+  REJ --> [*]
+}
+state "付款狀態（不取代訂單狀態）" as PAYMENT {
+  state "選擇付款方式" as SELECT <<choice>>
+  state "未付款\nUNPAID" as UNPAID
+  state "付款確認中\nCONFIRMING" as CONFIRM
+  state "已付款\nPAID" as PAID
+  state "付款失敗\nFAILED" as FAILED
+  state "付款取消\nCANCELLED" as P_CANCEL
+  state "付款待處理\nPENDING_REVIEW" as REVIEW
+  [*] --> SELECT
+  SELECT --> UNPAID : 現場付款
+  SELECT --> CONFIRM : LINE Pay／儲值卡
+  UNPAID --> PAID : 店家手動確認收款
+  CONFIRM --> PAID : 5 分鐘內經驗證成功 / 正式成立
+  CONFIRM --> FAILED : 交易失敗 / 釋放名額
+  CONFIRM --> P_CANCEL : 交易取消 / 釋放名額
+  CONFIRM --> REVIEW : 5 分鐘結果未確認 / 釋放名額
+}
+state "退款狀態（獨立記錄）" as REFUND_FLOW {
+  state "未啟動退款" as NONE
+  state "退款處理中" as REFUND
+  state "退款成功" as R_OK
+  state "退款失敗" as R_FAIL
+  [*] --> NONE
+  NONE --> REFUND : 已線上付款且接單前取消／拒單\n或逾時後才驗證確認已扣款
+  REFUND --> R_OK : 原路全額退款成功
+  REFUND --> R_FAIL : 退款失敗／記錄結果
+}
+note bottom of PAYMENT
+  CONFIRMING 暫留時段最多 5 分鐘。
+  未通過驗證不得成立、入帳或扣款。
+  訂單取消／拒絕與退款結果分開保存。
+end note
 @enduml

@@ -1,7 +1,12 @@
 @startuml
 !include _style.iuml
-title NTUST Eats — Sequence: 儲值機儲值 → 點餐付款 → 撥款給店家 (CR-10)
+title NTUST Eats — CR-10 歷史撥款草圖（Future Scope；非 v1.2 驗收範圍）
 autonumber
+legend bottom
+  歷史變更請求草圖，保留原設計紀錄。
+  店家營收撥款已延後；圖中學生自行完成訂單等舊規則不適用於 SRS v1.2。
+  本版儲值與付款流程見 11、12 號圖。
+endlegend
 actor 學生 as S
 participant "校內儲值機" as K
 participant "NTUST Eats\n帳務模組" as A
