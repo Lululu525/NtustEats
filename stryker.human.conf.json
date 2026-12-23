@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "mutate": [
+    "src/core/**/*.js",
+    "!src/core/index.js"
+  ],
+  "reporters": [
+    "clear-text",
+    "progress",
+    "html",
+    "json"
+  ],
+  "htmlReporter": {
+    "fileName": "reports/mutation/human.html"
+  },
+  "jsonReporter": {
+    "fileName": "reports/mutation/human.json"
+  },
+  "vitest": {
+    "configFile": "vitest.human.config.js"
+  },
+  "concurrency": 2,
+  "thresholds": {
+    "high": 85,
+    "low": 70,
+    "break": null
+  }
+}
