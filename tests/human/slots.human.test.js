@@ -1,7 +1,7 @@
 // HUMAN-WRITTEN：陳庭瑜
 // 對應需求：FR-12、FR-13（slots.js）
 
-```javascript
+
 import { describe, it, expect } from 'vitest';
 import { slotsFor, bookedCount, reserveSlots, parseWindows, isOpen } from '../../src/core/slots.js';
 
@@ -73,4 +73,3 @@ describe('FR-13 時段容量', () => {
   });
 });
 
-```
