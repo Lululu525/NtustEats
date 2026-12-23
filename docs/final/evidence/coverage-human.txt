@@ -1,0 +1,30 @@
+
+> ntust-eats@0.7.0 coverage:human
+> vitest run tests/human --coverage --coverage.reportsDirectory=reports/coverage-human
+
+
+ RUN  v3.2.7 /workspaces/NtustEats
+      Coverage enabled with v8
+
+ ✓ tests/human/order.human.test.js (3 tests) 5ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  19:57:59
+   Duration  522ms (transform 39ms, setup 0ms, collect 36ms, tests 5ms, environment 0ms, prepare 98ms)
+
+ % Coverage report from v8
+---------------|---------|----------|---------|---------|-------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------|---------|----------|---------|---------|-------------------
+All files      |    6.91 |       20 |    9.09 |    6.91 |                   
+ identity.js   |       0 |        0 |       0 |       0 | 1-36              
+ order.js      |   45.16 |      100 |   33.33 |   45.16 | 23-39,46-62       
+ payment.js    |       0 |        0 |       0 |       0 | 1-30              
+ pricing.js    |       0 |        0 |       0 |       0 | 1-64              
+ promo.js      |       0 |        0 |       0 |       0 | 1-30              
+ settlement.js |       0 |        0 |       0 |       0 | 1-47              
+ slots.js      |       0 |        0 |       0 |       0 | 1-78              
+ suspension.js |       0 |        0 |       0 |       0 | 1-30              
+ wallet.js     |       0 |        0 |       0 |       0 | 1-63              
+---------------|---------|----------|---------|---------|-------------------
