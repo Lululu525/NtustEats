@@ -21,7 +21,8 @@ agent 測試的分數：`npm run coverage:agent`、`npm run mutation:agent`。
 | 模組 | 對應需求 | 測試檔 | 負責人 | 測試數 |
 |---|---|---|---|---|
 | `slots.js` | FR-12、FR-13 | `slots.human.test.js` | 陳庭瑜 | 8 |
-| `order.js` | FR-15、FR-16、FR-18～FR-20 | `order.human.test.js` | 陳庭瑜 | 12 |
+| `order.js` | FR-15、FR-16、FR-18～FR-20 | `order-flow.human.test.js` | 陳庭瑜 | 12 |
+| `order.js` | FR-20 | `order.human.test.js` | 劉佩諭（分支 `test/human-order`，待 PR） | 3 |
 | `pricing.js` | FR-07、FR-08、FR-11 | `pricing.human.test.js` | 陳庭瑜 | 11 |
 | `promo.js` | FR-09 | `promo.human.test.js` | 陳庭瑜 | 3 |
 | `suspension.js` | FR-21 | `suspension.human.test.js` | 陳庭瑜 | 5 |
