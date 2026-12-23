@@ -2,12 +2,12 @@
 
 | 項目 | 內容 |
 |---|---|
-| 文件版本 | v0.1 草稿（agent 起草，待審查簽核） |
+| 文件版本 | v0.2 草稿 |
 | 依據 | `docs/waterfall/SRS.md` v1.1、`docs/waterfall/SDS.md`、`docs/change-requests/CR-01`～`CR-11` |
 | 受測項目 | `src/core/`（核心商業邏輯模組） |
 | 測試框架 | Vitest 3（單元測試）、@vitest/coverage-v8（覆蓋率）、StrykerJS 9（突變測試） |
 | 執行方式 | `npm ci && npm test`；GitHub Actions `.github/workflows/test.yml` 在每個 PR 自動執行 |
-| 狀態 | 草稿。依期末規則需由具名組員審查簽核（第 8 節） |
+| 狀態 | 待審查（簽核見第 8 節） |
 
 > 本文件由 Claude Opus 5.5 起草：測試案例表由 `tests/agent/` 的測試名稱自動產生，每個測試名稱以 `TC-` 編號開頭並對應 SRS 需求編號。課程 Moodle 的 STS 範本若有不同欄位，請以範本為準調整格式。
 
@@ -25,7 +25,7 @@
 ## 3. 通過標準
 
 - 所有測試通過（CI 綠燈）才能 merge。
-- 核心模組 statements 覆蓋率 ≥ 90%、突變分數 ≥ 85%（`stryker.conf.json` 的 high 門檻）。
+- 本組暫定核心模組 statements 覆蓋率 ≥ 90%、突變分數 ≥ 85%（對照 `stryker.conf.json` 的 high 門檻）。此為本組暫定門檻，非教授指定值。
 
 ## 4. 測試環境
 
@@ -38,7 +38,7 @@ Node.js 22、Vitest 3.2、StrykerJS 9.6；GitHub Actions `ubuntu-latest`。
 | TC-CR02-01 | CR-02 | 學年度：8 月 1 日起算新學年 | `misc.agent.test.js` | agent | 通過 |
 | TC-CR02-02 | CR-02 | 解析學號：學制、入學年、系所、年級 | `misc.agent.test.js` | agent | 通過 |
 | TC-CR02-03 | CR-02 | 格式、學制、系所錯誤分別回報 | `misc.agent.test.js` | agent | 通過 |
-| TC-CR02-04 | CR-02 | 身分證字號檢查碼 | `misc.agent.test.js` | agent | 通過 |
+| TC-CR02-04 | CR-02 | 身分證字號檢查碼（僅檢查碼，非正式身分驗證） | `misc.agent.test.js` | agent | 原紀錄通過；期望值待確認 |
 | TC-CR10-01 | CR-10 | 已完成與放鳥轉待撥款；未完成的仍在學校代收；退款與已撥款不計 | `misc.agent.test.js` | agent | 通過 |
 | TC-CR10-02 | CR-10 | 撥款單：每店一張，扣手續費，訂單標記撥款單號 | `misc.agent.test.js` | agent | 通過 |
 | TC-CR10-03 | CR-10 | 手續費預設 0%，序號預設從 1 開始 | `misc.agent.test.js` | agent | 通過 |
@@ -79,8 +79,8 @@ Node.js 22、Vitest 3.2、StrykerJS 9.6；GitHub Actions `ubuntu-latest`。
 | TC-13-03 | FR-13 | 取消、拒絕的訂單釋放名額 | `slots.agent.test.js` | agent | 通過 |
 | TC-13-04 | FR-13 | 只計同店、同時段、同一天 | `slots.agent.test.js` | agent | 通過 |
 | TC-13-05 | FR-13 | 放鳥與已完成仍占名額 | `slots.agent.test.js` | agent | 通過 |
-| TC-13-06 | FR-13, NFR-02 | 兩人同時搶最後一個名額：只有一筆成立（NFR-02 零超收） | `slots.agent.test.js` | agent | 通過 |
-| TC-13-07 | FR-13 | 大量同時預約也不超收 | `slots.agent.test.js` | agent | 通過 |
+| TC-13-06 | FR-13, NFR-02 | 批次模擬兩筆預約爭最後一個名額：只有一筆成立 | `slots.agent.test.js` | agent | 原紀錄通過；真實併發待測 |
+| TC-13-07 | FR-13 | 多筆預約批次模擬不超收 | `slots.agent.test.js` | agent | 原紀錄通過；真實併發待測 |
 | TC-13-08 | FR-13 | 不同店各自計算容量 | `slots.agent.test.js` | agent | 通過 |
 | TC-14-01 | FR-14, CR-06 | CR-06：校內師生可用校園儲值卡或 LINE Pay；校外人士只能 LINE Pay | `misc.agent.test.js` | agent | 通過 |
 | TC-15-01 | FR-15 | 正常流程：待接單 → 已接單 → 可取餐 → 已完成 | `order.agent.test.js` | agent | 通過 |
@@ -138,13 +138,13 @@ Node.js 22、Vitest 3.2、StrykerJS 9.6；GitHub Actions `ubuntu-latest`。
 | TC-30-03 | FR-30 | 退回金額不能超過餘額、不能是 0 | `wallet.agent.test.js` | agent | 通過 |
 | TC-30-04 | FR-30 | 同一筆退回申請不重複處理 | `wallet.agent.test.js` | agent | 通過 |
 
-共 102 個測試案例，全部通過（另有 4 個時間工具的輔助測試未編 TC 號）。
+原 agent 測試紀錄為 102 個編號案例全部通過（另有 4 個時間工具輔助測試未編 TC 號，共 106 個測試）。本次文件修訂未重跑測試；此結果不等於所有需求已驗收。
 
 ## 6. 需求追溯（SRS → 測試案例）
 
 | 需求 | 測試案例 | 備註 |
 |---|---|---|
-| FR-01 | TC-01-01、TC-CR02-01、TC-CR02-02、TC-CR02-03、TC-CR02-04 | SRS v1.1 寫校園 SSO；實作依 CR-02 改為學號＋身分證字號（見 TC-CR02）。價格身分見 TC-01-01。 |
+| FR-01 | TC-01-01、TC-CR02-01、TC-CR02-02、TC-CR02-03、TC-CR02-04 | SRS v1.1 寫校園 SSO；CR-02 提議以學號＋身分證字號模擬，需求基準待確認。現有測試僅覆蓋本機邏輯，未驗證 SSO 或真實身分。 |
 | FR-02 | TC-02-01、TC-02-02 | SRS v1.1 寫手機簡訊驗證碼註冊；實作依 CR-06 改為校外人士免登入、付款時填手機。價格身分見 TC-02。 |
 | FR-03 | —（未自動化） | 管理介面（新增店家、營業時段），在原型畫面；尚無自動化測試。 |
 | FR-04 | —（未自動化） | 菜單瀏覽畫面；SRS 寫四家店，實作依 CR-09 為 17 家店。尚無自動化測試。 |
@@ -174,14 +174,14 @@ Node.js 22、Vitest 3.2、StrykerJS 9.6；GitHub Actions `ubuntu-latest`。
 | FR-28 | TC-28-01、TC-28-02 |  |
 | FR-30 | TC-30-01、TC-30-02、TC-30-03、TC-30-04 |  |
 | NFR-01 | —（未自動化） | 效能需伺服器與負載測試，原型沒有後端。 |
-| NFR-02 | TC-13-06 |  |
+| NFR-02 | TC-13-06 | 部分覆蓋：僅批次容量邏輯；真實併發、API p95 ≤ 1.5 秒皆待測。 |
 | NFR-03 | —（未自動化） | 可用率需部署監測。 |
 | NFR-04 | —（未自動化） | 需 5 人可用性測試。 |
 | NFR-05 | —（未自動化） | 需語系與對比度檢查。 |
 | NFR-06 | —（未自動化） | HTTPS 由 GitHub Pages 提供；QR token 長度未自動化測試。 |
 | NFR-07 | —（未自動化） | 資料最小化需檢查儲存內容。 |
 | NFR-08 | —（未自動化） | 可設定參數：見 refactoring.md S2（目前仍有寫死的數字）。 |
-| NFR-09 | TC-29-05 |  |
+| NFR-09 | TC-29-05 | 部分覆蓋：僅驗證旗標邏輯；外部簽章、資料庫原子性／回滾及權限尚未驗證。 |
 
 需求變更（尚未寫入 SRS v1.1）：
 
@@ -202,7 +202,15 @@ Node.js 22、Vitest 3.2、StrykerJS 9.6；GitHub Actions `ubuntu-latest`。
 | 突變分數 | 93.15%（774 個突變：721 killed、52 survived、1 no coverage） | `docs/final/evidence/mutation-agent.md` |
 | 組員測試（human） | 【待組員完成】 | `npm run coverage:human`、`npm run mutation:human` |
 
-先紅後綠：測試第一次執行時有 7 個失敗（`docs/final/evidence/01-red-before-fix.txt`），其中 6 個是原型與 SRS v1.1 不一致（FR-09、FR-21、FR-18），已修改 `src/core` 而不改測試；1 個是 agent 自己把測試寫錯（TC-CR02-04），修改測試並註明原因，待組員確認。
+先紅後綠：測試第一次執行時有 7 個失敗（`docs/final/evidence/01-red-before-fix.txt`），其中 6 個是原型與 SRS v1.1 不一致（FR-09、FR-21、FR-18），已修改 `src/core` 而不改測試；1 個是 agent 起草的 TC-CR02-04 期望值有誤，原 PR 曾修改測試。此項期望值及修改理由須確認，核准並鎖定測試基準後重跑、保存證據；本次文件修訂未改測試。
+
+### 7.1 驗收界線與待辦
+
+- FR-03～FR-06、FR-17、FR-22、FR-23 與 NFR-01、NFR-03～NFR-08 仍缺自動化驗證證據；不可計為完整覆蓋。
+- FR-01、FR-02、FR-13、FR-14、NFR-02、NFR-09 僅部分驗證；FR-09、FR-18、FR-21 的 core 修正仍須確認原型接線與端到端行為。
+- CR-02／CR-10 的需求基準及追溯編號仍待確認。CR-02 的格式與檢查碼不能替代正式身分驗證；合法國民身分證格式應依官方規格，由組員補齊測試並驗收（[政府資料標準](https://schema.gov.tw/lists/167)）。測試只用合成資料。
+- 組員獨立撰寫的 human 測試、分開的覆蓋率與突變結果、具名審查及簽核均待補。不可用 agent 結果代替。
+- 本版文件修訂未執行新增測試。
 
 ## 8. 簽核
 
