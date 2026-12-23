@@ -139,3 +139,82 @@ erDiagram
 | NFR-04、NFR-05 | §2 PWA 與 §3.2 結帳 | 5 人操作測試單店下單中位數 ≤ 60 秒；檢查繁中、英文及 WCAG 2.1 AA 對比。 |
 | NFR-06、NFR-07 | §3.4 傳輸、取餐憑據及資料最小化 | 檢查 HTTPS、QR token 隨機性、OWASP ASVS Level 1、權限、遮罩及保存規則。 |
 | NFR-08 | §3.1 管理端設定 | 透過設定調整容量、備餐時間、促銷規則及放鳥門檻，驗證無須修改程式碼。 |
+
+## 6. As-built 對照（Final Project 更新草稿，待審查）
+
+> 本節由 Claude Opus 5.5 起草，**不改動第 1～5 節的設計與設計理由**，只記錄「設計」與「實際做出來的」差在哪裡，供 Waterfall 組審查後決定要改設計還是改實作。依期末規則需由具名組員簽核（6.6）。
+
+### 6.1 實際架構
+
+| 設計（第 2 節） | 實際做出來的 | 差異原因 |
+|---|---|---|
+| PWA ＋ REST API ＋ PostgreSQL | 單一 HTML 的 PWA（`prototype/`），資料存在瀏覽器 localStorage，部署在 GitHub Pages；**沒有後端與資料庫** | 期中範圍到需求分析；原型用來給需求方試用 |
+| 商業規則由伺服器判斷 | 規則抽成 `src/core/`（純 JavaScript 模組，不碰畫面與儲存），由 Vitest 測試 | 讓規則可以單元測試，之後接後端時可直接搬到伺服器 |
+| 校園 SSO／簡訊驗證 | 學號（教職員編號）＋身分證字號的原型模擬；`identity.js` 僅檢查基本格式與檢查碼，無校務系統串接或真實身分驗證 | CR-02（待確認） |
+| 現場付款＋線上付款，店家設定付款方式 | **只有線上付款**：校內師生用校園儲值卡或 LINE Pay，校外人士只能 LINE Pay；LINE Pay 為模擬畫面 | CR-06 |
+| 取餐核對後「已取餐」 | 店家掃 QR Code 或輸入 4 碼號碼核對後「已完成」，學生不能自己完成 | CR-07、CR-11 |
+| 實體儲值據點 | 校內儲值機 K01、K02，付款由學校代收，總務處撥款給店家 | CR-10 |
+| 四家店 | 兩個餐廳 17 家店、734 品項（`data/menu.json`） | CR-09 |
+
+### 6.2 模組對照（第 3.1 節 → `src/core/`）
+
+| 設計模組 | 實作檔案 | 主要函式 | 測試 |
+|---|---|---|---|
+| 菜單與促銷 | `pricing.js`、`promo.js` | `priceOf`、`linePrice`、`canAttach`、`validateBowl`、`promosFor` | TC-01／02／07／08／09 |
+| 結帳與訂單 | `slots.js`、`pricing.js`、`order.js` | `slotsFor`、`bookedCount`、`reserveSlots`、`splitByStore`、`transition`、`verifyPickup` | TC-11～13、15、16、18、19 |
+| 付款與儲值 | `payment.js`、`wallet.js` | `decidePayment`、`allowedMethods`、`applyTopup`、`pay`、`refund` | TC-14、24～29 |
+| 停權與餘額退回 | `suspension.js`、`wallet.js` | `evaluateSuspension`、`canOrder`、`returnBalance` | TC-20、21、30 |
+| 身分與授權 | `identity.js` | `parseStudentNo`、`validTwId` | TC-CR02 |
+| 管理（帳務） | `settlement.js` | `fundsOf`、`runSettlement`、`reconcile` | TC-CR10 |
+
+### 6.3 狀態轉換（第 3.2 節表格的實作）
+
+`order.js` 的 `TRANSITIONS` 表：
+
+| 從 | 到 | 誰可以 |
+|---|---|---|
+| 待接單 SUBMITTED | 已接單 ACCEPTED／已拒絕 REJECTED（須選原因） | 店家 |
+| 待接單 SUBMITTED | 已取消 CANCELLED | 學生 |
+| 已接單 ACCEPTED | 可取餐 READY | 店家 |
+| 可取餐 READY | 已完成 PICKED_UP（只能經 `verifyPickup` 核對） | 店家 |
+| 可取餐 READY | 未取餐 NO_SHOW | 店家、系統排程 |
+| 未取餐 NO_SHOW | 可取餐 READY（CR-08 更正） | 店家 |
+
+取消或拒絕已付款訂單時回傳退款指示，依原付款方式退款；放鳥不退款。
+
+### 6.4 原型與 SRS v1.1 不一致、已在 core 修正的地方
+
+依原 PR 的測試紀錄，第一次執行時發現下列不一致；FR-09、FR-21、FR-18 對應的失敗案例以修改 `src/core` 解決，未更動這三項的測試。另有 TC-CR02-04 的 agent 測試期望值修改，須由組員審查（見 STS 第 7 節）。**`prototype/src/app.html` 尚未改接 `src/core`，故 core 層通過不等同線上原型或端到端驗收。**
+
+| 需求 | 原型行為 | SRS v1.1／core 行為 |
+|---|---|---|
+| FR-09 | 依杯數送厚片（3 杯送 3 份） | 每種優惠每筆訂單限送一份 |
+| FR-21 | 累計 2 次放鳥就停權 14 天，沒有永久停用 | 任意連續 30 天內 2 次停 14 天，已觸發的不重複計入；累積 6 次永久停用 |
+| FR-18 | 核對取餐時不檢查付款狀態 | 付款狀態不是「已付款」不能完成取餐 |
+
+### 6.5 第 4 節 SOUP 補充（測試工具，只在開發與 CI 使用）
+
+| 軟體 | 用途 | 版本與授權 |
+|---|---|---|
+| Vitest | 單元測試 | 3.2.7，MIT |
+| @vitest/coverage-v8 | 覆蓋率 | 3.2.7，MIT |
+| @stryker-mutator/core、@stryker-mutator/vitest-runner | 突變測試 | 9.6.1，Apache-2.0 |
+
+### 6.6 簽核
+
+| 角色 | 姓名 | 日期 | 簽核 |
+|---|---|---|---|
+| 設計負責人 | 【】 |  |  |
+| 審查者 | 【】 |  |  |
+
+### 6.7 期末驗收與基準決策
+
+| 項目 | 已有證據 | 驗收缺口 |
+|---|---|---|
+| FR-09、FR-18、FR-21 | 原 PR 的 core 修正及 agent 測試紀錄 | 確認 UI 是否使用同一核心邏輯；完成端到端操作與各狀態驗收 |
+| FR-01、FR-02／CR-02 | 本機身分與格式邏輯 | 確認模擬身分驗證與 SRS 正式基準；未接 SSO／簡訊或實際校務驗證 |
+| FR-13、NFR-02 | 批次名額容量模擬 | 真實併發請求、原子性及 API 延遲驗證 |
+| FR-14、NFR-09 | core 層付款規則及模擬驗證旗標 | 實際支付／簽章、權限、資料庫交易與回滾驗證 |
+| 正式後端與資料庫 | 第 2～3 節為設計目標 | 第 6.1 節揭示實作仍是前端原型；未建置項目不應列為完成 |
+
+若正式需求、CR 或部署範圍變更，應先更新 SRS 與追溯表，再確認 SDS、STS 的一致性。驗收證據依 STS 第 7 節。不含新增測試結果。

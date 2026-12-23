@@ -1,0 +1,24 @@
+{
+  "name": "ntust-eats",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "description": "NTUST Eats 台科學餐 — 核心商業邏輯模組與測試",
+  "scripts": {
+    "test": "vitest run",
+    "test:agent": "vitest run tests/agent",
+    "test:human": "vitest run tests/human",
+    "coverage": "vitest run --coverage",
+    "coverage:agent": "vitest run tests/agent --coverage --coverage.reportsDirectory=reports/coverage-agent",
+    "coverage:human": "vitest run tests/human --coverage --coverage.reportsDirectory=reports/coverage-human",
+    "mutation": "stryker run",
+    "mutation:agent": "stryker run stryker.agent.conf.json",
+    "mutation:human": "stryker run stryker.human.conf.json"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "^9.6.1",
+    "@stryker-mutator/vitest-runner": "^9.6.1",
+    "@vitest/coverage-v8": "^3.2.7",
+    "vitest": "^3.2.7"
+  }
+}
