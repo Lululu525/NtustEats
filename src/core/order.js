@@ -61,7 +61,10 @@ export function verifyPickup(orders, storeId, input) {
   return { ok: true, order: o };
 }
 
+const PICKUP_SLOT_MINUTES = 10;
+const NO_SHOW_GRACE_MINUTES = 30;
+
 /** FR-20：可取餐的訂單在取餐時段結束 30 分鐘後仍未取，應標記為放鳥 */
 export function isNoShowDue(order, nowMin) {
-  return order.status === 'READY' && nowMin > order.slot + 10 + 30;
+  return order.status === 'READY' && nowMin > order.slot + PICKUP_SLOT_MINUTES + NO_SHOW_GRACE_MINUTES;
 }
