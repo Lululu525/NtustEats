@@ -2,7 +2,7 @@
 
 | 項目 | 內容 |
 |---|---|
-| 文件版本 | v0.3 期末審查稿 |
+| 文件版本 | v0.4（v0.3 期末審查稿＋7.6 節 12/24 main 重跑結果） |
 | 依據 | `docs/waterfall/SRS.md` v1.2（待簽核）、`docs/waterfall/SDS.md` v1.2、`docs/change-requests/CR-01`～`CR-11` |
 | 受測項目 | `src/core/` 核心商業邏輯；另規劃原型介面、整合與正式環境驗收 |
 | 測試框架 | Vitest 3（單元測試）、@vitest/coverage-v8（覆蓋率）、StrykerJS 9（突變測試） |
@@ -305,6 +305,8 @@ E-02 報告未覆蓋分支位置為 order.js 第 23 行、pricing.js 第 24 行�
 
 ### 7.3 Human 測試與獨立證據
 
+> 本節為 v0.3 撰寫時的狀態。human 測試已於 12/24 合併（#172、#173），最新結果見 **7.6 節**。
+
 | 指標 | Agent（main） | Human（組員自行撰寫） |
 |---|---|---|
 | 測試通過數 | 106/106 | 尚無執行證據 |
@@ -328,6 +330,27 @@ refactor/human-magic-literal 分支 106 項測試全部通過；該分支前後 
 - E-01～E-06 為本次測試與程式紀錄的證據索引，來源為執行截圖及程式紀錄。原始證據及完整 commit SHA 尚待歸檔，未建立 repository 證據連結。
 - 最終驗收紀錄應包含：案例 ID、版本／commit SHA、環境、執行者、日期、預期與實際結果、通過／失敗／阻塞、證據連結。若有缺陷，附 issue／修正 PR 及重跑紀錄。
 - v0.3（2026-12-24）：ChatGPT 協助對照最新 SRS/SDS v1.2、整理測試結果及規劃驗收案例；未產生或執行新增測試、未代替組員簽核。
+- v0.4（2026-12-24）：agent（Claude）在 main `052ba23` 重跑測試、覆蓋率與突變測試，新增 7.6 節與 `final-1224-*.txt` 證據檔；其餘內容未修改。需由測試負責人確認是否重新簽核。
+
+### 7.6 12/24 main 重跑結果（v0.4 新增）
+
+在 main `052ba23`（已含 #168、#170～#175）於 2026-12-24 重新執行全部命令，環境時區 Asia/Taipei（與 CI 設定相同）。原始輸出存於 `docs/final/evidence/final-1224-*.txt`。
+
+| 指標 | Agent（`tests/agent/`） | Human（`tests/human/`） | 全部 |
+|---|---:|---:|---:|
+| 測試檔／測試數 | 8 檔／111 | 10 檔／71 | 18 檔／182 |
+| 通過 | 111/111 | 71/71 | 182/182 |
+| Statement coverage | 100% | 99.03% | 100% |
+| Branch coverage | 99.56% | 96.55% | 99.58% |
+| Mutation score（total） | 94.72% | 90.34% | 96.78% |
+| killed／survived／no coverage | 735／41／0 | 701／64／11 | 751／25／0 |
+| 證據檔 | `final-1224-coverage-agent.txt`、`final-1224-mutation-agent.txt` | `final-1224-coverage-human.txt`、`final-1224-mutation-human.txt` | `final-1224-test.txt`、`final-1224-coverage-all.txt`、`final-1224-mutation-all.txt` |
+
+- **作者**：human 測試由陳庭瑜（9 檔、68 項，#172）與劉佩諭（`order.human.test.js`，3 項，#173）親手撰寫；agent 測試含原本 106 項與 Antigravity 產生的選單 E2E 5 項（`menu-e2e.agent.test.js`）。
+- **與 7.1／7.2 的差異**：agent 由 106 項增為 111 項（加入選單 E2E），突變分數 93.24% → 94.72%。#175 修改 `promo.js` 後突變總數由 769 增為 776。
+- **各模組突變分數（agent／human）**：identity 90.32／88.71、order 93.94／92.12、payment 97.26／97.26、pricing 93.46／87.85、promo 95.56／93.33、settlement 96.15／98.72、slots 96.64／74.79、suspension 89.74／94.87、wallet 96.59／95.45。human 在 slots.js 最弱；suspension.js、settlement.js 高於 agent。
+- **判定**：兩組皆達本組暫定門檻（statements ≥ 90%、mutation ≥ 85%）。CI（GitHub Actions `unit`、`mutation`）於 #175 合併後皆為綠燈。
+- 本節只更新自動化核心測試的結果；第 5.2 節 28 項驗收案例的狀態不變。
 
 ## 8. 簽核
 
