@@ -1,0 +1,4253 @@
+
+> ntust-eats@0.7.0 mutation:human
+> stryker run stryker.human.conf.json
+
+[32m19:58:10 (54871) INFO ProjectReader[39m Found 9 of 146 file(s) to be mutated.
+[32m19:58:10 (54871) INFO Instrumenter[39m Instrumented 9 source file(s) with 769 mutant(s)
+[33m19:58:10 (54871) WARN DisableTypeChecksPreprocessor[39m Unable to disable type checking for file "/workspaces/NtustEats/prototype/src/app.html". Shouldn't type checking be disabled for this file? Consider configuring a more restrictive "disableTypeChecks" settings (or turn it completely off with `false`) SyntaxError: /workspaces/NtustEats/prototype/src/app.html: Unexpected token (2:25)
+
+  1 |
+> 2 | const MENU = /*__MENU__*/;
+    |                          ^
+  3 | const LOGO='__LOGO_DATA__', EMBLEM_W='__EMBLEM_WHITE_DATA__';
+  4 |
+  5 | /* ================= state & storage ================= */
+    at constructor (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:369:19)
+    at V8IntrinsicMixin.raise (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:3450:19)
+    at V8IntrinsicMixin.unexpected (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:3470:16)
+    at V8IntrinsicMixin.parseExprAtom (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:8465:22)
+    at V8IntrinsicMixin.parseExprAtom (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:7568:20)
+    at V8IntrinsicMixin.parseExprAtom (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:14771:45)
+    at V8IntrinsicMixin.parseExprSubscripts (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:8087:23)
+    at V8IntrinsicMixin.parseUpdate (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:8072:21)
+    at V8IntrinsicMixin.parseMaybeUnary (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:8052:23)
+    at V8IntrinsicMixin.parseMaybeUnaryOrPrivate (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:7889:61)
+    at V8IntrinsicMixin.parseExprOps (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:7894:23)
+    at V8IntrinsicMixin.parseMaybeConditional (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:7871:23)
+    at V8IntrinsicMixin.parseMaybeAssign (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:7819:21)
+    at /workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:7783:39
+    at V8IntrinsicMixin.allowInAnd (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:9450:16)
+    at V8IntrinsicMixin.parseMaybeAssignAllowIn (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:7783:17)
+    at V8IntrinsicMixin.parseVar (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:10444:91)
+    at V8IntrinsicMixin.parseVarStatement (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:10289:10)
+    at V8IntrinsicMixin.parseStatementContent (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:9898:23)
+    at V8IntrinsicMixin.parseStatementLike (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:9813:17)
+    at V8IntrinsicMixin.parseModuleItem (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:9790:17)
+    at V8IntrinsicMixin.parseBlockOrModuleBlockBody (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:10376:36)
+    at V8IntrinsicMixin.parseBlockBody (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:10369:10)
+    at V8IntrinsicMixin.parseProgram (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:9652:10)
+    at V8IntrinsicMixin.parseTopLevel (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:9642:25)
+    at V8IntrinsicMixin.parse (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:14933:25)
+    at parse (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:14967:38)
+    at parser (/workspaces/NtustEats/node_modules/@babel/core/lib/parser/index.js:41:34)
+    at parser.next (<anonymous>)
+    at parse (/workspaces/NtustEats/node_modules/@babel/core/lib/parse.js:25:37)
+    at parse.next (<anonymous>)
+    at step (/workspaces/NtustEats/node_modules/gensync/index.js:261:32)
+    at /workspaces/NtustEats/node_modules/gensync/index.js:273:13
+    at async.call.result.err.err (/workspaces/NtustEats/node_modules/gensync/index.js:223:11) {
+  code: 'BABEL_PARSE_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 2, column: 25, index: 26 },
+  pos: 26,
+  syntaxPlugin: undefined
+}
+[33m19:58:11 (54871) WARN DisableTypeChecksPreprocessor[39m (disable "warnings.preprocessorErrors" to ignore this warning
+[32m19:58:11 (54871) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
+[32m19:58:11 (54871) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m19:58:12 (54871) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m19:58:13 (54871) INFO DryRunExecutor[39m Initial test run succeeded. Ran 3 tests in 0 seconds (net 2.016328999999814 ms, overhead 369.9836710000002 ms).
+[33m19:58:13 (54871) WARN MutantTestPlanner[39m Detected 24 static mutants (3% of total) that are estimated to take 68% of the time running the tests!
+  You might want to enable "ignoreStatic" to ignore these static mutants for your next run. 
+  For more information about static mutants visit: https://stryker-mutator.io/docs/mutation-testing-elements/static-mutants
+  (disable "warnings.slow" to ignore this warning)
+
+All tests/order.human.test.js
+  ✓ TC-20-H01 FR-20 尚未超過放鳥時間 (killed 6)
+  ✓ TC-20-H02 FR-20 已經超過放鳥寬限時間，餐點為 READY (killed 3)
+  ✓ TC-20-H03 FR-20 已經超過寬限時間，但餐點尚未 READY (killed 1)
+
+[NoCoverage] ObjectLiteral
+src/core/identity.js:4:22
+-   export const LEVEL = { B: '大學部', M: '碩士班', D: '博士班' };
++   export const LEVEL = {};
+
+[NoCoverage] StringLiteral
+src/core/identity.js:4:27
+-   export const LEVEL = { B: '大學部', M: '碩士班', D: '博士班' };
++   export const LEVEL = { B: "", M: '碩士班', D: '博士班' };
+
+[NoCoverage] StringLiteral
+src/core/identity.js:4:37
+-   export const LEVEL = { B: '大學部', M: '碩士班', D: '博士班' };
++   export const LEVEL = { B: '大學部', M: "", D: '博士班' };
+
+[NoCoverage] StringLiteral
+src/core/identity.js:4:47
+-   export const LEVEL = { B: '大學部', M: '碩士班', D: '博士班' };
++   export const LEVEL = { B: '大學部', M: '碩士班', D: "" };
+
+[NoCoverage] BlockStatement
+src/core/identity.js:7:29
+-   export function acadYear(d) {
+-     const y = d.getFullYear() - 1911;
+-     return d.getMonth() >= 7 ? y : y - 1;
+-   }
++   export function acadYear(d) {}
+
+[NoCoverage] ArithmeticOperator
+src/core/identity.js:8:13
+-     const y = d.getFullYear() - 1911;
++     const y = d.getFullYear() + 1911;
+
+[NoCoverage] ConditionalExpression
+src/core/identity.js:9:10
+-     return d.getMonth() >= 7 ? y : y - 1;
++     return true ? y : y - 1;
+
+[NoCoverage] ConditionalExpression
+src/core/identity.js:9:10
+-     return d.getMonth() >= 7 ? y : y - 1;
++     return false ? y : y - 1;
+
+[NoCoverage] EqualityOperator
+src/core/identity.js:9:10
+-     return d.getMonth() >= 7 ? y : y - 1;
++     return d.getMonth() > 7 ? y : y - 1;
+
+[NoCoverage] EqualityOperator
+src/core/identity.js:9:10
+-     return d.getMonth() >= 7 ? y : y - 1;
++     return d.getMonth() < 7 ? y : y - 1;
+
+[NoCoverage] ArithmeticOperator
+src/core/identity.js:9:34
+-     return d.getMonth() >= 7 ? y : y - 1;
++     return d.getMonth() >= 7 ? y : y + 1;
+
+[NoCoverage] BlockStatement
+src/core/identity.js:18:50
+-   export function parseStudentNo(no, depts, today) {
+-     if (!/^[A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
+-     const level = no[0];
+-     if (!LEVEL[level]) return { err: 'LEVEL' };
+-     const entry = parseInt(no.slice(1, 4), 10);
+-     const code = no.slice(4, 6);
+-     if (!depts[code]) return { err: 'DEPT' };
+-     const grade = acadYear(today) - entry + 1;
+-     return { level, entry, code, dept: depts[code], grade };
+-   }
++   export function parseStudentNo(no, depts, today) {}
+
+[NoCoverage] BooleanLiteral
+src/core/identity.js:19:7
+-     if (!/^[A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
++     if (/^[A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
+
+[NoCoverage] ConditionalExpression
+src/core/identity.js:19:7
+-     if (!/^[A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
++     if (true) return { err: 'FORMAT' };
+
+[NoCoverage] ConditionalExpression
+src/core/identity.js:19:7
+-     if (!/^[A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
++     if (false) return { err: 'FORMAT' };
+
+[NoCoverage] Regex
+src/core/identity.js:19:8
+-     if (!/^[A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
++     if (!/[A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
+
+[NoCoverage] Regex
+src/core/identity.js:19:8
+-     if (!/^[A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
++     if (!/^[A-Z]\d{8}/.test(no)) return { err: 'FORMAT' };
+
+[NoCoverage] Regex
+src/core/identity.js:19:8
+-     if (!/^[A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
++     if (!/^[^A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
+
+[NoCoverage] Regex
+src/core/identity.js:19:8
+-     if (!/^[A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
++     if (!/^[A-Z]\d$/.test(no)) return { err: 'FORMAT' };
+
+[NoCoverage] Regex
+src/core/identity.js:19:8
+-     if (!/^[A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
++     if (!/^[A-Z]\D{8}$/.test(no)) return { err: 'FORMAT' };
+
+[NoCoverage] ObjectLiteral
+src/core/identity.js:19:40
+-     if (!/^[A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
++     if (!/^[A-Z]\d{8}$/.test(no)) return {};
+
+[NoCoverage] StringLiteral
+src/core/identity.js:19:47
+-     if (!/^[A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
++     if (!/^[A-Z]\d{8}$/.test(no)) return { err: "" };
+
+[NoCoverage] BooleanLiteral
+src/core/identity.js:21:7
+-     if (!LEVEL[level]) return { err: 'LEVEL' };
++     if (LEVEL[level]) return { err: 'LEVEL' };
+
+[NoCoverage] ConditionalExpression
+src/core/identity.js:21:7
+-     if (!LEVEL[level]) return { err: 'LEVEL' };
++     if (true) return { err: 'LEVEL' };
+
+[NoCoverage] ConditionalExpression
+src/core/identity.js:21:7
+-     if (!LEVEL[level]) return { err: 'LEVEL' };
++     if (false) return { err: 'LEVEL' };
+
+[NoCoverage] ObjectLiteral
+src/core/identity.js:21:29
+-     if (!LEVEL[level]) return { err: 'LEVEL' };
++     if (!LEVEL[level]) return {};
+
+[NoCoverage] StringLiteral
+src/core/identity.js:21:36
+-     if (!LEVEL[level]) return { err: 'LEVEL' };
++     if (!LEVEL[level]) return { err: "" };
+
+[NoCoverage] MethodExpression
+src/core/identity.js:22:26
+-     const entry = parseInt(no.slice(1, 4), 10);
++     const entry = parseInt(no, 10);
+
+[NoCoverage] MethodExpression
+src/core/identity.js:23:16
+-     const code = no.slice(4, 6);
++     const code = no;
+
+[NoCoverage] BooleanLiteral
+src/core/identity.js:24:7
+-     if (!depts[code]) return { err: 'DEPT' };
++     if (depts[code]) return { err: 'DEPT' };
+
+[NoCoverage] ConditionalExpression
+src/core/identity.js:24:7
+-     if (!depts[code]) return { err: 'DEPT' };
++     if (true) return { err: 'DEPT' };
+
+[NoCoverage] ConditionalExpression
+src/core/identity.js:24:7
+-     if (!depts[code]) return { err: 'DEPT' };
++     if (false) return { err: 'DEPT' };
+
+[NoCoverage] ObjectLiteral
+src/core/identity.js:24:28
+-     if (!depts[code]) return { err: 'DEPT' };
++     if (!depts[code]) return {};
+
+[NoCoverage] StringLiteral
+src/core/identity.js:24:35
+-     if (!depts[code]) return { err: 'DEPT' };
++     if (!depts[code]) return { err: "" };
+
+[NoCoverage] ArithmeticOperator
+src/core/identity.js:25:17
+-     const grade = acadYear(today) - entry + 1;
++     const grade = acadYear(today) - entry - 1;
+
+[NoCoverage] ArithmeticOperator
+src/core/identity.js:25:17
+-     const grade = acadYear(today) - entry + 1;
++     const grade = acadYear(today) + entry + 1;
+
+[NoCoverage] ObjectLiteral
+src/core/identity.js:26:10
+-     return { level, entry, code, dept: depts[code], grade };
++     return {};
+
+[NoCoverage] BlockStatement
+src/core/identity.js:30:31
+-   export function validTwId(id) {
+-     if (!/^[A-Z]\d{9}$/.test(id)) return false;
+-     const L = 'ABCDEFGHJKLMNPQRSTUVXYWZIO'.indexOf(id[0]) + 10;
+-     const d = [Math.floor(L / 10), L % 10, ...id.slice(1).split('').map(Number)];
+-     const w = [1, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1];
+-     return d.reduce((a, x, i) => a + x * w[i], 0) % 10 === 0;
+-   }
++   export function validTwId(id) {}
+
+[NoCoverage] BooleanLiteral
+src/core/identity.js:31:7
+-     if (!/^[A-Z]\d{9}$/.test(id)) return false;
++     if (/^[A-Z]\d{9}$/.test(id)) return false;
+
+[NoCoverage] ConditionalExpression
+src/core/identity.js:31:7
+-     if (!/^[A-Z]\d{9}$/.test(id)) return false;
++     if (true) return false;
+
+[NoCoverage] ConditionalExpression
+src/core/identity.js:31:7
+-     if (!/^[A-Z]\d{9}$/.test(id)) return false;
++     if (false) return false;
+
+[NoCoverage] Regex
+src/core/identity.js:31:8
+-     if (!/^[A-Z]\d{9}$/.test(id)) return false;
++     if (!/[A-Z]\d{9}$/.test(id)) return false;
+
+[NoCoverage] Regex
+src/core/identity.js:31:8
+-     if (!/^[A-Z]\d{9}$/.test(id)) return false;
++     if (!/^[A-Z]\d{9}/.test(id)) return false;
+
+[NoCoverage] Regex
+src/core/identity.js:31:8
+-     if (!/^[A-Z]\d{9}$/.test(id)) return false;
++     if (!/^[^A-Z]\d{9}$/.test(id)) return false;
+
+[NoCoverage] Regex
+src/core/identity.js:31:8
+-     if (!/^[A-Z]\d{9}$/.test(id)) return false;
++     if (!/^[A-Z]\d$/.test(id)) return false;
+
+[NoCoverage] Regex
+src/core/identity.js:31:8
+-     if (!/^[A-Z]\d{9}$/.test(id)) return false;
++     if (!/^[A-Z]\D{9}$/.test(id)) return false;
+
+[NoCoverage] BooleanLiteral
+src/core/identity.js:31:40
+-     if (!/^[A-Z]\d{9}$/.test(id)) return false;
++     if (!/^[A-Z]\d{9}$/.test(id)) return true;
+
+[NoCoverage] ArithmeticOperator
+src/core/identity.js:32:13
+-     const L = 'ABCDEFGHJKLMNPQRSTUVXYWZIO'.indexOf(id[0]) + 10;
++     const L = 'ABCDEFGHJKLMNPQRSTUVXYWZIO'.indexOf(id[0]) - 10;
+
+[NoCoverage] StringLiteral
+src/core/identity.js:32:13
+-     const L = 'ABCDEFGHJKLMNPQRSTUVXYWZIO'.indexOf(id[0]) + 10;
++     const L = "".indexOf(id[0]) + 10;
+
+[NoCoverage] ArrayDeclaration
+src/core/identity.js:33:13
+-     const d = [Math.floor(L / 10), L % 10, ...id.slice(1).split('').map(Number)];
++     const d = [];
+
+[NoCoverage] ArithmeticOperator
+src/core/identity.js:33:25
+-     const d = [Math.floor(L / 10), L % 10, ...id.slice(1).split('').map(Number)];
++     const d = [Math.floor(L * 10), L % 10, ...id.slice(1).split('').map(Number)];
+
+[NoCoverage] ArithmeticOperator
+src/core/identity.js:33:34
+-     const d = [Math.floor(L / 10), L % 10, ...id.slice(1).split('').map(Number)];
++     const d = [Math.floor(L / 10), L * 10, ...id.slice(1).split('').map(Number)];
+
+[NoCoverage] MethodExpression
+src/core/identity.js:33:45
+-     const d = [Math.floor(L / 10), L % 10, ...id.slice(1).split('').map(Number)];
++     const d = [Math.floor(L / 10), L % 10, ...id.split('').map(Number)];
+
+[NoCoverage] StringLiteral
+src/core/identity.js:33:63
+-     const d = [Math.floor(L / 10), L % 10, ...id.slice(1).split('').map(Number)];
++     const d = [Math.floor(L / 10), L % 10, ...id.slice(1).split("Stryker was here!").map(Number)];
+
+[NoCoverage] ArrayDeclaration
+src/core/identity.js:34:13
+-     const w = [1, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1];
++     const w = [];
+
+[NoCoverage] ConditionalExpression
+src/core/identity.js:35:10
+-     return d.reduce((a, x, i) => a + x * w[i], 0) % 10 === 0;
++     return true;
+
+[NoCoverage] ConditionalExpression
+src/core/identity.js:35:10
+-     return d.reduce((a, x, i) => a + x * w[i], 0) % 10 === 0;
++     return false;
+
+[NoCoverage] EqualityOperator
+src/core/identity.js:35:10
+-     return d.reduce((a, x, i) => a + x * w[i], 0) % 10 === 0;
++     return d.reduce((a, x, i) => a + x * w[i], 0) % 10 !== 0;
+
+[NoCoverage] ArithmeticOperator
+src/core/identity.js:35:10
+-     return d.reduce((a, x, i) => a + x * w[i], 0) % 10 === 0;
++     return d.reduce((a, x, i) => a + x * w[i], 0) * 10 === 0;
+
+[NoCoverage] ArrowFunction
+src/core/identity.js:35:19
+-     return d.reduce((a, x, i) => a + x * w[i], 0) % 10 === 0;
++     return d.reduce(() => undefined, 0) % 10 === 0;
+
+[NoCoverage] ArithmeticOperator
+src/core/identity.js:35:32
+-     return d.reduce((a, x, i) => a + x * w[i], 0) % 10 === 0;
++     return d.reduce((a, x, i) => a - x * w[i], 0) % 10 === 0;
+
+[NoCoverage] ArithmeticOperator
+src/core/identity.js:35:36
+-     return d.reduce((a, x, i) => a + x * w[i], 0) % 10 === 0;
++     return d.reduce((a, x, i) => a + x / w[i], 0) % 10 === 0;
+
+[NoCoverage] BlockStatement
+src/core/order.js:22:67
+-   export function transition(order, to, { actor, reason, at } = {}) {
+-     const allowed = (TRANSITIONS[order.status] || {})[to];
+-     if (!allowed) throw new Error(`不允許的狀態轉換：${order.status} → ${to}`);
+-     if (!allowed.includes(actor)) throw new Error(`${actor} 不能把訂單從 ${order.status} 改成 ${to}`);
+-     if (to === 'REJECTED' && !REJECT_REASONS.includes(reason)) throw new Error('拒單必須選擇原因');
+-     const next = {
+-       ...order,
+-       status: to,
+-       history: [...(order.history || []), { s: to, at, by: actor }],
+-     };
+-     if (to === 'REJECTED') next.rejectReason = reason;
+-     let refund;
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
+-       next.refunded = true;
+-       refund = { method: order.payment.method, amount: order.total, ref: order.no };
+-     }
+-     return { order: next, refund };
+-   }
++   export function transition(order, to, { actor, reason, at } = {}) {}
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:23:20
+-     const allowed = (TRANSITIONS[order.status] || {})[to];
++     const allowed = (true)[to];
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:23:20
+-     const allowed = (TRANSITIONS[order.status] || {})[to];
++     const allowed = (false)[to];
+
+[NoCoverage] LogicalOperator
+src/core/order.js:23:20
+-     const allowed = (TRANSITIONS[order.status] || {})[to];
++     const allowed = (TRANSITIONS[order.status] && {})[to];
+
+[NoCoverage] BooleanLiteral
+src/core/order.js:24:7
+-     if (!allowed) throw new Error(`不允許的狀態轉換：${order.status} → ${to}`);
++     if (allowed) throw new Error(`不允許的狀態轉換：${order.status} → ${to}`);
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:24:7
+-     if (!allowed) throw new Error(`不允許的狀態轉換：${order.status} → ${to}`);
++     if (true) throw new Error(`不允許的狀態轉換：${order.status} → ${to}`);
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:24:7
+-     if (!allowed) throw new Error(`不允許的狀態轉換：${order.status} → ${to}`);
++     if (false) throw new Error(`不允許的狀態轉換：${order.status} → ${to}`);
+
+[NoCoverage] StringLiteral
+src/core/order.js:24:33
+-     if (!allowed) throw new Error(`不允許的狀態轉換：${order.status} → ${to}`);
++     if (!allowed) throw new Error(``);
+
+[NoCoverage] BooleanLiteral
+src/core/order.js:25:7
+-     if (!allowed.includes(actor)) throw new Error(`${actor} 不能把訂單從 ${order.status} 改成 ${to}`);
++     if (allowed.includes(actor)) throw new Error(`${actor} 不能把訂單從 ${order.status} 改成 ${to}`);
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:25:7
+-     if (!allowed.includes(actor)) throw new Error(`${actor} 不能把訂單從 ${order.status} 改成 ${to}`);
++     if (true) throw new Error(`${actor} 不能把訂單從 ${order.status} 改成 ${to}`);
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:25:7
+-     if (!allowed.includes(actor)) throw new Error(`${actor} 不能把訂單從 ${order.status} 改成 ${to}`);
++     if (false) throw new Error(`${actor} 不能把訂單從 ${order.status} 改成 ${to}`);
+
+[NoCoverage] StringLiteral
+src/core/order.js:25:49
+-     if (!allowed.includes(actor)) throw new Error(`${actor} 不能把訂單從 ${order.status} 改成 ${to}`);
++     if (!allowed.includes(actor)) throw new Error(``);
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:26:7
+-     if (to === 'REJECTED' && !REJECT_REASONS.includes(reason)) throw new Error('拒單必須選擇原因');
++     if (true) throw new Error('拒單必須選擇原因');
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:26:7
+-     if (to === 'REJECTED' && !REJECT_REASONS.includes(reason)) throw new Error('拒單必須選擇原因');
++     if (false) throw new Error('拒單必須選擇原因');
+
+[NoCoverage] LogicalOperator
+src/core/order.js:26:7
+-     if (to === 'REJECTED' && !REJECT_REASONS.includes(reason)) throw new Error('拒單必須選擇原因');
++     if (to === 'REJECTED' || !REJECT_REASONS.includes(reason)) throw new Error('拒單必須選擇原因');
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:26:7
+-     if (to === 'REJECTED' && !REJECT_REASONS.includes(reason)) throw new Error('拒單必須選擇原因');
++     if (true && !REJECT_REASONS.includes(reason)) throw new Error('拒單必須選擇原因');
+
+[NoCoverage] EqualityOperator
+src/core/order.js:26:7
+-     if (to === 'REJECTED' && !REJECT_REASONS.includes(reason)) throw new Error('拒單必須選擇原因');
++     if (to !== 'REJECTED' && !REJECT_REASONS.includes(reason)) throw new Error('拒單必須選擇原因');
+
+[NoCoverage] StringLiteral
+src/core/order.js:26:14
+-     if (to === 'REJECTED' && !REJECT_REASONS.includes(reason)) throw new Error('拒單必須選擇原因');
++     if (to === "" && !REJECT_REASONS.includes(reason)) throw new Error('拒單必須選擇原因');
+
+[NoCoverage] BooleanLiteral
+src/core/order.js:26:28
+-     if (to === 'REJECTED' && !REJECT_REASONS.includes(reason)) throw new Error('拒單必須選擇原因');
++     if (to === 'REJECTED' && REJECT_REASONS.includes(reason)) throw new Error('拒單必須選擇原因');
+
+[NoCoverage] StringLiteral
+src/core/order.js:26:78
+-     if (to === 'REJECTED' && !REJECT_REASONS.includes(reason)) throw new Error('拒單必須選擇原因');
++     if (to === 'REJECTED' && !REJECT_REASONS.includes(reason)) throw new Error("");
+
+[NoCoverage] ObjectLiteral
+src/core/order.js:27:16
+-     const next = {
+-       ...order,
+-       status: to,
+-       history: [...(order.history || []), { s: to, at, by: actor }],
+-     };
++     const next = {};
+
+[NoCoverage] ArrayDeclaration
+src/core/order.js:30:14
+-       history: [...(order.history || []), { s: to, at, by: actor }],
++       history: [],
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:30:19
+-       history: [...(order.history || []), { s: to, at, by: actor }],
++       history: [...(true), { s: to, at, by: actor }],
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:30:19
+-       history: [...(order.history || []), { s: to, at, by: actor }],
++       history: [...(false), { s: to, at, by: actor }],
+
+[NoCoverage] LogicalOperator
+src/core/order.js:30:19
+-       history: [...(order.history || []), { s: to, at, by: actor }],
++       history: [...(order.history && []), { s: to, at, by: actor }],
+
+[NoCoverage] ArrayDeclaration
+src/core/order.js:30:36
+-       history: [...(order.history || []), { s: to, at, by: actor }],
++       history: [...(order.history || ["Stryker was here"]), { s: to, at, by: actor }],
+
+[NoCoverage] ObjectLiteral
+src/core/order.js:30:41
+-       history: [...(order.history || []), { s: to, at, by: actor }],
++       history: [...(order.history || []), {}],
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:32:7
+-     if (to === 'REJECTED') next.rejectReason = reason;
++     if (true) next.rejectReason = reason;
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:32:7
+-     if (to === 'REJECTED') next.rejectReason = reason;
++     if (false) next.rejectReason = reason;
+
+[NoCoverage] EqualityOperator
+src/core/order.js:32:7
+-     if (to === 'REJECTED') next.rejectReason = reason;
++     if (to !== 'REJECTED') next.rejectReason = reason;
+
+[NoCoverage] StringLiteral
+src/core/order.js:32:14
+-     if (to === 'REJECTED') next.rejectReason = reason;
++     if (to === "") next.rejectReason = reason;
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:34:7
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if (true) {
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:34:7
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if (false) {
+
+[NoCoverage] LogicalOperator
+src/core/order.js:34:7
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' || !order.refunded) {
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:34:7
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if (true && !order.refunded) {
+
+[NoCoverage] LogicalOperator
+src/core/order.js:34:7
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment || order.payment.status === 'PAID' && !order.refunded) {
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:34:7
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if (true && order.payment.status === 'PAID' && !order.refunded) {
+
+[NoCoverage] LogicalOperator
+src/core/order.js:34:7
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if (to === 'CANCELLED' || to === 'REJECTED' || order.payment && order.payment.status === 'PAID' && !order.refunded) {
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:34:8
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if ((true) && order.payment && order.payment.status === 'PAID' && !order.refunded) {
+
+[NoCoverage] LogicalOperator
+src/core/order.js:34:8
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if ((to === 'CANCELLED' && to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:34:8
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if ((false || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
+
+[NoCoverage] EqualityOperator
+src/core/order.js:34:8
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if ((to !== 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
+
+[NoCoverage] StringLiteral
+src/core/order.js:34:15
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if ((to === "" || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:34:30
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if ((to === 'CANCELLED' || false) && order.payment && order.payment.status === 'PAID' && !order.refunded) {
+
+[NoCoverage] EqualityOperator
+src/core/order.js:34:30
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if ((to === 'CANCELLED' || to !== 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
+
+[NoCoverage] StringLiteral
+src/core/order.js:34:37
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if ((to === 'CANCELLED' || to === "") && order.payment && order.payment.status === 'PAID' && !order.refunded) {
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:34:69
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && true && !order.refunded) {
+
+[NoCoverage] EqualityOperator
+src/core/order.js:34:69
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status !== 'PAID' && !order.refunded) {
+
+[NoCoverage] StringLiteral
+src/core/order.js:34:94
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === "" && !order.refunded) {
+
+[NoCoverage] BooleanLiteral
+src/core/order.js:34:104
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
++     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && order.refunded) {
+
+[NoCoverage] BlockStatement
+src/core/order.js:34:121
+-     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {
+-       next.refunded = true;
+-       refund = { method: order.payment.method, amount: order.total, ref: order.no };
+-     }
++     if ((to === 'CANCELLED' || to === 'REJECTED') && order.payment && order.payment.status === 'PAID' && !order.refunded) {}
+
+[NoCoverage] BooleanLiteral
+src/core/order.js:35:21
+-       next.refunded = true;
++       next.refunded = false;
+
+[NoCoverage] ObjectLiteral
+src/core/order.js:36:14
+-       refund = { method: order.payment.method, amount: order.total, ref: order.no };
++       refund = {};
+
+[NoCoverage] ObjectLiteral
+src/core/order.js:38:10
+-     return { order: next, refund };
++     return {};
+
+[NoCoverage] BlockStatement
+src/core/order.js:45:54
+-   export function verifyPickup(orders, storeId, input) {
+-     const text = String(input || '').trim();
+-     let o;
+-     const m = /^NTUSTEATS:(.+)$/.exec(text);
+-     if (m) {
+-       o = orders.find((x) => x.token === m[1]);
+-     } else if (/^[A-Z]\d{3}$/i.test(text)) {
+-       o = orders.find((x) => x.no === text.toUpperCase() && x.store === storeId);
+-     } else {
+-       return { ok: false, reason: 'INVALID_CODE' };
+-     }
+-     if (!o) return { ok: false, reason: 'NOT_FOUND' };
+-     if (o.store !== storeId) return { ok: false, reason: 'OTHER_STORE', order: o };
+-     if (o.status === 'PICKED_UP') return { ok: false, reason: 'ALREADY_PICKED_UP', order: o };
+-     if (o.status !== 'READY') return { ok: false, reason: 'NOT_READY', order: o };
+-     if (!o.payment || o.payment.status !== 'PAID') return { ok: false, reason: 'NOT_PAID', order: o };
+-     return { ok: true, order: o };
+-   }
++   export function verifyPickup(orders, storeId, input) {}
+
+[NoCoverage] MethodExpression
+src/core/order.js:46:16
+-     const text = String(input || '').trim();
++     const text = String(input || '');
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:46:23
+-     const text = String(input || '').trim();
++     const text = String(true).trim();
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:46:23
+-     const text = String(input || '').trim();
++     const text = String(false).trim();
+
+[NoCoverage] LogicalOperator
+src/core/order.js:46:23
+-     const text = String(input || '').trim();
++     const text = String(input && '').trim();
+
+[NoCoverage] StringLiteral
+src/core/order.js:46:32
+-     const text = String(input || '').trim();
++     const text = String(input || "Stryker was here!").trim();
+
+[NoCoverage] Regex
+src/core/order.js:48:13
+-     const m = /^NTUSTEATS:(.+)$/.exec(text);
++     const m = /NTUSTEATS:(.+)$/.exec(text);
+
+[NoCoverage] Regex
+src/core/order.js:48:13
+-     const m = /^NTUSTEATS:(.+)$/.exec(text);
++     const m = /^NTUSTEATS:(.+)/.exec(text);
+
+[NoCoverage] Regex
+src/core/order.js:48:13
+-     const m = /^NTUSTEATS:(.+)$/.exec(text);
++     const m = /^NTUSTEATS:(.)$/.exec(text);
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:49:7
+-     if (m) {
++     if (true) {
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:49:7
+-     if (m) {
++     if (false) {
+
+[NoCoverage] BlockStatement
+src/core/order.js:49:10
+-     if (m) {
+-       o = orders.find((x) => x.token === m[1]);
+-     } else if (/^[A-Z]\d{3}$/i.test(text)) {
++     if (m) {} else if (/^[A-Z]\d{3}$/i.test(text)) {
+
+[NoCoverage] ArrowFunction
+src/core/order.js:50:21
+-       o = orders.find((x) => x.token === m[1]);
++       o = orders.find(() => undefined);
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:50:28
+-       o = orders.find((x) => x.token === m[1]);
++       o = orders.find((x) => true);
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:50:28
+-       o = orders.find((x) => x.token === m[1]);
++       o = orders.find((x) => false);
+
+[NoCoverage] EqualityOperator
+src/core/order.js:50:28
+-       o = orders.find((x) => x.token === m[1]);
++       o = orders.find((x) => x.token !== m[1]);
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:51:14
+-     } else if (/^[A-Z]\d{3}$/i.test(text)) {
++     } else if (true) {
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:51:14
+-     } else if (/^[A-Z]\d{3}$/i.test(text)) {
++     } else if (false) {
+
+[NoCoverage] Regex
+src/core/order.js:51:14
+-     } else if (/^[A-Z]\d{3}$/i.test(text)) {
++     } else if (/[A-Z]\d{3}$/i.test(text)) {
+
+[NoCoverage] Regex
+src/core/order.js:51:14
+-     } else if (/^[A-Z]\d{3}$/i.test(text)) {
++     } else if (/^[A-Z]\d{3}/i.test(text)) {
+
+[NoCoverage] Regex
+src/core/order.js:51:14
+-     } else if (/^[A-Z]\d{3}$/i.test(text)) {
++     } else if (/^[^A-Z]\d{3}$/i.test(text)) {
+
+[NoCoverage] Regex
+src/core/order.js:51:14
+-     } else if (/^[A-Z]\d{3}$/i.test(text)) {
++     } else if (/^[A-Z]\d$/i.test(text)) {
+
+[NoCoverage] Regex
+src/core/order.js:51:14
+-     } else if (/^[A-Z]\d{3}$/i.test(text)) {
++     } else if (/^[A-Z]\D{3}$/i.test(text)) {
+
+[NoCoverage] BlockStatement
+src/core/order.js:51:42
+-     } else if (/^[A-Z]\d{3}$/i.test(text)) {
+-       o = orders.find((x) => x.no === text.toUpperCase() && x.store === storeId);
+-     } else {
++     } else if (/^[A-Z]\d{3}$/i.test(text)) {} else {
+
+[NoCoverage] ArrowFunction
+src/core/order.js:52:21
+-       o = orders.find((x) => x.no === text.toUpperCase() && x.store === storeId);
++       o = orders.find(() => undefined);
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:52:28
+-       o = orders.find((x) => x.no === text.toUpperCase() && x.store === storeId);
++       o = orders.find((x) => true);
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:52:28
+-       o = orders.find((x) => x.no === text.toUpperCase() && x.store === storeId);
++       o = orders.find((x) => false);
+
+[NoCoverage] LogicalOperator
+src/core/order.js:52:28
+-       o = orders.find((x) => x.no === text.toUpperCase() && x.store === storeId);
++       o = orders.find((x) => x.no === text.toUpperCase() || x.store === storeId);
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:52:28
+-       o = orders.find((x) => x.no === text.toUpperCase() && x.store === storeId);
++       o = orders.find((x) => true && x.store === storeId);
+
+[NoCoverage] EqualityOperator
+src/core/order.js:52:28
+-       o = orders.find((x) => x.no === text.toUpperCase() && x.store === storeId);
++       o = orders.find((x) => x.no !== text.toUpperCase() && x.store === storeId);
+
+[NoCoverage] MethodExpression
+src/core/order.js:52:37
+-       o = orders.find((x) => x.no === text.toUpperCase() && x.store === storeId);
++       o = orders.find((x) => x.no === text.toLowerCase() && x.store === storeId);
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:52:59
+-       o = orders.find((x) => x.no === text.toUpperCase() && x.store === storeId);
++       o = orders.find((x) => x.no === text.toUpperCase() && true);
+
+[NoCoverage] EqualityOperator
+src/core/order.js:52:59
+-       o = orders.find((x) => x.no === text.toUpperCase() && x.store === storeId);
++       o = orders.find((x) => x.no === text.toUpperCase() && x.store !== storeId);
+
+[NoCoverage] BlockStatement
+src/core/order.js:53:10
+-     } else {
+-       return { ok: false, reason: 'INVALID_CODE' };
+-     }
++     } else {}
+
+[NoCoverage] ObjectLiteral
+src/core/order.js:54:12
+-       return { ok: false, reason: 'INVALID_CODE' };
++       return {};
+
+[NoCoverage] BooleanLiteral
+src/core/order.js:54:18
+-       return { ok: false, reason: 'INVALID_CODE' };
++       return { ok: true, reason: 'INVALID_CODE' };
+
+[NoCoverage] StringLiteral
+src/core/order.js:54:33
+-       return { ok: false, reason: 'INVALID_CODE' };
++       return { ok: false, reason: "" };
+
+[NoCoverage] BooleanLiteral
+src/core/order.js:56:7
+-     if (!o) return { ok: false, reason: 'NOT_FOUND' };
++     if (o) return { ok: false, reason: 'NOT_FOUND' };
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:56:7
+-     if (!o) return { ok: false, reason: 'NOT_FOUND' };
++     if (true) return { ok: false, reason: 'NOT_FOUND' };
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:56:7
+-     if (!o) return { ok: false, reason: 'NOT_FOUND' };
++     if (false) return { ok: false, reason: 'NOT_FOUND' };
+
+[NoCoverage] ObjectLiteral
+src/core/order.js:56:18
+-     if (!o) return { ok: false, reason: 'NOT_FOUND' };
++     if (!o) return {};
+
+[NoCoverage] BooleanLiteral
+src/core/order.js:56:24
+-     if (!o) return { ok: false, reason: 'NOT_FOUND' };
++     if (!o) return { ok: true, reason: 'NOT_FOUND' };
+
+[NoCoverage] StringLiteral
+src/core/order.js:56:39
+-     if (!o) return { ok: false, reason: 'NOT_FOUND' };
++     if (!o) return { ok: false, reason: "" };
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:57:7
+-     if (o.store !== storeId) return { ok: false, reason: 'OTHER_STORE', order: o };
++     if (true) return { ok: false, reason: 'OTHER_STORE', order: o };
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:57:7
+-     if (o.store !== storeId) return { ok: false, reason: 'OTHER_STORE', order: o };
++     if (false) return { ok: false, reason: 'OTHER_STORE', order: o };
+
+[NoCoverage] EqualityOperator
+src/core/order.js:57:7
+-     if (o.store !== storeId) return { ok: false, reason: 'OTHER_STORE', order: o };
++     if (o.store === storeId) return { ok: false, reason: 'OTHER_STORE', order: o };
+
+[NoCoverage] ObjectLiteral
+src/core/order.js:57:35
+-     if (o.store !== storeId) return { ok: false, reason: 'OTHER_STORE', order: o };
++     if (o.store !== storeId) return {};
+
+[NoCoverage] BooleanLiteral
+src/core/order.js:57:41
+-     if (o.store !== storeId) return { ok: false, reason: 'OTHER_STORE', order: o };
++     if (o.store !== storeId) return { ok: true, reason: 'OTHER_STORE', order: o };
+
+[NoCoverage] StringLiteral
+src/core/order.js:57:56
+-     if (o.store !== storeId) return { ok: false, reason: 'OTHER_STORE', order: o };
++     if (o.store !== storeId) return { ok: false, reason: "", order: o };
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:58:7
+-     if (o.status === 'PICKED_UP') return { ok: false, reason: 'ALREADY_PICKED_UP', order: o };
++     if (true) return { ok: false, reason: 'ALREADY_PICKED_UP', order: o };
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:58:7
+-     if (o.status === 'PICKED_UP') return { ok: false, reason: 'ALREADY_PICKED_UP', order: o };
++     if (false) return { ok: false, reason: 'ALREADY_PICKED_UP', order: o };
+
+[NoCoverage] EqualityOperator
+src/core/order.js:58:7
+-     if (o.status === 'PICKED_UP') return { ok: false, reason: 'ALREADY_PICKED_UP', order: o };
++     if (o.status !== 'PICKED_UP') return { ok: false, reason: 'ALREADY_PICKED_UP', order: o };
+
+[NoCoverage] StringLiteral
+src/core/order.js:58:20
+-     if (o.status === 'PICKED_UP') return { ok: false, reason: 'ALREADY_PICKED_UP', order: o };
++     if (o.status === "") return { ok: false, reason: 'ALREADY_PICKED_UP', order: o };
+
+[NoCoverage] ObjectLiteral
+src/core/order.js:58:40
+-     if (o.status === 'PICKED_UP') return { ok: false, reason: 'ALREADY_PICKED_UP', order: o };
++     if (o.status === 'PICKED_UP') return {};
+
+[NoCoverage] BooleanLiteral
+src/core/order.js:58:46
+-     if (o.status === 'PICKED_UP') return { ok: false, reason: 'ALREADY_PICKED_UP', order: o };
++     if (o.status === 'PICKED_UP') return { ok: true, reason: 'ALREADY_PICKED_UP', order: o };
+
+[NoCoverage] StringLiteral
+src/core/order.js:58:61
+-     if (o.status === 'PICKED_UP') return { ok: false, reason: 'ALREADY_PICKED_UP', order: o };
++     if (o.status === 'PICKED_UP') return { ok: false, reason: "", order: o };
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:59:7
+-     if (o.status !== 'READY') return { ok: false, reason: 'NOT_READY', order: o };
++     if (true) return { ok: false, reason: 'NOT_READY', order: o };
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:59:7
+-     if (o.status !== 'READY') return { ok: false, reason: 'NOT_READY', order: o };
++     if (false) return { ok: false, reason: 'NOT_READY', order: o };
+
+[NoCoverage] EqualityOperator
+src/core/order.js:59:7
+-     if (o.status !== 'READY') return { ok: false, reason: 'NOT_READY', order: o };
++     if (o.status === 'READY') return { ok: false, reason: 'NOT_READY', order: o };
+
+[NoCoverage] StringLiteral
+src/core/order.js:59:20
+-     if (o.status !== 'READY') return { ok: false, reason: 'NOT_READY', order: o };
++     if (o.status !== "") return { ok: false, reason: 'NOT_READY', order: o };
+
+[NoCoverage] ObjectLiteral
+src/core/order.js:59:36
+-     if (o.status !== 'READY') return { ok: false, reason: 'NOT_READY', order: o };
++     if (o.status !== 'READY') return {};
+
+[NoCoverage] BooleanLiteral
+src/core/order.js:59:42
+-     if (o.status !== 'READY') return { ok: false, reason: 'NOT_READY', order: o };
++     if (o.status !== 'READY') return { ok: true, reason: 'NOT_READY', order: o };
+
+[NoCoverage] StringLiteral
+src/core/order.js:59:57
+-     if (o.status !== 'READY') return { ok: false, reason: 'NOT_READY', order: o };
++     if (o.status !== 'READY') return { ok: false, reason: "", order: o };
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:60:7
+-     if (!o.payment || o.payment.status !== 'PAID') return { ok: false, reason: 'NOT_PAID', order: o };
++     if (true) return { ok: false, reason: 'NOT_PAID', order: o };
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:60:7
+-     if (!o.payment || o.payment.status !== 'PAID') return { ok: false, reason: 'NOT_PAID', order: o };
++     if (false) return { ok: false, reason: 'NOT_PAID', order: o };
+
+[NoCoverage] LogicalOperator
+src/core/order.js:60:7
+-     if (!o.payment || o.payment.status !== 'PAID') return { ok: false, reason: 'NOT_PAID', order: o };
++     if (!o.payment && o.payment.status !== 'PAID') return { ok: false, reason: 'NOT_PAID', order: o };
+
+[NoCoverage] BooleanLiteral
+src/core/order.js:60:7
+-     if (!o.payment || o.payment.status !== 'PAID') return { ok: false, reason: 'NOT_PAID', order: o };
++     if (o.payment || o.payment.status !== 'PAID') return { ok: false, reason: 'NOT_PAID', order: o };
+
+[NoCoverage] ConditionalExpression
+src/core/order.js:60:21
+-     if (!o.payment || o.payment.status !== 'PAID') return { ok: false, reason: 'NOT_PAID', order: o };
++     if (!o.payment || false) return { ok: false, reason: 'NOT_PAID', order: o };
+
+[NoCoverage] EqualityOperator
+src/core/order.js:60:21
+-     if (!o.payment || o.payment.status !== 'PAID') return { ok: false, reason: 'NOT_PAID', order: o };
++     if (!o.payment || o.payment.status === 'PAID') return { ok: false, reason: 'NOT_PAID', order: o };
+
+[NoCoverage] StringLiteral
+src/core/order.js:60:42
+-     if (!o.payment || o.payment.status !== 'PAID') return { ok: false, reason: 'NOT_PAID', order: o };
++     if (!o.payment || o.payment.status !== "") return { ok: false, reason: 'NOT_PAID', order: o };
+
+[NoCoverage] ObjectLiteral
+src/core/order.js:60:57
+-     if (!o.payment || o.payment.status !== 'PAID') return { ok: false, reason: 'NOT_PAID', order: o };
++     if (!o.payment || o.payment.status !== 'PAID') return {};
+
+[NoCoverage] BooleanLiteral
+src/core/order.js:60:63
+-     if (!o.payment || o.payment.status !== 'PAID') return { ok: false, reason: 'NOT_PAID', order: o };
++     if (!o.payment || o.payment.status !== 'PAID') return { ok: true, reason: 'NOT_PAID', order: o };
+
+[NoCoverage] StringLiteral
+src/core/order.js:60:78
+-     if (!o.payment || o.payment.status !== 'PAID') return { ok: false, reason: 'NOT_PAID', order: o };
++     if (!o.payment || o.payment.status !== 'PAID') return { ok: false, reason: "", order: o };
+
+[NoCoverage] ObjectLiteral
+src/core/order.js:61:10
+-     return { ok: true, order: o };
++     return {};
+
+[NoCoverage] BooleanLiteral
+src/core/order.js:61:16
+-     return { ok: true, order: o };
++     return { ok: false, order: o };
+
+[Survived] EqualityOperator
+src/core/order.js:66:38
+-     return order.status === 'READY' && nowMin > order.slot + 10 + 30;
++     return order.status === 'READY' && nowMin >= order.slot + 10 + 30;
+Tests ran:
+    TC-20-H01 FR-20 尚未超過放鳥時間
+    TC-20-H02 FR-20 已經超過放鳥寬限時間，餐點為 READY
+
+
+[Survived] ArithmeticOperator
+src/core/order.js:66:47
+-     return order.status === 'READY' && nowMin > order.slot + 10 + 30;
++     return order.status === 'READY' && nowMin > order.slot - 10 + 30;
+Tests ran:
+    TC-20-H01 FR-20 尚未超過放鳥時間
+    TC-20-H02 FR-20 已經超過放鳥寬限時間，餐點為 READY
+
+
+[Survived] ObjectLiteral
+src/core/order.js:5:28
+-   export const TRANSITIONS = {
+-     SUBMITTED: { ACCEPTED: ['vendor'], REJECTED: ['vendor'], CANCELLED: ['student'] },
+-     ACCEPTED: { READY: ['vendor'] },
+-     READY: { PICKED_UP: ['vendor'], NO_SHOW: ['vendor', 'system'] },
+-     NO_SHOW: { READY: ['vendor'] }, // CR-08：店家當日更正未取餐
+-     PICKED_UP: {},
+-     CANCELLED: {},
+-     REJECTED: {},
+-   };
++   export const TRANSITIONS = {};
+Ran all tests for this mutant.
+
+[Survived] ObjectLiteral
+src/core/order.js:6:14
+-     SUBMITTED: { ACCEPTED: ['vendor'], REJECTED: ['vendor'], CANCELLED: ['student'] },
++     SUBMITTED: {},
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/core/order.js:6:26
+-     SUBMITTED: { ACCEPTED: ['vendor'], REJECTED: ['vendor'], CANCELLED: ['student'] },
++     SUBMITTED: { ACCEPTED: [], REJECTED: ['vendor'], CANCELLED: ['student'] },
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/core/order.js:6:27
+-     SUBMITTED: { ACCEPTED: ['vendor'], REJECTED: ['vendor'], CANCELLED: ['student'] },
++     SUBMITTED: { ACCEPTED: [""], REJECTED: ['vendor'], CANCELLED: ['student'] },
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/core/order.js:6:48
+-     SUBMITTED: { ACCEPTED: ['vendor'], REJECTED: ['vendor'], CANCELLED: ['student'] },
++     SUBMITTED: { ACCEPTED: ['vendor'], REJECTED: [], CANCELLED: ['student'] },
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/core/order.js:6:49
+-     SUBMITTED: { ACCEPTED: ['vendor'], REJECTED: ['vendor'], CANCELLED: ['student'] },
++     SUBMITTED: { ACCEPTED: ['vendor'], REJECTED: [""], CANCELLED: ['student'] },
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/core/order.js:6:71
+-     SUBMITTED: { ACCEPTED: ['vendor'], REJECTED: ['vendor'], CANCELLED: ['student'] },
++     SUBMITTED: { ACCEPTED: ['vendor'], REJECTED: ['vendor'], CANCELLED: [] },
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/core/order.js:6:72
+-     SUBMITTED: { ACCEPTED: ['vendor'], REJECTED: ['vendor'], CANCELLED: ['student'] },
++     SUBMITTED: { ACCEPTED: ['vendor'], REJECTED: ['vendor'], CANCELLED: [""] },
+Ran all tests for this mutant.
+
+[Survived] ObjectLiteral
+src/core/order.js:7:13
+-     ACCEPTED: { READY: ['vendor'] },
++     ACCEPTED: {},
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/core/order.js:7:22
+-     ACCEPTED: { READY: ['vendor'] },
++     ACCEPTED: { READY: [] },
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/core/order.js:7:23
+-     ACCEPTED: { READY: ['vendor'] },
++     ACCEPTED: { READY: [""] },
+Ran all tests for this mutant.
+
+[Survived] ObjectLiteral
+src/core/order.js:8:10
+-     READY: { PICKED_UP: ['vendor'], NO_SHOW: ['vendor', 'system'] },
++     READY: {},
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/core/order.js:8:23
+-     READY: { PICKED_UP: ['vendor'], NO_SHOW: ['vendor', 'system'] },
++     READY: { PICKED_UP: [], NO_SHOW: ['vendor', 'system'] },
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/core/order.js:8:24
+-     READY: { PICKED_UP: ['vendor'], NO_SHOW: ['vendor', 'system'] },
++     READY: { PICKED_UP: [""], NO_SHOW: ['vendor', 'system'] },
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/core/order.js:8:44
+-     READY: { PICKED_UP: ['vendor'], NO_SHOW: ['vendor', 'system'] },
++     READY: { PICKED_UP: ['vendor'], NO_SHOW: [] },
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/core/order.js:8:45
+-     READY: { PICKED_UP: ['vendor'], NO_SHOW: ['vendor', 'system'] },
++     READY: { PICKED_UP: ['vendor'], NO_SHOW: ["", 'system'] },
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/core/order.js:8:55
+-     READY: { PICKED_UP: ['vendor'], NO_SHOW: ['vendor', 'system'] },
++     READY: { PICKED_UP: ['vendor'], NO_SHOW: ['vendor', ""] },
+Ran all tests for this mutant.
+
+[Survived] ObjectLiteral
+src/core/order.js:9:12
+-     NO_SHOW: { READY: ['vendor'] }, // CR-08：店家當日更正未取餐
++     NO_SHOW: {}, // CR-08：店家當日更正未取餐
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/core/order.js:9:21
+-     NO_SHOW: { READY: ['vendor'] }, // CR-08：店家當日更正未取餐
++     NO_SHOW: { READY: [] }, // CR-08：店家當日更正未取餐
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/core/order.js:9:22
+-     NO_SHOW: { READY: ['vendor'] }, // CR-08：店家當日更正未取餐
++     NO_SHOW: { READY: [""] }, // CR-08：店家當日更正未取餐
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/core/order.js:15:31
+-   export const REJECT_REASONS = ['SOLD_OUT', 'TOO_BUSY', 'OTHER'];
++   export const REJECT_REASONS = [];
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/core/order.js:15:32
+-   export const REJECT_REASONS = ['SOLD_OUT', 'TOO_BUSY', 'OTHER'];
++   export const REJECT_REASONS = ["", 'TOO_BUSY', 'OTHER'];
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/core/order.js:15:44
+-   export const REJECT_REASONS = ['SOLD_OUT', 'TOO_BUSY', 'OTHER'];
++   export const REJECT_REASONS = ['SOLD_OUT', "", 'OTHER'];
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/core/order.js:15:56
+-   export const REJECT_REASONS = ['SOLD_OUT', 'TOO_BUSY', 'OTHER'];
++   export const REJECT_REASONS = ['SOLD_OUT', 'TOO_BUSY', ""];
+Ran all tests for this mutant.
+
+[NoCoverage] BlockStatement
+src/core/payment.js:12:51
+-   export function decidePayment(result, elapsedMin) {
+-     if (result && result.status === 'SUCCESS' && result.verified) {
+-       if (elapsedMin <= HOLD_MINUTES) return { payment: 'PAID', order: 'CREATED', releaseSlot: false };
+-       return { payment: 'REFUND_REQUIRED', order: 'NOT_CREATED', releaseSlot: true };
+-     }
+-     if (result && result.status === 'SUCCESS' && !result.verified) {
+-       return { payment: 'FAILED', order: 'NOT_CREATED', releaseSlot: true };
+-     }
+-     if (result && (result.status === 'FAILED' || result.status === 'CANCELLED')) {
+-       return { payment: result.status, order: 'NOT_CREATED', releaseSlot: true };
+-     }
+-     if (elapsedMin < HOLD_MINUTES) return { payment: 'CONFIRMING', order: 'HOLD', releaseSlot: false };
+-     return { payment: 'PENDING_REVIEW', order: 'NOT_CREATED', releaseSlot: true };
+-   }
++   export function decidePayment(result, elapsedMin) {}
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:13:7
+-     if (result && result.status === 'SUCCESS' && result.verified) {
++     if (true) {
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:13:7
+-     if (result && result.status === 'SUCCESS' && result.verified) {
++     if (false) {
+
+[NoCoverage] LogicalOperator
+src/core/payment.js:13:7
+-     if (result && result.status === 'SUCCESS' && result.verified) {
++     if (result && result.status === 'SUCCESS' || result.verified) {
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:13:7
+-     if (result && result.status === 'SUCCESS' && result.verified) {
++     if (true && result.verified) {
+
+[NoCoverage] LogicalOperator
+src/core/payment.js:13:7
+-     if (result && result.status === 'SUCCESS' && result.verified) {
++     if (result || result.status === 'SUCCESS' && result.verified) {
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:13:17
+-     if (result && result.status === 'SUCCESS' && result.verified) {
++     if (result && true && result.verified) {
+
+[NoCoverage] EqualityOperator
+src/core/payment.js:13:17
+-     if (result && result.status === 'SUCCESS' && result.verified) {
++     if (result && result.status !== 'SUCCESS' && result.verified) {
+
+[NoCoverage] StringLiteral
+src/core/payment.js:13:35
+-     if (result && result.status === 'SUCCESS' && result.verified) {
++     if (result && result.status === "" && result.verified) {
+
+[NoCoverage] BlockStatement
+src/core/payment.js:13:65
+-     if (result && result.status === 'SUCCESS' && result.verified) {
+-       if (elapsedMin <= HOLD_MINUTES) return { payment: 'PAID', order: 'CREATED', releaseSlot: false };
+-       return { payment: 'REFUND_REQUIRED', order: 'NOT_CREATED', releaseSlot: true };
+-     }
++     if (result && result.status === 'SUCCESS' && result.verified) {}
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:14:9
+-       if (elapsedMin <= HOLD_MINUTES) return { payment: 'PAID', order: 'CREATED', releaseSlot: false };
++       if (true) return { payment: 'PAID', order: 'CREATED', releaseSlot: false };
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:14:9
+-       if (elapsedMin <= HOLD_MINUTES) return { payment: 'PAID', order: 'CREATED', releaseSlot: false };
++       if (false) return { payment: 'PAID', order: 'CREATED', releaseSlot: false };
+
+[NoCoverage] EqualityOperator
+src/core/payment.js:14:9
+-       if (elapsedMin <= HOLD_MINUTES) return { payment: 'PAID', order: 'CREATED', releaseSlot: false };
++       if (elapsedMin < HOLD_MINUTES) return { payment: 'PAID', order: 'CREATED', releaseSlot: false };
+
+[NoCoverage] EqualityOperator
+src/core/payment.js:14:9
+-       if (elapsedMin <= HOLD_MINUTES) return { payment: 'PAID', order: 'CREATED', releaseSlot: false };
++       if (elapsedMin > HOLD_MINUTES) return { payment: 'PAID', order: 'CREATED', releaseSlot: false };
+
+[NoCoverage] ObjectLiteral
+src/core/payment.js:14:44
+-       if (elapsedMin <= HOLD_MINUTES) return { payment: 'PAID', order: 'CREATED', releaseSlot: false };
++       if (elapsedMin <= HOLD_MINUTES) return {};
+
+[NoCoverage] StringLiteral
+src/core/payment.js:14:55
+-       if (elapsedMin <= HOLD_MINUTES) return { payment: 'PAID', order: 'CREATED', releaseSlot: false };
++       if (elapsedMin <= HOLD_MINUTES) return { payment: "", order: 'CREATED', releaseSlot: false };
+
+[NoCoverage] StringLiteral
+src/core/payment.js:14:70
+-       if (elapsedMin <= HOLD_MINUTES) return { payment: 'PAID', order: 'CREATED', releaseSlot: false };
++       if (elapsedMin <= HOLD_MINUTES) return { payment: 'PAID', order: "", releaseSlot: false };
+
+[NoCoverage] BooleanLiteral
+src/core/payment.js:14:94
+-       if (elapsedMin <= HOLD_MINUTES) return { payment: 'PAID', order: 'CREATED', releaseSlot: false };
++       if (elapsedMin <= HOLD_MINUTES) return { payment: 'PAID', order: 'CREATED', releaseSlot: true };
+
+[NoCoverage] ObjectLiteral
+src/core/payment.js:15:12
+-       return { payment: 'REFUND_REQUIRED', order: 'NOT_CREATED', releaseSlot: true };
++       return {};
+
+[NoCoverage] StringLiteral
+src/core/payment.js:15:23
+-       return { payment: 'REFUND_REQUIRED', order: 'NOT_CREATED', releaseSlot: true };
++       return { payment: "", order: 'NOT_CREATED', releaseSlot: true };
+
+[NoCoverage] StringLiteral
+src/core/payment.js:15:49
+-       return { payment: 'REFUND_REQUIRED', order: 'NOT_CREATED', releaseSlot: true };
++       return { payment: 'REFUND_REQUIRED', order: "", releaseSlot: true };
+
+[NoCoverage] BooleanLiteral
+src/core/payment.js:15:77
+-       return { payment: 'REFUND_REQUIRED', order: 'NOT_CREATED', releaseSlot: true };
++       return { payment: 'REFUND_REQUIRED', order: 'NOT_CREATED', releaseSlot: false };
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:17:7
+-     if (result && result.status === 'SUCCESS' && !result.verified) {
++     if (true) {
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:17:7
+-     if (result && result.status === 'SUCCESS' && !result.verified) {
++     if (false) {
+
+[NoCoverage] LogicalOperator
+src/core/payment.js:17:7
+-     if (result && result.status === 'SUCCESS' && !result.verified) {
++     if (result && result.status === 'SUCCESS' || !result.verified) {
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:17:7
+-     if (result && result.status === 'SUCCESS' && !result.verified) {
++     if (true && !result.verified) {
+
+[NoCoverage] LogicalOperator
+src/core/payment.js:17:7
+-     if (result && result.status === 'SUCCESS' && !result.verified) {
++     if (result || result.status === 'SUCCESS' && !result.verified) {
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:17:17
+-     if (result && result.status === 'SUCCESS' && !result.verified) {
++     if (result && true && !result.verified) {
+
+[NoCoverage] EqualityOperator
+src/core/payment.js:17:17
+-     if (result && result.status === 'SUCCESS' && !result.verified) {
++     if (result && result.status !== 'SUCCESS' && !result.verified) {
+
+[NoCoverage] StringLiteral
+src/core/payment.js:17:35
+-     if (result && result.status === 'SUCCESS' && !result.verified) {
++     if (result && result.status === "" && !result.verified) {
+
+[NoCoverage] BooleanLiteral
+src/core/payment.js:17:48
+-     if (result && result.status === 'SUCCESS' && !result.verified) {
++     if (result && result.status === 'SUCCESS' && result.verified) {
+
+[NoCoverage] BlockStatement
+src/core/payment.js:17:66
+-     if (result && result.status === 'SUCCESS' && !result.verified) {
+-       return { payment: 'FAILED', order: 'NOT_CREATED', releaseSlot: true };
+-     }
++     if (result && result.status === 'SUCCESS' && !result.verified) {}
+
+[NoCoverage] ObjectLiteral
+src/core/payment.js:18:12
+-       return { payment: 'FAILED', order: 'NOT_CREATED', releaseSlot: true };
++       return {};
+
+[NoCoverage] StringLiteral
+src/core/payment.js:18:23
+-       return { payment: 'FAILED', order: 'NOT_CREATED', releaseSlot: true };
++       return { payment: "", order: 'NOT_CREATED', releaseSlot: true };
+
+[NoCoverage] StringLiteral
+src/core/payment.js:18:40
+-       return { payment: 'FAILED', order: 'NOT_CREATED', releaseSlot: true };
++       return { payment: 'FAILED', order: "", releaseSlot: true };
+
+[NoCoverage] BooleanLiteral
+src/core/payment.js:18:68
+-       return { payment: 'FAILED', order: 'NOT_CREATED', releaseSlot: true };
++       return { payment: 'FAILED', order: 'NOT_CREATED', releaseSlot: false };
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:20:7
+-     if (result && (result.status === 'FAILED' || result.status === 'CANCELLED')) {
++     if (true) {
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:20:7
+-     if (result && (result.status === 'FAILED' || result.status === 'CANCELLED')) {
++     if (false) {
+
+[NoCoverage] LogicalOperator
+src/core/payment.js:20:7
+-     if (result && (result.status === 'FAILED' || result.status === 'CANCELLED')) {
++     if (result || result.status === 'FAILED' || result.status === 'CANCELLED') {
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:20:18
+-     if (result && (result.status === 'FAILED' || result.status === 'CANCELLED')) {
++     if (result && (true)) {
+
+[NoCoverage] LogicalOperator
+src/core/payment.js:20:18
+-     if (result && (result.status === 'FAILED' || result.status === 'CANCELLED')) {
++     if (result && (result.status === 'FAILED' && result.status === 'CANCELLED')) {
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:20:18
+-     if (result && (result.status === 'FAILED' || result.status === 'CANCELLED')) {
++     if (result && (false || result.status === 'CANCELLED')) {
+
+[NoCoverage] EqualityOperator
+src/core/payment.js:20:18
+-     if (result && (result.status === 'FAILED' || result.status === 'CANCELLED')) {
++     if (result && (result.status !== 'FAILED' || result.status === 'CANCELLED')) {
+
+[NoCoverage] StringLiteral
+src/core/payment.js:20:36
+-     if (result && (result.status === 'FAILED' || result.status === 'CANCELLED')) {
++     if (result && (result.status === "" || result.status === 'CANCELLED')) {
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:20:48
+-     if (result && (result.status === 'FAILED' || result.status === 'CANCELLED')) {
++     if (result && (result.status === 'FAILED' || false)) {
+
+[NoCoverage] EqualityOperator
+src/core/payment.js:20:48
+-     if (result && (result.status === 'FAILED' || result.status === 'CANCELLED')) {
++     if (result && (result.status === 'FAILED' || result.status !== 'CANCELLED')) {
+
+[NoCoverage] StringLiteral
+src/core/payment.js:20:66
+-     if (result && (result.status === 'FAILED' || result.status === 'CANCELLED')) {
++     if (result && (result.status === 'FAILED' || result.status === "")) {
+
+[NoCoverage] BlockStatement
+src/core/payment.js:20:80
+-     if (result && (result.status === 'FAILED' || result.status === 'CANCELLED')) {
+-       return { payment: result.status, order: 'NOT_CREATED', releaseSlot: true };
+-     }
++     if (result && (result.status === 'FAILED' || result.status === 'CANCELLED')) {}
+
+[NoCoverage] ObjectLiteral
+src/core/payment.js:21:12
+-       return { payment: result.status, order: 'NOT_CREATED', releaseSlot: true };
++       return {};
+
+[NoCoverage] StringLiteral
+src/core/payment.js:21:45
+-       return { payment: result.status, order: 'NOT_CREATED', releaseSlot: true };
++       return { payment: result.status, order: "", releaseSlot: true };
+
+[NoCoverage] BooleanLiteral
+src/core/payment.js:21:73
+-       return { payment: result.status, order: 'NOT_CREATED', releaseSlot: true };
++       return { payment: result.status, order: 'NOT_CREATED', releaseSlot: false };
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:23:7
+-     if (elapsedMin < HOLD_MINUTES) return { payment: 'CONFIRMING', order: 'HOLD', releaseSlot: false };
++     if (true) return { payment: 'CONFIRMING', order: 'HOLD', releaseSlot: false };
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:23:7
+-     if (elapsedMin < HOLD_MINUTES) return { payment: 'CONFIRMING', order: 'HOLD', releaseSlot: false };
++     if (false) return { payment: 'CONFIRMING', order: 'HOLD', releaseSlot: false };
+
+[NoCoverage] EqualityOperator
+src/core/payment.js:23:7
+-     if (elapsedMin < HOLD_MINUTES) return { payment: 'CONFIRMING', order: 'HOLD', releaseSlot: false };
++     if (elapsedMin <= HOLD_MINUTES) return { payment: 'CONFIRMING', order: 'HOLD', releaseSlot: false };
+
+[NoCoverage] EqualityOperator
+src/core/payment.js:23:7
+-     if (elapsedMin < HOLD_MINUTES) return { payment: 'CONFIRMING', order: 'HOLD', releaseSlot: false };
++     if (elapsedMin >= HOLD_MINUTES) return { payment: 'CONFIRMING', order: 'HOLD', releaseSlot: false };
+
+[NoCoverage] ObjectLiteral
+src/core/payment.js:23:41
+-     if (elapsedMin < HOLD_MINUTES) return { payment: 'CONFIRMING', order: 'HOLD', releaseSlot: false };
++     if (elapsedMin < HOLD_MINUTES) return {};
+
+[NoCoverage] StringLiteral
+src/core/payment.js:23:52
+-     if (elapsedMin < HOLD_MINUTES) return { payment: 'CONFIRMING', order: 'HOLD', releaseSlot: false };
++     if (elapsedMin < HOLD_MINUTES) return { payment: "", order: 'HOLD', releaseSlot: false };
+
+[NoCoverage] StringLiteral
+src/core/payment.js:23:73
+-     if (elapsedMin < HOLD_MINUTES) return { payment: 'CONFIRMING', order: 'HOLD', releaseSlot: false };
++     if (elapsedMin < HOLD_MINUTES) return { payment: 'CONFIRMING', order: "", releaseSlot: false };
+
+[NoCoverage] BooleanLiteral
+src/core/payment.js:23:94
+-     if (elapsedMin < HOLD_MINUTES) return { payment: 'CONFIRMING', order: 'HOLD', releaseSlot: false };
++     if (elapsedMin < HOLD_MINUTES) return { payment: 'CONFIRMING', order: 'HOLD', releaseSlot: true };
+
+[NoCoverage] ObjectLiteral
+src/core/payment.js:24:10
+-     return { payment: 'PENDING_REVIEW', order: 'NOT_CREATED', releaseSlot: true };
++     return {};
+
+[NoCoverage] StringLiteral
+src/core/payment.js:24:21
+-     return { payment: 'PENDING_REVIEW', order: 'NOT_CREATED', releaseSlot: true };
++     return { payment: "", order: 'NOT_CREATED', releaseSlot: true };
+
+[NoCoverage] StringLiteral
+src/core/payment.js:24:46
+-     return { payment: 'PENDING_REVIEW', order: 'NOT_CREATED', releaseSlot: true };
++     return { payment: 'PENDING_REVIEW', order: "", releaseSlot: true };
+
+[NoCoverage] BooleanLiteral
+src/core/payment.js:24:74
+-     return { payment: 'PENDING_REVIEW', order: 'NOT_CREATED', releaseSlot: true };
++     return { payment: 'PENDING_REVIEW', order: 'NOT_CREATED', releaseSlot: false };
+
+[NoCoverage] BlockStatement
+src/core/payment.js:28:42
+-   export function allowedMethods(userType) {
+-     return userType === 'member' ? ['wallet', 'linepay'] : ['linepay'];
+-   }
++   export function allowedMethods(userType) {}
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:29:10
+-     return userType === 'member' ? ['wallet', 'linepay'] : ['linepay'];
++     return true ? ['wallet', 'linepay'] : ['linepay'];
+
+[NoCoverage] ConditionalExpression
+src/core/payment.js:29:10
+-     return userType === 'member' ? ['wallet', 'linepay'] : ['linepay'];
++     return false ? ['wallet', 'linepay'] : ['linepay'];
+
+[NoCoverage] EqualityOperator
+src/core/payment.js:29:10
+-     return userType === 'member' ? ['wallet', 'linepay'] : ['linepay'];
++     return userType !== 'member' ? ['wallet', 'linepay'] : ['linepay'];
+
+[NoCoverage] StringLiteral
+src/core/payment.js:29:23
+-     return userType === 'member' ? ['wallet', 'linepay'] : ['linepay'];
++     return userType === "" ? ['wallet', 'linepay'] : ['linepay'];
+
+[NoCoverage] ArrayDeclaration
+src/core/payment.js:29:34
+-     return userType === 'member' ? ['wallet', 'linepay'] : ['linepay'];
++     return userType === 'member' ? [] : ['linepay'];
+
+[NoCoverage] StringLiteral
+src/core/payment.js:29:35
+-     return userType === 'member' ? ['wallet', 'linepay'] : ['linepay'];
++     return userType === 'member' ? ["", 'linepay'] : ['linepay'];
+
+[NoCoverage] StringLiteral
+src/core/payment.js:29:45
+-     return userType === 'member' ? ['wallet', 'linepay'] : ['linepay'];
++     return userType === 'member' ? ['wallet', ""] : ['linepay'];
+
+[NoCoverage] ArrayDeclaration
+src/core/payment.js:29:58
+-     return userType === 'member' ? ['wallet', 'linepay'] : ['linepay'];
++     return userType === 'member' ? ['wallet', 'linepay'] : [];
+
+[NoCoverage] StringLiteral
+src/core/payment.js:29:59
+-     return userType === 'member' ? ['wallet', 'linepay'] : ['linepay'];
++     return userType === 'member' ? ['wallet', 'linepay'] : [""];
+
+[NoCoverage] BlockStatement
+src/core/pricing.js:5:42
+-   export function priceOf(item, priceType) {
+-     return priceType === 'off' ? item.off : item.campus;
+-   }
++   export function priceOf(item, priceType) {}
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:6:10
+-     return priceType === 'off' ? item.off : item.campus;
++     return true ? item.off : item.campus;
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:6:10
+-     return priceType === 'off' ? item.off : item.campus;
++     return false ? item.off : item.campus;
+
+[NoCoverage] EqualityOperator
+src/core/pricing.js:6:10
+-     return priceType === 'off' ? item.off : item.campus;
++     return priceType !== 'off' ? item.off : item.campus;
+
+[NoCoverage] StringLiteral
+src/core/pricing.js:6:24
+-     return priceType === 'off' ? item.off : item.campus;
++     return priceType === "" ? item.off : item.campus;
+
+[NoCoverage] BlockStatement
+src/core/pricing.js:16:62
+-   export function linePrice(line, itemOf, priceType, bowlRule) {
+-     if (line.kind === 'bowl') {
+-       let p = 0;
+-       if (line.pick4 && line.pick4.length === 4) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
+-       for (const [id, q] of Object.entries(line.extras || {})) p += priceOf(itemOf(id), priceType) * q;
+-       return p * line.qty;
+-     }
+-     let p = priceOf(itemOf(line.id), priceType);
+-     for (const a of line.addons || []) p += priceOf(itemOf(a), priceType);
+-     return p * line.qty;
+-   }
++   export function linePrice(line, itemOf, priceType, bowlRule) {}
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:17:7
+-     if (line.kind === 'bowl') {
++     if (true) {
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:17:7
+-     if (line.kind === 'bowl') {
++     if (false) {
+
+[NoCoverage] EqualityOperator
+src/core/pricing.js:17:7
+-     if (line.kind === 'bowl') {
++     if (line.kind !== 'bowl') {
+
+[NoCoverage] StringLiteral
+src/core/pricing.js:17:21
+-     if (line.kind === 'bowl') {
++     if (line.kind === "") {
+
+[NoCoverage] BlockStatement
+src/core/pricing.js:17:29
+-     if (line.kind === 'bowl') {
+-       let p = 0;
+-       if (line.pick4 && line.pick4.length === 4) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
+-       for (const [id, q] of Object.entries(line.extras || {})) p += priceOf(itemOf(id), priceType) * q;
+-       return p * line.qty;
+-     }
++     if (line.kind === 'bowl') {}
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:19:9
+-       if (line.pick4 && line.pick4.length === 4) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
++       if (true) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:19:9
+-       if (line.pick4 && line.pick4.length === 4) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
++       if (false) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
+
+[NoCoverage] LogicalOperator
+src/core/pricing.js:19:9
+-       if (line.pick4 && line.pick4.length === 4) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
++       if (line.pick4 || line.pick4.length === 4) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:19:23
+-       if (line.pick4 && line.pick4.length === 4) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
++       if (line.pick4 && true) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
+
+[NoCoverage] EqualityOperator
+src/core/pricing.js:19:23
+-       if (line.pick4 && line.pick4.length === 4) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
++       if (line.pick4 && line.pick4.length !== 4) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
+
+[NoCoverage] AssignmentOperator
+src/core/pricing.js:19:48
+-       if (line.pick4 && line.pick4.length === 4) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
++       if (line.pick4 && line.pick4.length === 4) p -= priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:19:53
+-       if (line.pick4 && line.pick4.length === 4) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
++       if (line.pick4 && line.pick4.length === 4) p += true ? bowlRule.pick4.off : bowlRule.pick4.campus;
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:19:53
+-       if (line.pick4 && line.pick4.length === 4) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
++       if (line.pick4 && line.pick4.length === 4) p += false ? bowlRule.pick4.off : bowlRule.pick4.campus;
+
+[NoCoverage] EqualityOperator
+src/core/pricing.js:19:53
+-       if (line.pick4 && line.pick4.length === 4) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
++       if (line.pick4 && line.pick4.length === 4) p += priceType !== 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
+
+[NoCoverage] StringLiteral
+src/core/pricing.js:19:67
+-       if (line.pick4 && line.pick4.length === 4) p += priceType === 'off' ? bowlRule.pick4.off : bowlRule.pick4.campus;
++       if (line.pick4 && line.pick4.length === 4) p += priceType === "" ? bowlRule.pick4.off : bowlRule.pick4.campus;
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:20:42
+-       for (const [id, q] of Object.entries(line.extras || {})) p += priceOf(itemOf(id), priceType) * q;
++       for (const [id, q] of Object.entries(true)) p += priceOf(itemOf(id), priceType) * q;
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:20:42
+-       for (const [id, q] of Object.entries(line.extras || {})) p += priceOf(itemOf(id), priceType) * q;
++       for (const [id, q] of Object.entries(false)) p += priceOf(itemOf(id), priceType) * q;
+
+[NoCoverage] LogicalOperator
+src/core/pricing.js:20:42
+-       for (const [id, q] of Object.entries(line.extras || {})) p += priceOf(itemOf(id), priceType) * q;
++       for (const [id, q] of Object.entries(line.extras && {})) p += priceOf(itemOf(id), priceType) * q;
+
+[NoCoverage] AssignmentOperator
+src/core/pricing.js:20:62
+-       for (const [id, q] of Object.entries(line.extras || {})) p += priceOf(itemOf(id), priceType) * q;
++       for (const [id, q] of Object.entries(line.extras || {})) p -= priceOf(itemOf(id), priceType) * q;
+
+[NoCoverage] ArithmeticOperator
+src/core/pricing.js:20:67
+-       for (const [id, q] of Object.entries(line.extras || {})) p += priceOf(itemOf(id), priceType) * q;
++       for (const [id, q] of Object.entries(line.extras || {})) p += priceOf(itemOf(id), priceType) / q;
+
+[NoCoverage] ArithmeticOperator
+src/core/pricing.js:21:12
+-       return p * line.qty;
++       return p / line.qty;
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:24:19
+-     for (const a of line.addons || []) p += priceOf(itemOf(a), priceType);
++     for (const a of true) p += priceOf(itemOf(a), priceType);
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:24:19
+-     for (const a of line.addons || []) p += priceOf(itemOf(a), priceType);
++     for (const a of false) p += priceOf(itemOf(a), priceType);
+
+[NoCoverage] LogicalOperator
+src/core/pricing.js:24:19
+-     for (const a of line.addons || []) p += priceOf(itemOf(a), priceType);
++     for (const a of line.addons && []) p += priceOf(itemOf(a), priceType);
+
+[NoCoverage] ArrayDeclaration
+src/core/pricing.js:24:34
+-     for (const a of line.addons || []) p += priceOf(itemOf(a), priceType);
++     for (const a of line.addons || ["Stryker was here"]) p += priceOf(itemOf(a), priceType);
+
+[NoCoverage] AssignmentOperator
+src/core/pricing.js:24:38
+-     for (const a of line.addons || []) p += priceOf(itemOf(a), priceType);
++     for (const a of line.addons || []) p -= priceOf(itemOf(a), priceType);
+
+[NoCoverage] ArithmeticOperator
+src/core/pricing.js:25:10
+-     return p * line.qty;
++     return p / line.qty;
+
+[NoCoverage] BlockStatement
+src/core/pricing.js:29:37
+-   export function splitByStore(lines) {
+-     const g = {};
+-     for (const l of lines) (g[l.store] = g[l.store] || []).push(l);
+-     return g;
+-   }
++   export function splitByStore(lines) {}
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:31:40
+-     for (const l of lines) (g[l.store] = g[l.store] || []).push(l);
++     for (const l of lines) (g[l.store] = true).push(l);
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:31:40
+-     for (const l of lines) (g[l.store] = g[l.store] || []).push(l);
++     for (const l of lines) (g[l.store] = false).push(l);
+
+[NoCoverage] LogicalOperator
+src/core/pricing.js:31:40
+-     for (const l of lines) (g[l.store] = g[l.store] || []).push(l);
++     for (const l of lines) (g[l.store] = g[l.store] && []).push(l);
+
+[NoCoverage] ArrayDeclaration
+src/core/pricing.js:31:54
+-     for (const l of lines) (g[l.store] = g[l.store] || []).push(l);
++     for (const l of lines) (g[l.store] = g[l.store] || ["Stryker was here"]).push(l);
+
+[NoCoverage] ArrayDeclaration
+src/core/pricing.js:39:57
+-   export function validateBowl({ broth, usePick4, pick4 = [], extras = {} }) {
++   export function validateBowl({ broth, usePick4, pick4 = ["Stryker was here"], extras = {} }) {
+
+[NoCoverage] BlockStatement
+src/core/pricing.js:39:76
+-   export function validateBowl({ broth, usePick4, pick4 = [], extras = {} }) {
+-     if (!broth) return { ok: false, error: 'BROTH_REQUIRED' };
+-     if (usePick4 && pick4.length !== 4) return { ok: false, error: 'PICK4_NEEDS_EXACTLY_4' };
+-     if (new Set(pick4).size !== pick4.length) return { ok: false, error: 'PICK4_DUPLICATE' };
+-     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q > 0);
+-     if (!hasSomething) return { ok: false, error: 'EMPTY_BOWL' };
+-     return { ok: true };
+-   }
++   export function validateBowl({ broth, usePick4, pick4 = [], extras = {} }) {}
+
+[NoCoverage] BooleanLiteral
+src/core/pricing.js:40:7
+-     if (!broth) return { ok: false, error: 'BROTH_REQUIRED' };
++     if (broth) return { ok: false, error: 'BROTH_REQUIRED' };
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:40:7
+-     if (!broth) return { ok: false, error: 'BROTH_REQUIRED' };
++     if (true) return { ok: false, error: 'BROTH_REQUIRED' };
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:40:7
+-     if (!broth) return { ok: false, error: 'BROTH_REQUIRED' };
++     if (false) return { ok: false, error: 'BROTH_REQUIRED' };
+
+[NoCoverage] ObjectLiteral
+src/core/pricing.js:40:22
+-     if (!broth) return { ok: false, error: 'BROTH_REQUIRED' };
++     if (!broth) return {};
+
+[NoCoverage] BooleanLiteral
+src/core/pricing.js:40:28
+-     if (!broth) return { ok: false, error: 'BROTH_REQUIRED' };
++     if (!broth) return { ok: true, error: 'BROTH_REQUIRED' };
+
+[NoCoverage] StringLiteral
+src/core/pricing.js:40:42
+-     if (!broth) return { ok: false, error: 'BROTH_REQUIRED' };
++     if (!broth) return { ok: false, error: "" };
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:41:7
+-     if (usePick4 && pick4.length !== 4) return { ok: false, error: 'PICK4_NEEDS_EXACTLY_4' };
++     if (true) return { ok: false, error: 'PICK4_NEEDS_EXACTLY_4' };
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:41:7
+-     if (usePick4 && pick4.length !== 4) return { ok: false, error: 'PICK4_NEEDS_EXACTLY_4' };
++     if (false) return { ok: false, error: 'PICK4_NEEDS_EXACTLY_4' };
+
+[NoCoverage] LogicalOperator
+src/core/pricing.js:41:7
+-     if (usePick4 && pick4.length !== 4) return { ok: false, error: 'PICK4_NEEDS_EXACTLY_4' };
++     if (usePick4 || pick4.length !== 4) return { ok: false, error: 'PICK4_NEEDS_EXACTLY_4' };
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:41:19
+-     if (usePick4 && pick4.length !== 4) return { ok: false, error: 'PICK4_NEEDS_EXACTLY_4' };
++     if (usePick4 && true) return { ok: false, error: 'PICK4_NEEDS_EXACTLY_4' };
+
+[NoCoverage] EqualityOperator
+src/core/pricing.js:41:19
+-     if (usePick4 && pick4.length !== 4) return { ok: false, error: 'PICK4_NEEDS_EXACTLY_4' };
++     if (usePick4 && pick4.length === 4) return { ok: false, error: 'PICK4_NEEDS_EXACTLY_4' };
+
+[NoCoverage] ObjectLiteral
+src/core/pricing.js:41:46
+-     if (usePick4 && pick4.length !== 4) return { ok: false, error: 'PICK4_NEEDS_EXACTLY_4' };
++     if (usePick4 && pick4.length !== 4) return {};
+
+[NoCoverage] BooleanLiteral
+src/core/pricing.js:41:52
+-     if (usePick4 && pick4.length !== 4) return { ok: false, error: 'PICK4_NEEDS_EXACTLY_4' };
++     if (usePick4 && pick4.length !== 4) return { ok: true, error: 'PICK4_NEEDS_EXACTLY_4' };
+
+[NoCoverage] StringLiteral
+src/core/pricing.js:41:66
+-     if (usePick4 && pick4.length !== 4) return { ok: false, error: 'PICK4_NEEDS_EXACTLY_4' };
++     if (usePick4 && pick4.length !== 4) return { ok: false, error: "" };
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:42:7
+-     if (new Set(pick4).size !== pick4.length) return { ok: false, error: 'PICK4_DUPLICATE' };
++     if (true) return { ok: false, error: 'PICK4_DUPLICATE' };
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:42:7
+-     if (new Set(pick4).size !== pick4.length) return { ok: false, error: 'PICK4_DUPLICATE' };
++     if (false) return { ok: false, error: 'PICK4_DUPLICATE' };
+
+[NoCoverage] EqualityOperator
+src/core/pricing.js:42:7
+-     if (new Set(pick4).size !== pick4.length) return { ok: false, error: 'PICK4_DUPLICATE' };
++     if (new Set(pick4).size === pick4.length) return { ok: false, error: 'PICK4_DUPLICATE' };
+
+[NoCoverage] ObjectLiteral
+src/core/pricing.js:42:52
+-     if (new Set(pick4).size !== pick4.length) return { ok: false, error: 'PICK4_DUPLICATE' };
++     if (new Set(pick4).size !== pick4.length) return {};
+
+[NoCoverage] BooleanLiteral
+src/core/pricing.js:42:58
+-     if (new Set(pick4).size !== pick4.length) return { ok: false, error: 'PICK4_DUPLICATE' };
++     if (new Set(pick4).size !== pick4.length) return { ok: true, error: 'PICK4_DUPLICATE' };
+
+[NoCoverage] StringLiteral
+src/core/pricing.js:42:72
+-     if (new Set(pick4).size !== pick4.length) return { ok: false, error: 'PICK4_DUPLICATE' };
++     if (new Set(pick4).size !== pick4.length) return { ok: false, error: "" };
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:43:24
+-     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q > 0);
++     const hasSomething = true;
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:43:24
+-     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q > 0);
++     const hasSomething = false;
+
+[NoCoverage] LogicalOperator
+src/core/pricing.js:43:24
+-     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q > 0);
++     const hasSomething = usePick4 && pick4.length === 4 && Object.values(extras).some(q => q > 0);
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:43:25
+-     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q > 0);
++     const hasSomething = (false) || Object.values(extras).some((q) => q > 0);
+
+[NoCoverage] LogicalOperator
+src/core/pricing.js:43:25
+-     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q > 0);
++     const hasSomething = (usePick4 || pick4.length === 4) || Object.values(extras).some((q) => q > 0);
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:43:37
+-     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q > 0);
++     const hasSomething = (usePick4 && true) || Object.values(extras).some((q) => q > 0);
+
+[NoCoverage] EqualityOperator
+src/core/pricing.js:43:37
+-     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q > 0);
++     const hasSomething = (usePick4 && pick4.length !== 4) || Object.values(extras).some((q) => q > 0);
+
+[NoCoverage] MethodExpression
+src/core/pricing.js:43:60
+-     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q > 0);
++     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).every(q => q > 0);
+
+[NoCoverage] ArrowFunction
+src/core/pricing.js:43:87
+-     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q > 0);
++     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some(() => undefined);
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:43:94
+-     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q > 0);
++     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => true);
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:43:94
+-     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q > 0);
++     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => false);
+
+[NoCoverage] EqualityOperator
+src/core/pricing.js:43:94
+-     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q > 0);
++     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q >= 0);
+
+[NoCoverage] EqualityOperator
+src/core/pricing.js:43:94
+-     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q > 0);
++     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q <= 0);
+
+[NoCoverage] BooleanLiteral
+src/core/pricing.js:44:7
+-     if (!hasSomething) return { ok: false, error: 'EMPTY_BOWL' };
++     if (hasSomething) return { ok: false, error: 'EMPTY_BOWL' };
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:44:7
+-     if (!hasSomething) return { ok: false, error: 'EMPTY_BOWL' };
++     if (true) return { ok: false, error: 'EMPTY_BOWL' };
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:44:7
+-     if (!hasSomething) return { ok: false, error: 'EMPTY_BOWL' };
++     if (false) return { ok: false, error: 'EMPTY_BOWL' };
+
+[NoCoverage] ObjectLiteral
+src/core/pricing.js:44:29
+-     if (!hasSomething) return { ok: false, error: 'EMPTY_BOWL' };
++     if (!hasSomething) return {};
+
+[NoCoverage] BooleanLiteral
+src/core/pricing.js:44:35
+-     if (!hasSomething) return { ok: false, error: 'EMPTY_BOWL' };
++     if (!hasSomething) return { ok: true, error: 'EMPTY_BOWL' };
+
+[NoCoverage] StringLiteral
+src/core/pricing.js:44:49
+-     if (!hasSomething) return { ok: false, error: 'EMPTY_BOWL' };
++     if (!hasSomething) return { ok: false, error: "" };
+
+[NoCoverage] ObjectLiteral
+src/core/pricing.js:45:10
+-     return { ok: true };
++     return {};
+
+[NoCoverage] BooleanLiteral
+src/core/pricing.js:45:16
+-     return { ok: true };
++     return { ok: false };
+
+[NoCoverage] BlockStatement
+src/core/pricing.js:55:53
+-   export function canAttach(addonId, mainItem, store) {
+-     if (!mainItem || !mainItem.addonGroup) return false;
+-     const g = (store.addonGroups || {})[mainItem.addonGroup];
+-     return !!g && g.items.some((it) => it.id === addonId);
+-   }
++   export function canAttach(addonId, mainItem, store) {}
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:56:7
+-     if (!mainItem || !mainItem.addonGroup) return false;
++     if (true) return false;
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:56:7
+-     if (!mainItem || !mainItem.addonGroup) return false;
++     if (false) return false;
+
+[NoCoverage] LogicalOperator
+src/core/pricing.js:56:7
+-     if (!mainItem || !mainItem.addonGroup) return false;
++     if (!mainItem && !mainItem.addonGroup) return false;
+
+[NoCoverage] BooleanLiteral
+src/core/pricing.js:56:7
+-     if (!mainItem || !mainItem.addonGroup) return false;
++     if (mainItem || !mainItem.addonGroup) return false;
+
+[NoCoverage] BooleanLiteral
+src/core/pricing.js:56:20
+-     if (!mainItem || !mainItem.addonGroup) return false;
++     if (!mainItem || mainItem.addonGroup) return false;
+
+[NoCoverage] BooleanLiteral
+src/core/pricing.js:56:49
+-     if (!mainItem || !mainItem.addonGroup) return false;
++     if (!mainItem || !mainItem.addonGroup) return true;
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:57:14
+-     const g = (store.addonGroups || {})[mainItem.addonGroup];
++     const g = (true)[mainItem.addonGroup];
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:57:14
+-     const g = (store.addonGroups || {})[mainItem.addonGroup];
++     const g = (false)[mainItem.addonGroup];
+
+[NoCoverage] LogicalOperator
+src/core/pricing.js:57:14
+-     const g = (store.addonGroups || {})[mainItem.addonGroup];
++     const g = (store.addonGroups && {})[mainItem.addonGroup];
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:58:10
+-     return !!g && g.items.some((it) => it.id === addonId);
++     return true;
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:58:10
+-     return !!g && g.items.some((it) => it.id === addonId);
++     return false;
+
+[NoCoverage] LogicalOperator
+src/core/pricing.js:58:10
+-     return !!g && g.items.some((it) => it.id === addonId);
++     return !!g || g.items.some(it => it.id === addonId);
+
+[NoCoverage] BooleanLiteral
+src/core/pricing.js:58:10
+-     return !!g && g.items.some((it) => it.id === addonId);
++     return !g && g.items.some((it) => it.id === addonId);
+
+[NoCoverage] BooleanLiteral
+src/core/pricing.js:58:11
+-     return !!g && g.items.some((it) => it.id === addonId);
++     return !g && g.items.some((it) => it.id === addonId);
+
+[NoCoverage] MethodExpression
+src/core/pricing.js:58:17
+-     return !!g && g.items.some((it) => it.id === addonId);
++     return !!g && g.items.every(it => it.id === addonId);
+
+[NoCoverage] ArrowFunction
+src/core/pricing.js:58:30
+-     return !!g && g.items.some((it) => it.id === addonId);
++     return !!g && g.items.some(() => undefined);
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:58:38
+-     return !!g && g.items.some((it) => it.id === addonId);
++     return !!g && g.items.some((it) => true);
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:58:38
+-     return !!g && g.items.some((it) => it.id === addonId);
++     return !!g && g.items.some((it) => false);
+
+[NoCoverage] EqualityOperator
+src/core/pricing.js:58:38
+-     return !!g && g.items.some((it) => it.id === addonId);
++     return !!g && g.items.some((it) => it.id !== addonId);
+
+[NoCoverage] BlockStatement
+src/core/pricing.js:62:42
+-   export function removeLine(lines, index) {
+-     return lines.filter((_, i) => i !== index);
+-   }
++   export function removeLine(lines, index) {}
+
+[NoCoverage] MethodExpression
+src/core/pricing.js:63:10
+-     return lines.filter((_, i) => i !== index);
++     return lines;
+
+[NoCoverage] ArrowFunction
+src/core/pricing.js:63:23
+-     return lines.filter((_, i) => i !== index);
++     return lines.filter(() => undefined);
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:63:33
+-     return lines.filter((_, i) => i !== index);
++     return lines.filter((_, i) => true);
+
+[NoCoverage] ConditionalExpression
+src/core/pricing.js:63:33
+-     return lines.filter((_, i) => i !== index);
++     return lines.filter((_, i) => false);
+
+[NoCoverage] EqualityOperator
+src/core/pricing.js:63:33
+-     return lines.filter((_, i) => i !== index);
++     return lines.filter((_, i) => i === index);
+
+[NoCoverage] BlockStatement
+src/core/promo.js:13:58
+-   export function promosFor(promotions, lines, itemOf, at) {
+-     if (!promotions) return [];
+-     const m = at.getHours() * 60 + at.getMinutes();
+-     const out = [];
+-     for (const p of promotions) {
+-       const [h, mm] = p.before.split(':').map(Number);
+-       if (m >= h * 60 + mm) continue;
+-       let n = 0;
+-       for (const l of lines) {
+-         if (l.kind !== 'item') continue;
+-         const it = itemOf(l.id);
+-         if (p.triggerMatch && p.triggerMatch.some((k) => it.name.includes(k))) n += l.qty;
+-         if (p.triggerPromoTag && it.promoTag === p.triggerPromoTag) n += l.qty;
+-       }
+-       if (n > 0) out.push({ promo: p, count: 1 }); // 每種優惠每筆訂單限贈一份
+-     }
+-     return out;
+-   }
++   export function promosFor(promotions, lines, itemOf, at) {}
+
+[NoCoverage] BooleanLiteral
+src/core/promo.js:14:7
+-     if (!promotions) return [];
++     if (promotions) return [];
+
+[NoCoverage] ConditionalExpression
+src/core/promo.js:14:7
+-     if (!promotions) return [];
++     if (true) return [];
+
+[NoCoverage] ConditionalExpression
+src/core/promo.js:14:7
+-     if (!promotions) return [];
++     if (false) return [];
+
+[NoCoverage] ArrayDeclaration
+src/core/promo.js:14:27
+-     if (!promotions) return [];
++     if (!promotions) return ["Stryker was here"];
+
+[NoCoverage] ArithmeticOperator
+src/core/promo.js:15:13
+-     const m = at.getHours() * 60 + at.getMinutes();
++     const m = at.getHours() * 60 - at.getMinutes();
+
+[NoCoverage] ArithmeticOperator
+src/core/promo.js:15:13
+-     const m = at.getHours() * 60 + at.getMinutes();
++     const m = at.getHours() / 60 + at.getMinutes();
+
+[NoCoverage] ArrayDeclaration
+src/core/promo.js:16:15
+-     const out = [];
++     const out = ["Stryker was here"];
+
+[NoCoverage] BlockStatement
+src/core/promo.js:17:31
+-     for (const p of promotions) {
+-       const [h, mm] = p.before.split(':').map(Number);
+-       if (m >= h * 60 + mm) continue;
+-       let n = 0;
+-       for (const l of lines) {
+-         if (l.kind !== 'item') continue;
+-         const it = itemOf(l.id);
+-         if (p.triggerMatch && p.triggerMatch.some((k) => it.name.includes(k))) n += l.qty;
+-         if (p.triggerPromoTag && it.promoTag === p.triggerPromoTag) n += l.qty;
+-       }
+-       if (n > 0) out.push({ promo: p, count: 1 }); // 每種優惠每筆訂單限贈一份
+-     }
++     for (const p of promotions) {}
+
+[NoCoverage] StringLiteral
+src/core/promo.js:18:36
+-       const [h, mm] = p.before.split(':').map(Number);
++       const [h, mm] = p.before.split("").map(Number);
+
+[NoCoverage] ConditionalExpression
+src/core/promo.js:19:9
+-       if (m >= h * 60 + mm) continue;
++       if (true) continue;
+
+[NoCoverage] ConditionalExpression
+src/core/promo.js:19:9
+-       if (m >= h * 60 + mm) continue;
++       if (false) continue;
+
+[NoCoverage] EqualityOperator
+src/core/promo.js:19:9
+-       if (m >= h * 60 + mm) continue;
++       if (m > h * 60 + mm) continue;
+
+[NoCoverage] EqualityOperator
+src/core/promo.js:19:9
+-       if (m >= h * 60 + mm) continue;
++       if (m < h * 60 + mm) continue;
+
+[NoCoverage] ArithmeticOperator
+src/core/promo.js:19:14
+-       if (m >= h * 60 + mm) continue;
++       if (m >= h * 60 - mm) continue;
+
+[NoCoverage] ArithmeticOperator
+src/core/promo.js:19:14
+-       if (m >= h * 60 + mm) continue;
++       if (m >= h / 60 + mm) continue;
+
+[NoCoverage] BlockStatement
+src/core/promo.js:21:28
+-       for (const l of lines) {
+-         if (l.kind !== 'item') continue;
+-         const it = itemOf(l.id);
+-         if (p.triggerMatch && p.triggerMatch.some((k) => it.name.includes(k))) n += l.qty;
+-         if (p.triggerPromoTag && it.promoTag === p.triggerPromoTag) n += l.qty;
+-       }
++       for (const l of lines) {}
+
+[NoCoverage] ConditionalExpression
+src/core/promo.js:22:11
+-         if (l.kind !== 'item') continue;
++         if (true) continue;
+
+[NoCoverage] ConditionalExpression
+src/core/promo.js:22:11
+-         if (l.kind !== 'item') continue;
++         if (false) continue;
+
+[NoCoverage] EqualityOperator
+src/core/promo.js:22:11
+-         if (l.kind !== 'item') continue;
++         if (l.kind === 'item') continue;
+
+[NoCoverage] StringLiteral
+src/core/promo.js:22:22
+-         if (l.kind !== 'item') continue;
++         if (l.kind !== "") continue;
+
+[NoCoverage] ConditionalExpression
+src/core/promo.js:24:11
+-         if (p.triggerMatch && p.triggerMatch.some((k) => it.name.includes(k))) n += l.qty;
++         if (true) n += l.qty;
+
+[NoCoverage] ConditionalExpression
+src/core/promo.js:24:11
+-         if (p.triggerMatch && p.triggerMatch.some((k) => it.name.includes(k))) n += l.qty;
++         if (false) n += l.qty;
+
+[NoCoverage] LogicalOperator
+src/core/promo.js:24:11
+-         if (p.triggerMatch && p.triggerMatch.some((k) => it.name.includes(k))) n += l.qty;
++         if (p.triggerMatch || p.triggerMatch.some(k => it.name.includes(k))) n += l.qty;
+
+[NoCoverage] MethodExpression
+src/core/promo.js:24:29
+-         if (p.triggerMatch && p.triggerMatch.some((k) => it.name.includes(k))) n += l.qty;
++         if (p.triggerMatch && p.triggerMatch.every(k => it.name.includes(k))) n += l.qty;
+
+[NoCoverage] ArrowFunction
+src/core/promo.js:24:49
+-         if (p.triggerMatch && p.triggerMatch.some((k) => it.name.includes(k))) n += l.qty;
++         if (p.triggerMatch && p.triggerMatch.some(() => undefined)) n += l.qty;
+
+[NoCoverage] AssignmentOperator
+src/core/promo.js:24:78
+-         if (p.triggerMatch && p.triggerMatch.some((k) => it.name.includes(k))) n += l.qty;
++         if (p.triggerMatch && p.triggerMatch.some((k) => it.name.includes(k))) n -= l.qty;
+
+[NoCoverage] ConditionalExpression
+src/core/promo.js:25:11
+-         if (p.triggerPromoTag && it.promoTag === p.triggerPromoTag) n += l.qty;
++         if (true) n += l.qty;
+
+[NoCoverage] ConditionalExpression
+src/core/promo.js:25:11
+-         if (p.triggerPromoTag && it.promoTag === p.triggerPromoTag) n += l.qty;
++         if (false) n += l.qty;
+
+[NoCoverage] LogicalOperator
+src/core/promo.js:25:11
+-         if (p.triggerPromoTag && it.promoTag === p.triggerPromoTag) n += l.qty;
++         if (p.triggerPromoTag || it.promoTag === p.triggerPromoTag) n += l.qty;
+
+[NoCoverage] ConditionalExpression
+src/core/promo.js:25:32
+-         if (p.triggerPromoTag && it.promoTag === p.triggerPromoTag) n += l.qty;
++         if (p.triggerPromoTag && true) n += l.qty;
+
+[NoCoverage] EqualityOperator
+src/core/promo.js:25:32
+-         if (p.triggerPromoTag && it.promoTag === p.triggerPromoTag) n += l.qty;
++         if (p.triggerPromoTag && it.promoTag !== p.triggerPromoTag) n += l.qty;
+
+[NoCoverage] AssignmentOperator
+src/core/promo.js:25:67
+-         if (p.triggerPromoTag && it.promoTag === p.triggerPromoTag) n += l.qty;
++         if (p.triggerPromoTag && it.promoTag === p.triggerPromoTag) n -= l.qty;
+
+[NoCoverage] ConditionalExpression
+src/core/promo.js:27:9
+-       if (n > 0) out.push({ promo: p, count: 1 }); // 每種優惠每筆訂單限贈一份
++       if (true) out.push({ promo: p, count: 1 }); // 每種優惠每筆訂單限贈一份
+
+[NoCoverage] ConditionalExpression
+src/core/promo.js:27:9
+-       if (n > 0) out.push({ promo: p, count: 1 }); // 每種優惠每筆訂單限贈一份
++       if (false) out.push({ promo: p, count: 1 }); // 每種優惠每筆訂單限贈一份
+
+[NoCoverage] EqualityOperator
+src/core/promo.js:27:9
+-       if (n > 0) out.push({ promo: p, count: 1 }); // 每種優惠每筆訂單限贈一份
++       if (n >= 0) out.push({ promo: p, count: 1 }); // 每種優惠每筆訂單限贈一份
+
+[NoCoverage] EqualityOperator
+src/core/promo.js:27:9
+-       if (n > 0) out.push({ promo: p, count: 1 }); // 每種優惠每筆訂單限贈一份
++       if (n <= 0) out.push({ promo: p, count: 1 }); // 每種優惠每筆訂單限贈一份
+
+[NoCoverage] ObjectLiteral
+src/core/promo.js:27:25
+-       if (n > 0) out.push({ promo: p, count: 1 }); // 每種優惠每筆訂單限贈一份
++       if (n > 0) out.push({}); // 每種優惠每筆訂單限贈一份
+
+[NoCoverage] ArrayDeclaration
+src/core/settlement.js:4:17
+-   const HOLDING = ['SUBMITTED', 'ACCEPTED', 'READY'];
++   const HOLDING = [];
+
+[NoCoverage] StringLiteral
+src/core/settlement.js:4:18
+-   const HOLDING = ['SUBMITTED', 'ACCEPTED', 'READY'];
++   const HOLDING = ["", 'ACCEPTED', 'READY'];
+
+[NoCoverage] StringLiteral
+src/core/settlement.js:4:31
+-   const HOLDING = ['SUBMITTED', 'ACCEPTED', 'READY'];
++   const HOLDING = ['SUBMITTED', "", 'READY'];
+
+[NoCoverage] StringLiteral
+src/core/settlement.js:4:43
+-   const HOLDING = ['SUBMITTED', 'ACCEPTED', 'READY'];
++   const HOLDING = ['SUBMITTED', 'ACCEPTED', ""];
+
+[NoCoverage] ArrayDeclaration
+src/core/settlement.js:5:20
+-   const SETTLEABLE = ['PICKED_UP', 'NO_SHOW'];
++   const SETTLEABLE = [];
+
+[NoCoverage] StringLiteral
+src/core/settlement.js:5:21
+-   const SETTLEABLE = ['PICKED_UP', 'NO_SHOW'];
++   const SETTLEABLE = ["", 'NO_SHOW'];
+
+[NoCoverage] StringLiteral
+src/core/settlement.js:5:34
+-   const SETTLEABLE = ['PICKED_UP', 'NO_SHOW'];
++   const SETTLEABLE = ['PICKED_UP', ""];
+
+[NoCoverage] BlockStatement
+src/core/settlement.js:8:42
+-   export function fundsOf(orders, storeId) {
+-     const paid = orders.filter((o) => o.store === storeId && o.payment && !o.refunded);
+-     const holding = paid.filter((o) => HOLDING.includes(o.status));
+-     const ready = paid.filter((o) => SETTLEABLE.includes(o.status) && !o.settledId);
+-     const sum = (a) => a.reduce((x, o) => x + o.total, 0);
+-     return { holding, ready, holdAmt: sum(holding), readyAmt: sum(ready) };
+-   }
++   export function fundsOf(orders, storeId) {}
+
+[NoCoverage] MethodExpression
+src/core/settlement.js:9:16
+-     const paid = orders.filter((o) => o.store === storeId && o.payment && !o.refunded);
++     const paid = orders;
+
+[NoCoverage] ArrowFunction
+src/core/settlement.js:9:30
+-     const paid = orders.filter((o) => o.store === storeId && o.payment && !o.refunded);
++     const paid = orders.filter(() => undefined);
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:9:37
+-     const paid = orders.filter((o) => o.store === storeId && o.payment && !o.refunded);
++     const paid = orders.filter((o) => true);
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:9:37
+-     const paid = orders.filter((o) => o.store === storeId && o.payment && !o.refunded);
++     const paid = orders.filter((o) => false);
+
+[NoCoverage] LogicalOperator
+src/core/settlement.js:9:37
+-     const paid = orders.filter((o) => o.store === storeId && o.payment && !o.refunded);
++     const paid = orders.filter((o) => o.store === storeId && o.payment || !o.refunded);
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:9:37
+-     const paid = orders.filter((o) => o.store === storeId && o.payment && !o.refunded);
++     const paid = orders.filter((o) => true && !o.refunded);
+
+[NoCoverage] LogicalOperator
+src/core/settlement.js:9:37
+-     const paid = orders.filter((o) => o.store === storeId && o.payment && !o.refunded);
++     const paid = orders.filter((o) => o.store === storeId || o.payment && !o.refunded);
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:9:37
+-     const paid = orders.filter((o) => o.store === storeId && o.payment && !o.refunded);
++     const paid = orders.filter((o) => true && o.payment && !o.refunded);
+
+[NoCoverage] EqualityOperator
+src/core/settlement.js:9:37
+-     const paid = orders.filter((o) => o.store === storeId && o.payment && !o.refunded);
++     const paid = orders.filter((o) => o.store !== storeId && o.payment && !o.refunded);
+
+[NoCoverage] BooleanLiteral
+src/core/settlement.js:9:73
+-     const paid = orders.filter((o) => o.store === storeId && o.payment && !o.refunded);
++     const paid = orders.filter((o) => o.store === storeId && o.payment && o.refunded);
+
+[NoCoverage] MethodExpression
+src/core/settlement.js:10:19
+-     const holding = paid.filter((o) => HOLDING.includes(o.status));
++     const holding = paid;
+
+[NoCoverage] ArrowFunction
+src/core/settlement.js:10:31
+-     const holding = paid.filter((o) => HOLDING.includes(o.status));
++     const holding = paid.filter(() => undefined);
+
+[NoCoverage] MethodExpression
+src/core/settlement.js:11:17
+-     const ready = paid.filter((o) => SETTLEABLE.includes(o.status) && !o.settledId);
++     const ready = paid;
+
+[NoCoverage] ArrowFunction
+src/core/settlement.js:11:29
+-     const ready = paid.filter((o) => SETTLEABLE.includes(o.status) && !o.settledId);
++     const ready = paid.filter(() => undefined);
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:11:36
+-     const ready = paid.filter((o) => SETTLEABLE.includes(o.status) && !o.settledId);
++     const ready = paid.filter((o) => true);
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:11:36
+-     const ready = paid.filter((o) => SETTLEABLE.includes(o.status) && !o.settledId);
++     const ready = paid.filter((o) => false);
+
+[NoCoverage] LogicalOperator
+src/core/settlement.js:11:36
+-     const ready = paid.filter((o) => SETTLEABLE.includes(o.status) && !o.settledId);
++     const ready = paid.filter((o) => SETTLEABLE.includes(o.status) || !o.settledId);
+
+[NoCoverage] BooleanLiteral
+src/core/settlement.js:11:69
+-     const ready = paid.filter((o) => SETTLEABLE.includes(o.status) && !o.settledId);
++     const ready = paid.filter((o) => SETTLEABLE.includes(o.status) && o.settledId);
+
+[NoCoverage] ArrowFunction
+src/core/settlement.js:12:15
+-     const sum = (a) => a.reduce((x, o) => x + o.total, 0);
++     const sum = () => undefined;
+
+[NoCoverage] ArrowFunction
+src/core/settlement.js:12:31
+-     const sum = (a) => a.reduce((x, o) => x + o.total, 0);
++     const sum = (a) => a.reduce(() => undefined, 0);
+
+[NoCoverage] ArithmeticOperator
+src/core/settlement.js:12:41
+-     const sum = (a) => a.reduce((x, o) => x + o.total, 0);
++     const sum = (a) => a.reduce((x, o) => x - o.total, 0);
+
+[NoCoverage] ObjectLiteral
+src/core/settlement.js:13:10
+-     return { holding, ready, holdAmt: sum(holding), readyAmt: sum(ready) };
++     return {};
+
+[NoCoverage] BlockStatement
+src/core/settlement.js:20:86
+-   export function runSettlement(orders, storeIds, { feeRate = 0, date, startSeq = 1 }) {
+-     const out = orders.map((o) => ({ ...o }));
+-     const settlements = [];
+-     let seq = startSeq;
+-     for (const sid of storeIds) {
+-       const f = fundsOf(out, sid);
+-       if (!f.readyAmt) continue;
+-       const fee = Math.round(f.readyAmt * feeRate);
+-       const id = `P${date.replace(/-/g, '')}-${String(seq++).padStart(3, '0')}`;
+-       for (const o of f.ready) o.settledId = id;
+-       settlements.push({ id, store: sid, gross: f.readyAmt, fee, net: f.readyAmt - fee, orders: f.ready.map((o) => o.no) });
+-     }
+-     return { settlements, orders: out };
+-   }
++   export function runSettlement(orders, storeIds, { feeRate = 0, date, startSeq = 1 }) {}
+
+[NoCoverage] ArrowFunction
+src/core/settlement.js:21:26
+-     const out = orders.map((o) => ({ ...o }));
++     const out = orders.map(() => undefined);
+
+[NoCoverage] ObjectLiteral
+src/core/settlement.js:21:34
+-     const out = orders.map((o) => ({ ...o }));
++     const out = orders.map((o) => ({}));
+
+[NoCoverage] ArrayDeclaration
+src/core/settlement.js:22:23
+-     const settlements = [];
++     const settlements = ["Stryker was here"];
+
+[NoCoverage] BlockStatement
+src/core/settlement.js:24:31
+-     for (const sid of storeIds) {
+-       const f = fundsOf(out, sid);
+-       if (!f.readyAmt) continue;
+-       const fee = Math.round(f.readyAmt * feeRate);
+-       const id = `P${date.replace(/-/g, '')}-${String(seq++).padStart(3, '0')}`;
+-       for (const o of f.ready) o.settledId = id;
+-       settlements.push({ id, store: sid, gross: f.readyAmt, fee, net: f.readyAmt - fee, orders: f.ready.map((o) => o.no) });
+-     }
++     for (const sid of storeIds) {}
+
+[NoCoverage] BooleanLiteral
+src/core/settlement.js:26:9
+-       if (!f.readyAmt) continue;
++       if (f.readyAmt) continue;
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:26:9
+-       if (!f.readyAmt) continue;
++       if (true) continue;
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:26:9
+-       if (!f.readyAmt) continue;
++       if (false) continue;
+
+[NoCoverage] ArithmeticOperator
+src/core/settlement.js:27:28
+-       const fee = Math.round(f.readyAmt * feeRate);
++       const fee = Math.round(f.readyAmt / feeRate);
+
+[NoCoverage] StringLiteral
+src/core/settlement.js:28:16
+-       const id = `P${date.replace(/-/g, '')}-${String(seq++).padStart(3, '0')}`;
++       const id = ``;
+
+[NoCoverage] StringLiteral
+src/core/settlement.js:28:39
+-       const id = `P${date.replace(/-/g, '')}-${String(seq++).padStart(3, '0')}`;
++       const id = `P${date.replace(/-/g, "Stryker was here!")}-${String(seq++).padStart(3, '0')}`;
+
+[NoCoverage] UpdateOperator
+src/core/settlement.js:28:53
+-       const id = `P${date.replace(/-/g, '')}-${String(seq++).padStart(3, '0')}`;
++       const id = `P${date.replace(/-/g, '')}-${String(seq--).padStart(3, '0')}`;
+
+[NoCoverage] StringLiteral
+src/core/settlement.js:28:72
+-       const id = `P${date.replace(/-/g, '')}-${String(seq++).padStart(3, '0')}`;
++       const id = `P${date.replace(/-/g, '')}-${String(seq++).padStart(3, "")}`;
+
+[NoCoverage] ObjectLiteral
+src/core/settlement.js:30:22
+-       settlements.push({ id, store: sid, gross: f.readyAmt, fee, net: f.readyAmt - fee, orders: f.ready.map((o) => o.no) });
++       settlements.push({});
+
+[NoCoverage] ArithmeticOperator
+src/core/settlement.js:30:69
+-       settlements.push({ id, store: sid, gross: f.readyAmt, fee, net: f.readyAmt - fee, orders: f.ready.map((o) => o.no) });
++       settlements.push({ id, store: sid, gross: f.readyAmt, fee, net: f.readyAmt + fee, orders: f.ready.map((o) => o.no) });
+
+[NoCoverage] ArrowFunction
+src/core/settlement.js:30:107
+-       settlements.push({ id, store: sid, gross: f.readyAmt, fee, net: f.readyAmt - fee, orders: f.ready.map((o) => o.no) });
++       settlements.push({ id, store: sid, gross: f.readyAmt, fee, net: f.readyAmt - fee, orders: f.ready.map(() => undefined) });
+
+[NoCoverage] ObjectLiteral
+src/core/settlement.js:32:10
+-     return { settlements, orders: out };
++     return {};
+
+[NoCoverage] BlockStatement
+src/core/settlement.js:39:47
+-   export function reconcile(ledger, balanceSum) {
+-     let expected = 0;
+-     for (const e of ledger) {
+-       if (e.type === 'TOPUP') expected += e.amt;
+-       else if (e.type === 'PAY' && e.method === 'wallet') expected -= e.amt;
+-       else if (e.type === 'REFUND' && e.method === 'wallet') expected += e.amt;
+-     }
+-     return { expected, actual: balanceSum, ok: expected === balanceSum };
+-   }
++   export function reconcile(ledger, balanceSum) {}
+
+[NoCoverage] BlockStatement
+src/core/settlement.js:41:27
+-     for (const e of ledger) {
+-       if (e.type === 'TOPUP') expected += e.amt;
+-       else if (e.type === 'PAY' && e.method === 'wallet') expected -= e.amt;
+-       else if (e.type === 'REFUND' && e.method === 'wallet') expected += e.amt;
+-     }
++     for (const e of ledger) {}
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:42:9
+-       if (e.type === 'TOPUP') expected += e.amt;
++       if (true) expected += e.amt;
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:42:9
+-       if (e.type === 'TOPUP') expected += e.amt;
++       if (false) expected += e.amt;
+
+[NoCoverage] EqualityOperator
+src/core/settlement.js:42:9
+-       if (e.type === 'TOPUP') expected += e.amt;
++       if (e.type !== 'TOPUP') expected += e.amt;
+
+[NoCoverage] StringLiteral
+src/core/settlement.js:42:20
+-       if (e.type === 'TOPUP') expected += e.amt;
++       if (e.type === "") expected += e.amt;
+
+[NoCoverage] AssignmentOperator
+src/core/settlement.js:42:29
+-       if (e.type === 'TOPUP') expected += e.amt;
++       if (e.type === 'TOPUP') expected -= e.amt;
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:43:14
+-       else if (e.type === 'PAY' && e.method === 'wallet') expected -= e.amt;
++       else if (true) expected -= e.amt;
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:43:14
+-       else if (e.type === 'PAY' && e.method === 'wallet') expected -= e.amt;
++       else if (false) expected -= e.amt;
+
+[NoCoverage] LogicalOperator
+src/core/settlement.js:43:14
+-       else if (e.type === 'PAY' && e.method === 'wallet') expected -= e.amt;
++       else if (e.type === 'PAY' || e.method === 'wallet') expected -= e.amt;
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:43:14
+-       else if (e.type === 'PAY' && e.method === 'wallet') expected -= e.amt;
++       else if (true && e.method === 'wallet') expected -= e.amt;
+
+[NoCoverage] EqualityOperator
+src/core/settlement.js:43:14
+-       else if (e.type === 'PAY' && e.method === 'wallet') expected -= e.amt;
++       else if (e.type !== 'PAY' && e.method === 'wallet') expected -= e.amt;
+
+[NoCoverage] StringLiteral
+src/core/settlement.js:43:25
+-       else if (e.type === 'PAY' && e.method === 'wallet') expected -= e.amt;
++       else if (e.type === "" && e.method === 'wallet') expected -= e.amt;
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:43:34
+-       else if (e.type === 'PAY' && e.method === 'wallet') expected -= e.amt;
++       else if (e.type === 'PAY' && true) expected -= e.amt;
+
+[NoCoverage] EqualityOperator
+src/core/settlement.js:43:34
+-       else if (e.type === 'PAY' && e.method === 'wallet') expected -= e.amt;
++       else if (e.type === 'PAY' && e.method !== 'wallet') expected -= e.amt;
+
+[NoCoverage] StringLiteral
+src/core/settlement.js:43:47
+-       else if (e.type === 'PAY' && e.method === 'wallet') expected -= e.amt;
++       else if (e.type === 'PAY' && e.method === "") expected -= e.amt;
+
+[NoCoverage] AssignmentOperator
+src/core/settlement.js:43:57
+-       else if (e.type === 'PAY' && e.method === 'wallet') expected -= e.amt;
++       else if (e.type === 'PAY' && e.method === 'wallet') expected += e.amt;
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:44:14
+-       else if (e.type === 'REFUND' && e.method === 'wallet') expected += e.amt;
++       else if (true) expected += e.amt;
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:44:14
+-       else if (e.type === 'REFUND' && e.method === 'wallet') expected += e.amt;
++       else if (false) expected += e.amt;
+
+[NoCoverage] LogicalOperator
+src/core/settlement.js:44:14
+-       else if (e.type === 'REFUND' && e.method === 'wallet') expected += e.amt;
++       else if (e.type === 'REFUND' || e.method === 'wallet') expected += e.amt;
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:44:14
+-       else if (e.type === 'REFUND' && e.method === 'wallet') expected += e.amt;
++       else if (true && e.method === 'wallet') expected += e.amt;
+
+[NoCoverage] EqualityOperator
+src/core/settlement.js:44:14
+-       else if (e.type === 'REFUND' && e.method === 'wallet') expected += e.amt;
++       else if (e.type !== 'REFUND' && e.method === 'wallet') expected += e.amt;
+
+[NoCoverage] StringLiteral
+src/core/settlement.js:44:25
+-       else if (e.type === 'REFUND' && e.method === 'wallet') expected += e.amt;
++       else if (e.type === "" && e.method === 'wallet') expected += e.amt;
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:44:37
+-       else if (e.type === 'REFUND' && e.method === 'wallet') expected += e.amt;
++       else if (e.type === 'REFUND' && true) expected += e.amt;
+
+[NoCoverage] EqualityOperator
+src/core/settlement.js:44:37
+-       else if (e.type === 'REFUND' && e.method === 'wallet') expected += e.amt;
++       else if (e.type === 'REFUND' && e.method !== 'wallet') expected += e.amt;
+
+[NoCoverage] StringLiteral
+src/core/settlement.js:44:50
+-       else if (e.type === 'REFUND' && e.method === 'wallet') expected += e.amt;
++       else if (e.type === 'REFUND' && e.method === "") expected += e.amt;
+
+[NoCoverage] AssignmentOperator
+src/core/settlement.js:44:60
+-       else if (e.type === 'REFUND' && e.method === 'wallet') expected += e.amt;
++       else if (e.type === 'REFUND' && e.method === 'wallet') expected -= e.amt;
+
+[NoCoverage] ObjectLiteral
+src/core/settlement.js:46:10
+-     return { expected, actual: balanceSum, ok: expected === balanceSum };
++     return {};
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:46:46
+-     return { expected, actual: balanceSum, ok: expected === balanceSum };
++     return { expected, actual: balanceSum, ok: true };
+
+[NoCoverage] ConditionalExpression
+src/core/settlement.js:46:46
+-     return { expected, actual: balanceSum, ok: expected === balanceSum };
++     return { expected, actual: balanceSum, ok: false };
+
+[NoCoverage] EqualityOperator
+src/core/settlement.js:46:46
+-     return { expected, actual: balanceSum, ok: expected === balanceSum };
++     return { expected, actual: balanceSum, ok: expected !== balanceSum };
+
+[NoCoverage] ArrayDeclaration
+src/core/slots.js:5:23
+-   export const ACTIVE = ['SUBMITTED', 'ACCEPTED', 'READY', 'PICKED_UP', 'NO_SHOW'];
++   export const ACTIVE = [];
+
+[NoCoverage] StringLiteral
+src/core/slots.js:5:24
+-   export const ACTIVE = ['SUBMITTED', 'ACCEPTED', 'READY', 'PICKED_UP', 'NO_SHOW'];
++   export const ACTIVE = ["", 'ACCEPTED', 'READY', 'PICKED_UP', 'NO_SHOW'];
+
+[NoCoverage] StringLiteral
+src/core/slots.js:5:37
+-   export const ACTIVE = ['SUBMITTED', 'ACCEPTED', 'READY', 'PICKED_UP', 'NO_SHOW'];
++   export const ACTIVE = ['SUBMITTED', "", 'READY', 'PICKED_UP', 'NO_SHOW'];
+
+[NoCoverage] StringLiteral
+src/core/slots.js:5:49
+-   export const ACTIVE = ['SUBMITTED', 'ACCEPTED', 'READY', 'PICKED_UP', 'NO_SHOW'];
++   export const ACTIVE = ['SUBMITTED', 'ACCEPTED', "", 'PICKED_UP', 'NO_SHOW'];
+
+[NoCoverage] StringLiteral
+src/core/slots.js:5:58
+-   export const ACTIVE = ['SUBMITTED', 'ACCEPTED', 'READY', 'PICKED_UP', 'NO_SHOW'];
++   export const ACTIVE = ['SUBMITTED', 'ACCEPTED', 'READY', "", 'NO_SHOW'];
+
+[NoCoverage] StringLiteral
+src/core/slots.js:5:71
+-   export const ACTIVE = ['SUBMITTED', 'ACCEPTED', 'READY', 'PICKED_UP', 'NO_SHOW'];
++   export const ACTIVE = ['SUBMITTED', 'ACCEPTED', 'READY', 'PICKED_UP', ""];
+
+[NoCoverage] BlockStatement
+src/core/slots.js:8:29
+-   export function toMin(hhmm) {
+-     const [h, m] = String(hhmm).split(':').map(Number);
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
+-       throw new Error(`時間格式錯誤：${hhmm}`);
+-     }
+-     return h * 60 + m;
+-   }
++   export function toMin(hhmm) {}
+
+[NoCoverage] StringLiteral
+src/core/slots.js:9:37
+-     const [h, m] = String(hhmm).split(':').map(Number);
++     const [h, m] = String(hhmm).split("").map(Number);
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:10:7
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (true) {
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:10:7
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (false) {
+
+[NoCoverage] LogicalOperator
+src/core/slots.js:10:7
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if ((!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0) && m > 59) {
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:10:7
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (false || m > 59) {
+
+[NoCoverage] LogicalOperator
+src/core/slots.js:10:7
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if ((!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23) && m < 0 || m > 59) {
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:10:7
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (false || m < 0 || m > 59) {
+
+[NoCoverage] LogicalOperator
+src/core/slots.js:10:7
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if ((!Number.isInteger(h) || !Number.isInteger(m) || h < 0) && h > 23 || m < 0 || m > 59) {
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:10:7
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (false || h > 23 || m < 0 || m > 59) {
+
+[NoCoverage] LogicalOperator
+src/core/slots.js:10:7
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if ((!Number.isInteger(h) || !Number.isInteger(m)) && h < 0 || h > 23 || m < 0 || m > 59) {
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:10:7
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (false || h < 0 || h > 23 || m < 0 || m > 59) {
+
+[NoCoverage] LogicalOperator
+src/core/slots.js:10:7
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) && !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
+
+[NoCoverage] BooleanLiteral
+src/core/slots.js:10:7
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
+
+[NoCoverage] BooleanLiteral
+src/core/slots.js:10:31
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:10:55
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || false || h > 23 || m < 0 || m > 59) {
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:10:55
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h <= 0 || h > 23 || m < 0 || m > 59) {
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:10:55
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h >= 0 || h > 23 || m < 0 || m > 59) {
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:10:64
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || false || m < 0 || m > 59) {
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:10:64
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h >= 23 || m < 0 || m > 59) {
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:10:64
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h <= 23 || m < 0 || m > 59) {
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:10:74
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || false || m > 59) {
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:10:74
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m <= 0 || m > 59) {
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:10:74
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m >= 0 || m > 59) {
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:10:83
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || false) {
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:10:83
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m >= 59) {
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:10:83
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m <= 59) {
+
+[NoCoverage] BlockStatement
+src/core/slots.js:10:91
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
+-       throw new Error(`時間格式錯誤：${hhmm}`);
+-     }
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {}
+
+[NoCoverage] StringLiteral
+src/core/slots.js:11:21
+-       throw new Error(`時間格式錯誤：${hhmm}`);
++       throw new Error(``);
+
+[NoCoverage] ArithmeticOperator
+src/core/slots.js:13:10
+-     return h * 60 + m;
++     return h * 60 - m;
+
+[NoCoverage] ArithmeticOperator
+src/core/slots.js:13:10
+-     return h * 60 + m;
++     return h / 60 + m;
+
+[NoCoverage] BlockStatement
+src/core/slots.js:17:25
+-   export function hm(min) {
+-     return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+-   }
++   export function hm(min) {}
+
+[NoCoverage] ArithmeticOperator
+src/core/slots.js:18:28
+-     return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
++     return String(Math.floor(min * 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+
+[NoCoverage] StringLiteral
+src/core/slots.js:18:51
+-     return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
++     return String(Math.floor(min / 60)).padStart(2, "") + ':' + String(min % 60).padStart(2, '0');
+
+[NoCoverage] StringLiteral
+src/core/slots.js:18:58
+-     return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
++     return String(Math.floor(min / 60)).padStart(2, '0') + "" + String(min % 60).padStart(2, '0');
+
+[NoCoverage] ArithmeticOperator
+src/core/slots.js:18:71
+-     return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
++     return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min * 60).padStart(2, '0');
+
+[NoCoverage] StringLiteral
+src/core/slots.js:18:93
+-     return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
++     return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, "");
+
+[NoCoverage] BlockStatement
+src/core/slots.js:22:36
+-   export function parseWindows(open) {
+-     return String(open).split(',').map((w) => {
+-       const [a, b] = w.trim().split('-');
+-       return [toMin(a), toMin(b)];
+-     });
+-   }
++   export function parseWindows(open) {}
+
+[NoCoverage] StringLiteral
+src/core/slots.js:23:29
+-     return String(open).split(',').map((w) => {
++     return String(open).split("").map((w) => {
+
+[NoCoverage] BlockStatement
+src/core/slots.js:23:45
+-     return String(open).split(',').map((w) => {
+-       const [a, b] = w.trim().split('-');
+-       return [toMin(a), toMin(b)];
+-     });
++     return String(open).split(',').map((w) => {});
+
+[NoCoverage] MethodExpression
+src/core/slots.js:24:20
+-       const [a, b] = w.trim().split('-');
++       const [a, b] = w.split('-');
+
+[NoCoverage] StringLiteral
+src/core/slots.js:24:35
+-       const [a, b] = w.trim().split('-');
++       const [a, b] = w.trim().split("");
+
+[NoCoverage] ArrayDeclaration
+src/core/slots.js:25:12
+-       return [toMin(a), toMin(b)];
++       return [];
+
+[NoCoverage] BlockStatement
+src/core/slots.js:29:38
+-   export function isOpen(windows, min) {
+-     return windows.some(([a, b]) => min >= a && min < b);
+-   }
++   export function isOpen(windows, min) {}
+
+[NoCoverage] MethodExpression
+src/core/slots.js:30:10
+-     return windows.some(([a, b]) => min >= a && min < b);
++     return windows.every(([a, b]) => min >= a && min < b);
+
+[NoCoverage] ArrowFunction
+src/core/slots.js:30:23
+-     return windows.some(([a, b]) => min >= a && min < b);
++     return windows.some(() => undefined);
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:30:35
+-     return windows.some(([a, b]) => min >= a && min < b);
++     return windows.some(([a, b]) => true);
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:30:35
+-     return windows.some(([a, b]) => min >= a && min < b);
++     return windows.some(([a, b]) => false);
+
+[NoCoverage] LogicalOperator
+src/core/slots.js:30:35
+-     return windows.some(([a, b]) => min >= a && min < b);
++     return windows.some(([a, b]) => min >= a || min < b);
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:30:35
+-     return windows.some(([a, b]) => min >= a && min < b);
++     return windows.some(([a, b]) => true && min < b);
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:30:35
+-     return windows.some(([a, b]) => min >= a && min < b);
++     return windows.some(([a, b]) => min > a && min < b);
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:30:35
+-     return windows.some(([a, b]) => min >= a && min < b);
++     return windows.some(([a, b]) => min < a && min < b);
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:30:47
+-     return windows.some(([a, b]) => min >= a && min < b);
++     return windows.some(([a, b]) => min >= a && true);
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:30:47
+-     return windows.some(([a, b]) => min >= a && min < b);
++     return windows.some(([a, b]) => min >= a && min <= b);
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:30:47
+-     return windows.some(([a, b]) => min >= a && min < b);
++     return windows.some(([a, b]) => min >= a && min >= b);
+
+[NoCoverage] BlockStatement
+src/core/slots.js:34:57
+-   export function bookedCount(orders, storeId, slot, day) {
+-     return orders.filter(
+-       (o) => o.store === storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
+-     ).length;
+-   }
++   export function bookedCount(orders, storeId, slot, day) {}
+
+[NoCoverage] MethodExpression
+src/core/slots.js:35:10
+-     return orders.filter(
+-       (o) => o.store === storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
+-     ).length;
++     return orders.length;
+
+[NoCoverage] ArrowFunction
+src/core/slots.js:36:5
+-       (o) => o.store === storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
++       () => undefined,
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:36:12
+-       (o) => o.store === storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
++       (o) => true,
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:36:12
+-       (o) => o.store === storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
++       (o) => false,
+
+[NoCoverage] LogicalOperator
+src/core/slots.js:36:12
+-       (o) => o.store === storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
++       (o) => o.store === storeId && o.slot === slot && o.day === day || ACTIVE.includes(o.status),
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:36:12
+-       (o) => o.store === storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
++       (o) => true && ACTIVE.includes(o.status),
+
+[NoCoverage] LogicalOperator
+src/core/slots.js:36:12
+-       (o) => o.store === storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
++       (o) => o.store === storeId && o.slot === slot || o.day === day && ACTIVE.includes(o.status),
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:36:12
+-       (o) => o.store === storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
++       (o) => true && o.day === day && ACTIVE.includes(o.status),
+
+[NoCoverage] LogicalOperator
+src/core/slots.js:36:12
+-       (o) => o.store === storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
++       (o) => o.store === storeId || o.slot === slot && o.day === day && ACTIVE.includes(o.status),
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:36:12
+-       (o) => o.store === storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
++       (o) => true && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:36:12
+-       (o) => o.store === storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
++       (o) => o.store !== storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:36:35
+-       (o) => o.store === storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
++       (o) => o.store === storeId && true && o.day === day && ACTIVE.includes(o.status),
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:36:35
+-       (o) => o.store === storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
++       (o) => o.store === storeId && o.slot !== slot && o.day === day && ACTIVE.includes(o.status),
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:36:54
+-       (o) => o.store === storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
++       (o) => o.store === storeId && o.slot === slot && true && ACTIVE.includes(o.status),
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:36:54
+-       (o) => o.store === storeId && o.slot === slot && o.day === day && ACTIVE.includes(o.status),
++       (o) => o.store === storeId && o.slot === slot && o.day !== day && ACTIVE.includes(o.status),
+
+[NoCoverage] ArrowFunction
+src/core/slots.js:45:82
+-   export function slotsFor({ windows, prepMin = 10, slotCap = 15, nowMin, booked = () => 0 }) {
++   export function slotsFor({ windows, prepMin = 10, slotCap = 15, nowMin, booked = () => undefined }) {
+
+[NoCoverage] BlockStatement
+src/core/slots.js:45:93
+-   export function slotsFor({ windows, prepMin = 10, slotCap = 15, nowMin, booked = () => 0 }) {
+-     const earliest = nowMin + prepMin;
+-     const out = [];
+-     for (const [a, b] of windows) {
+-       let st = Math.max(a, Math.ceil(earliest / 10) * 10);
+-       st = Math.ceil(st / 10) * 10;
+-       for (let t = st; t + 10 <= b && out.length < 12; t += 10) {
+-         const used = booked(t);
+-         out.push({ t, used, cap: slotCap, full: used >= slotCap });
+-       }
+-     }
+-     return out;
+-   }
++   export function slotsFor({ windows, prepMin = 10, slotCap = 15, nowMin, booked = () => 0 }) {}
+
+[NoCoverage] ArithmeticOperator
+src/core/slots.js:46:20
+-     const earliest = nowMin + prepMin;
++     const earliest = nowMin - prepMin;
+
+[NoCoverage] ArrayDeclaration
+src/core/slots.js:47:15
+-     const out = [];
++     const out = ["Stryker was here"];
+
+[NoCoverage] BlockStatement
+src/core/slots.js:48:33
+-     for (const [a, b] of windows) {
+-       let st = Math.max(a, Math.ceil(earliest / 10) * 10);
+-       st = Math.ceil(st / 10) * 10;
+-       for (let t = st; t + 10 <= b && out.length < 12; t += 10) {
+-         const used = booked(t);
+-         out.push({ t, used, cap: slotCap, full: used >= slotCap });
+-       }
+-     }
++     for (const [a, b] of windows) {}
+
+[NoCoverage] MethodExpression
+src/core/slots.js:49:14
+-       let st = Math.max(a, Math.ceil(earliest / 10) * 10);
++       let st = Math.min(a, Math.ceil(earliest / 10) * 10);
+
+[NoCoverage] ArithmeticOperator
+src/core/slots.js:49:26
+-       let st = Math.max(a, Math.ceil(earliest / 10) * 10);
++       let st = Math.max(a, Math.ceil(earliest / 10) / 10);
+
+[NoCoverage] ArithmeticOperator
+src/core/slots.js:49:36
+-       let st = Math.max(a, Math.ceil(earliest / 10) * 10);
++       let st = Math.max(a, Math.ceil(earliest * 10) * 10);
+
+[NoCoverage] ArithmeticOperator
+src/core/slots.js:50:10
+-       st = Math.ceil(st / 10) * 10;
++       st = Math.ceil(st / 10) / 10;
+
+[NoCoverage] ArithmeticOperator
+src/core/slots.js:50:20
+-       st = Math.ceil(st / 10) * 10;
++       st = Math.ceil(st * 10) * 10;
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:51:22
+-       for (let t = st; t + 10 <= b && out.length < 12; t += 10) {
++       for (let t = st; false; t += 10) {
+
+[NoCoverage] LogicalOperator
+src/core/slots.js:51:22
+-       for (let t = st; t + 10 <= b && out.length < 12; t += 10) {
++       for (let t = st; t + 10 <= b || out.length < 12; t += 10) {
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:51:22
+-       for (let t = st; t + 10 <= b && out.length < 12; t += 10) {
++       for (let t = st; true && out.length < 12; t += 10) {
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:51:22
+-       for (let t = st; t + 10 <= b && out.length < 12; t += 10) {
++       for (let t = st; t + 10 < b && out.length < 12; t += 10) {
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:51:22
+-       for (let t = st; t + 10 <= b && out.length < 12; t += 10) {
++       for (let t = st; t + 10 > b && out.length < 12; t += 10) {
+
+[NoCoverage] ArithmeticOperator
+src/core/slots.js:51:22
+-       for (let t = st; t + 10 <= b && out.length < 12; t += 10) {
++       for (let t = st; t - 10 <= b && out.length < 12; t += 10) {
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:51:37
+-       for (let t = st; t + 10 <= b && out.length < 12; t += 10) {
++       for (let t = st; t + 10 <= b && true; t += 10) {
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:51:37
+-       for (let t = st; t + 10 <= b && out.length < 12; t += 10) {
++       for (let t = st; t + 10 <= b && out.length <= 12; t += 10) {
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:51:37
+-       for (let t = st; t + 10 <= b && out.length < 12; t += 10) {
++       for (let t = st; t + 10 <= b && out.length >= 12; t += 10) {
+
+[NoCoverage] AssignmentOperator
+src/core/slots.js:51:54
+-       for (let t = st; t + 10 <= b && out.length < 12; t += 10) {
++       for (let t = st; t + 10 <= b && out.length < 12; t -= 10) {
+
+[NoCoverage] BlockStatement
+src/core/slots.js:51:63
+-       for (let t = st; t + 10 <= b && out.length < 12; t += 10) {
+-         const used = booked(t);
+-         out.push({ t, used, cap: slotCap, full: used >= slotCap });
+-       }
++       for (let t = st; t + 10 <= b && out.length < 12; t += 10) {}
+
+[NoCoverage] ObjectLiteral
+src/core/slots.js:53:16
+-         out.push({ t, used, cap: slotCap, full: used >= slotCap });
++         out.push({});
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:53:47
+-         out.push({ t, used, cap: slotCap, full: used >= slotCap });
++         out.push({ t, used, cap: slotCap, full: true });
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:53:47
+-         out.push({ t, used, cap: slotCap, full: used >= slotCap });
++         out.push({ t, used, cap: slotCap, full: false });
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:53:47
+-         out.push({ t, used, cap: slotCap, full: used >= slotCap });
++         out.push({ t, used, cap: slotCap, full: used > slotCap });
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:53:47
+-         out.push({ t, used, cap: slotCap, full: used >= slotCap });
++         out.push({ t, used, cap: slotCap, full: used < slotCap });
+
+[NoCoverage] BlockStatement
+src/core/slots.js:63:57
+-   export function reserveSlots(orders, requests, slotCap) {
+-     const accepted = [];
+-     const rejected = [];
+-     const pending = [...orders];
+-     for (const r of requests) {
+-       const used = bookedCount(pending, r.store, r.slot, r.day);
+-       if (used >= slotCap) {
+-         rejected.push({ ...r, reason: 'SLOT_FULL' });
+-       } else {
+-         const o = { ...r, status: 'SUBMITTED' };
+-         pending.push(o);
+-         accepted.push(o);
+-       }
+-     }
+-     return { accepted, rejected };
+-   }
++   export function reserveSlots(orders, requests, slotCap) {}
+
+[NoCoverage] ArrayDeclaration
+src/core/slots.js:64:20
+-     const accepted = [];
++     const accepted = ["Stryker was here"];
+
+[NoCoverage] ArrayDeclaration
+src/core/slots.js:65:20
+-     const rejected = [];
++     const rejected = ["Stryker was here"];
+
+[NoCoverage] ArrayDeclaration
+src/core/slots.js:66:19
+-     const pending = [...orders];
++     const pending = [];
+
+[NoCoverage] BlockStatement
+src/core/slots.js:67:29
+-     for (const r of requests) {
+-       const used = bookedCount(pending, r.store, r.slot, r.day);
+-       if (used >= slotCap) {
+-         rejected.push({ ...r, reason: 'SLOT_FULL' });
+-       } else {
+-         const o = { ...r, status: 'SUBMITTED' };
+-         pending.push(o);
+-         accepted.push(o);
+-       }
+-     }
++     for (const r of requests) {}
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:69:9
+-       if (used >= slotCap) {
++       if (true) {
+
+[NoCoverage] ConditionalExpression
+src/core/slots.js:69:9
+-       if (used >= slotCap) {
++       if (false) {
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:69:9
+-       if (used >= slotCap) {
++       if (used > slotCap) {
+
+[NoCoverage] EqualityOperator
+src/core/slots.js:69:9
+-       if (used >= slotCap) {
++       if (used < slotCap) {
+
+[NoCoverage] BlockStatement
+src/core/slots.js:69:26
+-       if (used >= slotCap) {
+-         rejected.push({ ...r, reason: 'SLOT_FULL' });
+-       } else {
++       if (used >= slotCap) {} else {
+
+[NoCoverage] ObjectLiteral
+src/core/slots.js:70:21
+-         rejected.push({ ...r, reason: 'SLOT_FULL' });
++         rejected.push({});
+
+[NoCoverage] StringLiteral
+src/core/slots.js:70:37
+-         rejected.push({ ...r, reason: 'SLOT_FULL' });
++         rejected.push({ ...r, reason: "" });
+
+[NoCoverage] BlockStatement
+src/core/slots.js:71:12
+-       } else {
+-         const o = { ...r, status: 'SUBMITTED' };
+-         pending.push(o);
+-         accepted.push(o);
+-       }
++       } else {}
+
+[NoCoverage] ObjectLiteral
+src/core/slots.js:72:17
+-         const o = { ...r, status: 'SUBMITTED' };
++         const o = {};
+
+[NoCoverage] StringLiteral
+src/core/slots.js:72:33
+-         const o = { ...r, status: 'SUBMITTED' };
++         const o = { ...r, status: "" };
+
+[NoCoverage] ObjectLiteral
+src/core/slots.js:77:10
+-     return { accepted, rejected };
++     return {};
+
+[NoCoverage] BlockStatement
+src/core/suspension.js:10:50
+-   export function evaluateSuspension(noShows, now) {
+-     const DAY = 86400000;
+-     const list = [...noShows].sort((a, b) => a - b);
+-     let suspendedUntil = null;
+-     let window = []; // 尚未觸發過停權的放鳥紀錄
+-     for (const t of list) {
+-       window = window.filter((x) => t - x < 30 * DAY);
+-       window.push(t);
+-       if (window.length >= 2) {
+-         suspendedUntil = new Date(t.getTime() + 14 * DAY);
+-         window = []; // 已觸發停權的紀錄不重複計入
+-       }
+-     }
+-     return { suspendedUntil, permanent: list.length >= 6, total: list.length };
+-   }
++   export function evaluateSuspension(noShows, now) {}
+
+[NoCoverage] MethodExpression
+src/core/suspension.js:12:16
+-     const list = [...noShows].sort((a, b) => a - b);
++     const list = [...noShows];
+
+[NoCoverage] ArrayDeclaration
+src/core/suspension.js:12:16
+-     const list = [...noShows].sort((a, b) => a - b);
++     const list = [].sort((a, b) => a - b);
+
+[NoCoverage] ArrowFunction
+src/core/suspension.js:12:34
+-     const list = [...noShows].sort((a, b) => a - b);
++     const list = [...noShows].sort(() => undefined);
+
+[NoCoverage] ArithmeticOperator
+src/core/suspension.js:12:44
+-     const list = [...noShows].sort((a, b) => a - b);
++     const list = [...noShows].sort((a, b) => a + b);
+
+[NoCoverage] ArrayDeclaration
+src/core/suspension.js:14:16
+-     let window = []; // 尚未觸發過停權的放鳥紀錄
++     let window = ["Stryker was here"]; // 尚未觸發過停權的放鳥紀錄
+
+[NoCoverage] BlockStatement
+src/core/suspension.js:15:25
+-     for (const t of list) {
+-       window = window.filter((x) => t - x < 30 * DAY);
+-       window.push(t);
+-       if (window.length >= 2) {
+-         suspendedUntil = new Date(t.getTime() + 14 * DAY);
+-         window = []; // 已觸發停權的紀錄不重複計入
+-       }
+-     }
++     for (const t of list) {}
+
+[NoCoverage] MethodExpression
+src/core/suspension.js:16:14
+-       window = window.filter((x) => t - x < 30 * DAY);
++       window = window;
+
+[NoCoverage] ArrowFunction
+src/core/suspension.js:16:28
+-       window = window.filter((x) => t - x < 30 * DAY);
++       window = window.filter(() => undefined);
+
+[NoCoverage] ConditionalExpression
+src/core/suspension.js:16:35
+-       window = window.filter((x) => t - x < 30 * DAY);
++       window = window.filter((x) => true);
+
+[NoCoverage] ConditionalExpression
+src/core/suspension.js:16:35
+-       window = window.filter((x) => t - x < 30 * DAY);
++       window = window.filter((x) => false);
+
+[NoCoverage] EqualityOperator
+src/core/suspension.js:16:35
+-       window = window.filter((x) => t - x < 30 * DAY);
++       window = window.filter((x) => t - x <= 30 * DAY);
+
+[NoCoverage] EqualityOperator
+src/core/suspension.js:16:35
+-       window = window.filter((x) => t - x < 30 * DAY);
++       window = window.filter((x) => t - x >= 30 * DAY);
+
+[NoCoverage] ArithmeticOperator
+src/core/suspension.js:16:35
+-       window = window.filter((x) => t - x < 30 * DAY);
++       window = window.filter((x) => t + x < 30 * DAY);
+
+[NoCoverage] ArithmeticOperator
+src/core/suspension.js:16:43
+-       window = window.filter((x) => t - x < 30 * DAY);
++       window = window.filter((x) => t - x < 30 / DAY);
+
+[NoCoverage] ConditionalExpression
+src/core/suspension.js:18:9
+-       if (window.length >= 2) {
++       if (true) {
+
+[NoCoverage] ConditionalExpression
+src/core/suspension.js:18:9
+-       if (window.length >= 2) {
++       if (false) {
+
+[NoCoverage] EqualityOperator
+src/core/suspension.js:18:9
+-       if (window.length >= 2) {
++       if (window.length > 2) {
+
+[NoCoverage] EqualityOperator
+src/core/suspension.js:18:9
+-       if (window.length >= 2) {
++       if (window.length < 2) {
+
+[NoCoverage] BlockStatement
+src/core/suspension.js:18:29
+-       if (window.length >= 2) {
+-         suspendedUntil = new Date(t.getTime() + 14 * DAY);
+-         window = []; // 已觸發停權的紀錄不重複計入
+-       }
++       if (window.length >= 2) {}
+
+[NoCoverage] ArithmeticOperator
+src/core/suspension.js:19:33
+-         suspendedUntil = new Date(t.getTime() + 14 * DAY);
++         suspendedUntil = new Date(t.getTime() - 14 * DAY);
+
+[NoCoverage] ArithmeticOperator
+src/core/suspension.js:19:47
+-         suspendedUntil = new Date(t.getTime() + 14 * DAY);
++         suspendedUntil = new Date(t.getTime() + 14 / DAY);
+
+[NoCoverage] ArrayDeclaration
+src/core/suspension.js:20:16
+-         window = []; // 已觸發停權的紀錄不重複計入
++         window = ["Stryker was here"]; // 已觸發停權的紀錄不重複計入
+
+[NoCoverage] ObjectLiteral
+src/core/suspension.js:23:10
+-     return { suspendedUntil, permanent: list.length >= 6, total: list.length };
++     return {};
+
+[NoCoverage] ConditionalExpression
+src/core/suspension.js:23:39
+-     return { suspendedUntil, permanent: list.length >= 6, total: list.length };
++     return { suspendedUntil, permanent: true, total: list.length };
+
+[NoCoverage] ConditionalExpression
+src/core/suspension.js:23:39
+-     return { suspendedUntil, permanent: list.length >= 6, total: list.length };
++     return { suspendedUntil, permanent: false, total: list.length };
+
+[NoCoverage] EqualityOperator
+src/core/suspension.js:23:39
+-     return { suspendedUntil, permanent: list.length >= 6, total: list.length };
++     return { suspendedUntil, permanent: list.length > 6, total: list.length };
+
+[NoCoverage] EqualityOperator
+src/core/suspension.js:23:39
+-     return { suspendedUntil, permanent: list.length >= 6, total: list.length };
++     return { suspendedUntil, permanent: list.length < 6, total: list.length };
+
+[NoCoverage] BlockStatement
+src/core/suspension.js:27:39
+-   export function canOrder(status, now) {
+-     if (status.permanent) return false;
+-     return !(status.suspendedUntil && now < status.suspendedUntil);
+-   }
++   export function canOrder(status, now) {}
+
+[NoCoverage] ConditionalExpression
+src/core/suspension.js:28:7
+-     if (status.permanent) return false;
++     if (true) return false;
+
+[NoCoverage] ConditionalExpression
+src/core/suspension.js:28:7
+-     if (status.permanent) return false;
++     if (false) return false;
+
+[NoCoverage] BooleanLiteral
+src/core/suspension.js:28:32
+-     if (status.permanent) return false;
++     if (status.permanent) return true;
+
+[NoCoverage] BooleanLiteral
+src/core/suspension.js:29:10
+-     return !(status.suspendedUntil && now < status.suspendedUntil);
++     return status.suspendedUntil && now < status.suspendedUntil;
+
+[NoCoverage] ConditionalExpression
+src/core/suspension.js:29:12
+-     return !(status.suspendedUntil && now < status.suspendedUntil);
++     return !(true);
+
+[NoCoverage] ConditionalExpression
+src/core/suspension.js:29:12
+-     return !(status.suspendedUntil && now < status.suspendedUntil);
++     return !(false);
+
+[NoCoverage] LogicalOperator
+src/core/suspension.js:29:12
+-     return !(status.suspendedUntil && now < status.suspendedUntil);
++     return !(status.suspendedUntil || now < status.suspendedUntil);
+
+[NoCoverage] ConditionalExpression
+src/core/suspension.js:29:37
+-     return !(status.suspendedUntil && now < status.suspendedUntil);
++     return !(status.suspendedUntil && true);
+
+[NoCoverage] EqualityOperator
+src/core/suspension.js:29:37
+-     return !(status.suspendedUntil && now < status.suspendedUntil);
++     return !(status.suspendedUntil && now <= status.suspendedUntil);
+
+[NoCoverage] EqualityOperator
+src/core/suspension.js:29:37
+-     return !(status.suspendedUntil && now < status.suspendedUntil);
++     return !(status.suspendedUntil && now >= status.suspendedUntil);
+
+[NoCoverage] BlockStatement
+src/core/wallet.js:5:50
+-   export function createWallet(owner, balance = 0) {
+-     if (owner.type !== 'member') throw new Error('校園儲值卡僅限校內師生');
+-     return { owner: owner.id, balance, tx: [], seen: new Set() };
+-   }
++   export function createWallet(owner, balance = 0) {}
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:6:7
+-     if (owner.type !== 'member') throw new Error('校園儲值卡僅限校內師生');
++     if (true) throw new Error('校園儲值卡僅限校內師生');
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:6:7
+-     if (owner.type !== 'member') throw new Error('校園儲值卡僅限校內師生');
++     if (false) throw new Error('校園儲值卡僅限校內師生');
+
+[NoCoverage] EqualityOperator
+src/core/wallet.js:6:7
+-     if (owner.type !== 'member') throw new Error('校園儲值卡僅限校內師生');
++     if (owner.type === 'member') throw new Error('校園儲值卡僅限校內師生');
+
+[NoCoverage] StringLiteral
+src/core/wallet.js:6:22
+-     if (owner.type !== 'member') throw new Error('校園儲值卡僅限校內師生');
++     if (owner.type !== "") throw new Error('校園儲值卡僅限校內師生');
+
+[NoCoverage] StringLiteral
+src/core/wallet.js:6:48
+-     if (owner.type !== 'member') throw new Error('校園儲值卡僅限校內師生');
++     if (owner.type !== 'member') throw new Error("");
+
+[NoCoverage] ObjectLiteral
+src/core/wallet.js:7:10
+-     return { owner: owner.id, balance, tx: [], seen: new Set() };
++     return {};
+
+[NoCoverage] ArrayDeclaration
+src/core/wallet.js:7:42
+-     return { owner: owner.id, balance, tx: [], seen: new Set() };
++     return { owner: owner.id, balance, tx: ["Stryker was here"], seen: new Set() };
+
+[NoCoverage] BlockStatement
+src/core/wallet.js:11:31
+-   function duplicateOf(w, txId) {
+-     return w.seen.has(txId) ? { ok: false, reason: 'DUPLICATE', balance: w.balance } : null;
+-   }
++   function duplicateOf(w, txId) {}
+
+[NoCoverage] ObjectLiteral
+src/core/wallet.js:12:29
+-     return w.seen.has(txId) ? { ok: false, reason: 'DUPLICATE', balance: w.balance } : null;
++     return w.seen.has(txId) ? {} : null;
+
+[NoCoverage] BooleanLiteral
+src/core/wallet.js:12:35
+-     return w.seen.has(txId) ? { ok: false, reason: 'DUPLICATE', balance: w.balance } : null;
++     return w.seen.has(txId) ? { ok: true, reason: 'DUPLICATE', balance: w.balance } : null;
+
+[NoCoverage] StringLiteral
+src/core/wallet.js:12:50
+-     return w.seen.has(txId) ? { ok: false, reason: 'DUPLICATE', balance: w.balance } : null;
++     return w.seen.has(txId) ? { ok: false, reason: "", balance: w.balance } : null;
+
+[NoCoverage] BlockStatement
+src/core/wallet.js:15:44
+-   function record(w, type, amount, txId, at) {
+-     w.balance += amount;
+-     w.seen.add(txId);
+-     w.tx.unshift({ type, amount, txId, at, after: w.balance });
+-   }
++   function record(w, type, amount, txId, at) {}
+
+[NoCoverage] AssignmentOperator
+src/core/wallet.js:16:3
+-     w.balance += amount;
++     w.balance -= amount;
+
+[NoCoverage] ObjectLiteral
+src/core/wallet.js:18:16
+-     w.tx.unshift({ type, amount, txId, at, after: w.balance });
++     w.tx.unshift({});
+
+[NoCoverage] BlockStatement
+src/core/wallet.js:25:34
+-   export function applyTopup(w, r) {
+-     if (!(r.amount > 0)) throw new Error('儲值金額必須大於 0');
+-     if (r.status !== 'SUCCESS') return { applied: false, status: r.status };
+-     if (w.seen.has(r.txId)) return { applied: false, status: 'DUPLICATE' };
+-     record(w, 'TOPUP', r.amount, r.txId, r.at);
+-     return { applied: true, balance: w.balance };
+-   }
++   export function applyTopup(w, r) {}
+
+[NoCoverage] BooleanLiteral
+src/core/wallet.js:26:7
+-     if (!(r.amount > 0)) throw new Error('儲值金額必須大於 0');
++     if (r.amount > 0) throw new Error('儲值金額必須大於 0');
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:26:7
+-     if (!(r.amount > 0)) throw new Error('儲值金額必須大於 0');
++     if (true) throw new Error('儲值金額必須大於 0');
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:26:7
+-     if (!(r.amount > 0)) throw new Error('儲值金額必須大於 0');
++     if (false) throw new Error('儲值金額必須大於 0');
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:26:9
+-     if (!(r.amount > 0)) throw new Error('儲值金額必須大於 0');
++     if (!(true)) throw new Error('儲值金額必須大於 0');
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:26:9
+-     if (!(r.amount > 0)) throw new Error('儲值金額必須大於 0');
++     if (!(false)) throw new Error('儲值金額必須大於 0');
+
+[NoCoverage] EqualityOperator
+src/core/wallet.js:26:9
+-     if (!(r.amount > 0)) throw new Error('儲值金額必須大於 0');
++     if (!(r.amount >= 0)) throw new Error('儲值金額必須大於 0');
+
+[NoCoverage] EqualityOperator
+src/core/wallet.js:26:9
+-     if (!(r.amount > 0)) throw new Error('儲值金額必須大於 0');
++     if (!(r.amount <= 0)) throw new Error('儲值金額必須大於 0');
+
+[NoCoverage] StringLiteral
+src/core/wallet.js:26:40
+-     if (!(r.amount > 0)) throw new Error('儲值金額必須大於 0');
++     if (!(r.amount > 0)) throw new Error("");
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:27:7
+-     if (r.status !== 'SUCCESS') return { applied: false, status: r.status };
++     if (true) return { applied: false, status: r.status };
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:27:7
+-     if (r.status !== 'SUCCESS') return { applied: false, status: r.status };
++     if (false) return { applied: false, status: r.status };
+
+[NoCoverage] EqualityOperator
+src/core/wallet.js:27:7
+-     if (r.status !== 'SUCCESS') return { applied: false, status: r.status };
++     if (r.status === 'SUCCESS') return { applied: false, status: r.status };
+
+[NoCoverage] StringLiteral
+src/core/wallet.js:27:20
+-     if (r.status !== 'SUCCESS') return { applied: false, status: r.status };
++     if (r.status !== "") return { applied: false, status: r.status };
+
+[NoCoverage] ObjectLiteral
+src/core/wallet.js:27:38
+-     if (r.status !== 'SUCCESS') return { applied: false, status: r.status };
++     if (r.status !== 'SUCCESS') return {};
+
+[NoCoverage] BooleanLiteral
+src/core/wallet.js:27:49
+-     if (r.status !== 'SUCCESS') return { applied: false, status: r.status };
++     if (r.status !== 'SUCCESS') return { applied: true, status: r.status };
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:28:7
+-     if (w.seen.has(r.txId)) return { applied: false, status: 'DUPLICATE' };
++     if (true) return { applied: false, status: 'DUPLICATE' };
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:28:7
+-     if (w.seen.has(r.txId)) return { applied: false, status: 'DUPLICATE' };
++     if (false) return { applied: false, status: 'DUPLICATE' };
+
+[NoCoverage] ObjectLiteral
+src/core/wallet.js:28:34
+-     if (w.seen.has(r.txId)) return { applied: false, status: 'DUPLICATE' };
++     if (w.seen.has(r.txId)) return {};
+
+[NoCoverage] BooleanLiteral
+src/core/wallet.js:28:45
+-     if (w.seen.has(r.txId)) return { applied: false, status: 'DUPLICATE' };
++     if (w.seen.has(r.txId)) return { applied: true, status: 'DUPLICATE' };
+
+[NoCoverage] StringLiteral
+src/core/wallet.js:28:60
+-     if (w.seen.has(r.txId)) return { applied: false, status: 'DUPLICATE' };
++     if (w.seen.has(r.txId)) return { applied: false, status: "" };
+
+[NoCoverage] StringLiteral
+src/core/wallet.js:29:13
+-     record(w, 'TOPUP', r.amount, r.txId, r.at);
++     record(w, "", r.amount, r.txId, r.at);
+
+[NoCoverage] ObjectLiteral
+src/core/wallet.js:30:10
+-     return { applied: true, balance: w.balance };
++     return {};
+
+[NoCoverage] BooleanLiteral
+src/core/wallet.js:30:21
+-     return { applied: true, balance: w.balance };
++     return { applied: false, balance: w.balance };
+
+[NoCoverage] BlockStatement
+src/core/wallet.js:37:46
+-   export function pay(w, { txId, amount, at }) {
+-     const dup = duplicateOf(w, txId);
+-     if (dup) return dup;
+-     if (w.balance < amount) return { ok: false, reason: 'INSUFFICIENT', balance: w.balance, shortBy: amount - w.balance };
+-     record(w, 'PAY', -amount, txId, at);
+-     return { ok: true, balance: w.balance };
+-   }
++   export function pay(w, { txId, amount, at }) {}
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:39:7
+-     if (dup) return dup;
++     if (true) return dup;
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:39:7
+-     if (dup) return dup;
++     if (false) return dup;
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:40:7
+-     if (w.balance < amount) return { ok: false, reason: 'INSUFFICIENT', balance: w.balance, shortBy: amount - w.balance };
++     if (true) return { ok: false, reason: 'INSUFFICIENT', balance: w.balance, shortBy: amount - w.balance };
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:40:7
+-     if (w.balance < amount) return { ok: false, reason: 'INSUFFICIENT', balance: w.balance, shortBy: amount - w.balance };
++     if (false) return { ok: false, reason: 'INSUFFICIENT', balance: w.balance, shortBy: amount - w.balance };
+
+[NoCoverage] EqualityOperator
+src/core/wallet.js:40:7
+-     if (w.balance < amount) return { ok: false, reason: 'INSUFFICIENT', balance: w.balance, shortBy: amount - w.balance };
++     if (w.balance <= amount) return { ok: false, reason: 'INSUFFICIENT', balance: w.balance, shortBy: amount - w.balance };
+
+[NoCoverage] EqualityOperator
+src/core/wallet.js:40:7
+-     if (w.balance < amount) return { ok: false, reason: 'INSUFFICIENT', balance: w.balance, shortBy: amount - w.balance };
++     if (w.balance >= amount) return { ok: false, reason: 'INSUFFICIENT', balance: w.balance, shortBy: amount - w.balance };
+
+[NoCoverage] ObjectLiteral
+src/core/wallet.js:40:34
+-     if (w.balance < amount) return { ok: false, reason: 'INSUFFICIENT', balance: w.balance, shortBy: amount - w.balance };
++     if (w.balance < amount) return {};
+
+[NoCoverage] BooleanLiteral
+src/core/wallet.js:40:40
+-     if (w.balance < amount) return { ok: false, reason: 'INSUFFICIENT', balance: w.balance, shortBy: amount - w.balance };
++     if (w.balance < amount) return { ok: true, reason: 'INSUFFICIENT', balance: w.balance, shortBy: amount - w.balance };
+
+[NoCoverage] StringLiteral
+src/core/wallet.js:40:55
+-     if (w.balance < amount) return { ok: false, reason: 'INSUFFICIENT', balance: w.balance, shortBy: amount - w.balance };
++     if (w.balance < amount) return { ok: false, reason: "", balance: w.balance, shortBy: amount - w.balance };
+
+[NoCoverage] ArithmeticOperator
+src/core/wallet.js:40:100
+-     if (w.balance < amount) return { ok: false, reason: 'INSUFFICIENT', balance: w.balance, shortBy: amount - w.balance };
++     if (w.balance < amount) return { ok: false, reason: 'INSUFFICIENT', balance: w.balance, shortBy: amount + w.balance };
+
+[NoCoverage] StringLiteral
+src/core/wallet.js:41:13
+-     record(w, 'PAY', -amount, txId, at);
++     record(w, "", -amount, txId, at);
+
+[NoCoverage] UnaryOperator
+src/core/wallet.js:41:20
+-     record(w, 'PAY', -amount, txId, at);
++     record(w, 'PAY', +amount, txId, at);
+
+[NoCoverage] ObjectLiteral
+src/core/wallet.js:42:10
+-     return { ok: true, balance: w.balance };
++     return {};
+
+[NoCoverage] BooleanLiteral
+src/core/wallet.js:42:16
+-     return { ok: true, balance: w.balance };
++     return { ok: false, balance: w.balance };
+
+[NoCoverage] BlockStatement
+src/core/wallet.js:46:49
+-   export function refund(w, { txId, amount, at }) {
+-     const dup = duplicateOf(w, txId);
+-     if (dup) return dup;
+-     record(w, 'REFUND', amount, txId, at);
+-     return { ok: true, balance: w.balance };
+-   }
++   export function refund(w, { txId, amount, at }) {}
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:48:7
+-     if (dup) return dup;
++     if (true) return dup;
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:48:7
+-     if (dup) return dup;
++     if (false) return dup;
+
+[NoCoverage] StringLiteral
+src/core/wallet.js:49:13
+-     record(w, 'REFUND', amount, txId, at);
++     record(w, "", amount, txId, at);
+
+[NoCoverage] ObjectLiteral
+src/core/wallet.js:50:10
+-     return { ok: true, balance: w.balance };
++     return {};
+
+[NoCoverage] BooleanLiteral
+src/core/wallet.js:50:16
+-     return { ok: true, balance: w.balance };
++     return { ok: false, balance: w.balance };
+
+[NoCoverage] BlockStatement
+src/core/wallet.js:56:68
+-   export function returnBalance(w, { txId, amount, at }, suspension) {
+-     if (!suspension || !suspension.permanent) return { ok: false, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
+-     const dup = duplicateOf(w, txId);
+-     if (dup) return dup;
+-     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
+-     record(w, 'RETURN', -amount, txId, at);
+-     return { ok: true, balance: w.balance };
+-   }
++   export function returnBalance(w, { txId, amount, at }, suspension) {}
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:57:7
+-     if (!suspension || !suspension.permanent) return { ok: false, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
++     if (true) return { ok: false, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:57:7
+-     if (!suspension || !suspension.permanent) return { ok: false, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
++     if (false) return { ok: false, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
+
+[NoCoverage] LogicalOperator
+src/core/wallet.js:57:7
+-     if (!suspension || !suspension.permanent) return { ok: false, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
++     if (!suspension && !suspension.permanent) return { ok: false, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
+
+[NoCoverage] BooleanLiteral
+src/core/wallet.js:57:7
+-     if (!suspension || !suspension.permanent) return { ok: false, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
++     if (suspension || !suspension.permanent) return { ok: false, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
+
+[NoCoverage] BooleanLiteral
+src/core/wallet.js:57:22
+-     if (!suspension || !suspension.permanent) return { ok: false, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
++     if (!suspension || suspension.permanent) return { ok: false, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
+
+[NoCoverage] ObjectLiteral
+src/core/wallet.js:57:52
+-     if (!suspension || !suspension.permanent) return { ok: false, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
++     if (!suspension || !suspension.permanent) return {};
+
+[NoCoverage] BooleanLiteral
+src/core/wallet.js:57:58
+-     if (!suspension || !suspension.permanent) return { ok: false, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
++     if (!suspension || !suspension.permanent) return { ok: true, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
+
+[NoCoverage] StringLiteral
+src/core/wallet.js:57:73
+-     if (!suspension || !suspension.permanent) return { ok: false, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
++     if (!suspension || !suspension.permanent) return { ok: false, reason: "", balance: w.balance };
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:59:7
+-     if (dup) return dup;
++     if (true) return dup;
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:59:7
+-     if (dup) return dup;
++     if (false) return dup;
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:60:7
+-     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
++     if (true) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:60:7
+-     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
++     if (false) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
+
+[NoCoverage] LogicalOperator
+src/core/wallet.js:60:7
+-     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
++     if (!(amount > 0) && amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
+
+[NoCoverage] BooleanLiteral
+src/core/wallet.js:60:7
+-     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
++     if (amount > 0 || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:60:9
+-     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
++     if (!(true) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:60:9
+-     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
++     if (!(false) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
+
+[NoCoverage] EqualityOperator
+src/core/wallet.js:60:9
+-     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
++     if (!(amount >= 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
+
+[NoCoverage] EqualityOperator
+src/core/wallet.js:60:9
+-     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
++     if (!(amount <= 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
+
+[NoCoverage] ConditionalExpression
+src/core/wallet.js:60:24
+-     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
++     if (!(amount > 0) || false) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
+
+[NoCoverage] EqualityOperator
+src/core/wallet.js:60:24
+-     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
++     if (!(amount > 0) || amount >= w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
+
+[NoCoverage] EqualityOperator
+src/core/wallet.js:60:24
+-     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
++     if (!(amount > 0) || amount <= w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
+
+[NoCoverage] ObjectLiteral
+src/core/wallet.js:60:51
+-     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
++     if (!(amount > 0) || amount > w.balance) return {};
+
+[NoCoverage] BooleanLiteral
+src/core/wallet.js:60:57
+-     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
++     if (!(amount > 0) || amount > w.balance) return { ok: true, reason: 'INVALID_AMOUNT', balance: w.balance };
+
+[NoCoverage] StringLiteral
+src/core/wallet.js:60:72
+-     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
++     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: "", balance: w.balance };
+
+[NoCoverage] StringLiteral
+src/core/wallet.js:61:13
+-     record(w, 'RETURN', -amount, txId, at);
++     record(w, "", -amount, txId, at);
+
+[NoCoverage] UnaryOperator
+src/core/wallet.js:61:23
+-     record(w, 'RETURN', -amount, txId, at);
++     record(w, 'RETURN', +amount, txId, at);
+
+[NoCoverage] ObjectLiteral
+src/core/wallet.js:62:10
+-     return { ok: true, balance: w.balance };
++     return {};
+
+[NoCoverage] BooleanLiteral
+src/core/wallet.js:62:16
+-     return { ok: true, balance: w.balance };
++     return { ok: false, balance: w.balance };
+
+Ran 0.12 tests per mutant on average.
+---------------|------------------|----------|-----------|------------|----------|----------|
+               | % Mutation score |          |           |            |          |          |
+File           |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+---------------|--------|---------|----------|-----------|------------|----------|----------|
+All files      |   1.30 |   27.78 |       10 |         0 |         26 |      733 |        0 |
+ identity.js   |   0.00 |    0.00 |        0 |         0 |          0 |       62 |        0 |
+ order.js      |   6.06 |   27.78 |       10 |         0 |         26 |      129 |        0 |
+ payment.js    |   0.00 |    0.00 |        0 |         0 |          0 |       73 |        0 |
+ pricing.js    |   0.00 |    0.00 |        0 |         0 |          0 |      107 |        0 |
+ promo.js      |   0.00 |    0.00 |        0 |         0 |          0 |       38 |        0 |
+ settlement.js |   0.00 |    0.00 |        0 |         0 |          0 |       78 |        0 |
+ slots.js      |   0.00 |    0.00 |        0 |         0 |          0 |      119 |        0 |
+ suspension.js |   0.00 |    0.00 |        0 |         0 |          0 |       39 |        0 |
+ wallet.js     |   0.00 |    0.00 |        0 |         0 |          0 |       88 |        0 |
+---------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m19:58:21 (54871) INFO JsonReporter[39m Your report can be found at: file:///workspaces/NtustEats/reports/mutation/human.json
+[32m19:58:21 (54871) INFO HtmlReporter[39m Your report can be found at: file:///workspaces/NtustEats/reports/mutation/human.html
+[32m19:58:21 (54871) INFO MutationTestExecutor[39m Done in 11 seconds.

@@ -1,0 +1,36 @@
+
+> ntust-eats@0.7.0 coverage:agent
+> vitest run tests/agent --coverage --coverage.reportsDirectory=reports/coverage-agent
+
+
+ RUN  v3.2.7 /workspaces/NtustEats
+      Coverage enabled with v8
+
+ ✓ tests/agent/wallet.agent.test.js (15 tests) 12ms
+ ✓ tests/agent/order.agent.test.js (26 tests) 18ms
+ ✓ tests/agent/slots.agent.test.js (19 tests) 13ms
+ ✓ tests/agent/misc.agent.test.js (14 tests) 10ms
+ ✓ tests/agent/pricing.agent.test.js (16 tests) 12ms
+ ✓ tests/agent/promo.agent.test.js (8 tests) 11ms
+ ✓ tests/agent/suspension.agent.test.js (8 tests) 6ms
+
+ Test Files  7 passed (7)
+      Tests  106 passed (106)
+   Start at  20:03:08
+   Duration  2.49s (transform 127ms, setup 0ms, collect 285ms, tests 81ms, environment 2ms, prepare 683ms)
+
+ % Coverage report from v8
+---------------|---------|----------|---------|---------|-------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------|---------|----------|---------|---------|-------------------
+All files      |     100 |    99.09 |     100 |     100 |                   
+ identity.js   |     100 |      100 |     100 |     100 |                   
+ order.js      |     100 |     97.5 |     100 |     100 | 23                
+ payment.js    |     100 |      100 |     100 |     100 |                   
+ pricing.js    |     100 |    97.36 |     100 |     100 | 24                
+ promo.js      |     100 |      100 |     100 |     100 |                   
+ settlement.js |     100 |      100 |     100 |     100 |                   
+ slots.js      |     100 |      100 |     100 |     100 |                   
+ suspension.js |     100 |      100 |     100 |     100 |                   
+ wallet.js     |     100 |      100 |     100 |     100 |                   
+---------------|---------|----------|---------|---------|-------------------
