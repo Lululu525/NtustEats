@@ -5,7 +5,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-
+env:
+  TZ: Asia/Taipei
 jobs:
   unit:
     runs-on: ubuntu-latest
