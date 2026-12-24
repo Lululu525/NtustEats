@@ -41,16 +41,27 @@
 | 測試檔有沒有被修改 | — | 沒有（`git diff -- tests` 為空） |
 | `wallet.js` 突變分數（agent 測試） | 95.70%（93 個突變，4 survived） | 96.59%（88 個突變，3 survived） |
 
-## 3. 重構二：組員親手在 IDE 重構 ——【待組員完成】
+## 3. 重構二：組員親手在 IDE 重構 ——【已完成】
 
-- **異味**：S2 Magic Number（建議）
+- **異味**：S2 Magic Number
 - **重構名稱**：Replace Magic Literal
-- **負責人**：【組員姓名】
-- **做法建議**：用 IDE（VS Code）的「Extract to constant in module scope」或 Rename Symbol，在 `src/core/slots.js`、`order.js`、`suspension.js` 把數字改成具名常數，例如 `SLOT_MINUTES = 10`、`MAX_SLOTS_SHOWN = 12`、`NO_SHOW_GRACE_MINUTES = 30`、`SUSPEND_WINDOW_DAYS = 30`、`SUSPEND_THRESHOLD = 2`、`SUSPEND_DAYS = 14`、`PERMANENT_THRESHOLD = 6`。
-- **要記錄**：重構前後 `npm test` 的結果截圖、diff（PR 連結）、`npm run mutation` 前後分數、IDE 操作截圖。
+- **負責人**：劉佩諭
+- **修改檔案**：`src/core/order.js`
+- **修改內容**：將放鳥判定中的 10 與 30
+  改為具名常數 PICKUP_SLOT_MINUTES 與
+  NO_SHOW_GRACE_MINUTES，維持原本的判斷邏輯。
+- **AI 角色**：ChatGPT 提供重構建議，
+  組員親自在 VS Code 中修改程式碼。
+- **分支**：`refactor/human-magic-literal`
 
 | 檢查 | 重構前 | 重構後 |
 |---|---|---|
-| 測試 | 【】 | 【】 |
-| 突變分數 | 【】 | 【】 |
-| PR | 【】 | |
+| 測試案例 | 106/106 通過 | 106/106 通過 |
+| 測試時間 | 1.94 秒 | 1.99 秒 |
+| 突變分數 | 本次未另測 | 本次未另測 |
+
+**測試證據：**
+- `docs/final/evidence/human-order-before-test.txt`
+- `docs/final/evidence/human-order-after-test.txt`
+
+**PR 審查狀態**：待組員審查。

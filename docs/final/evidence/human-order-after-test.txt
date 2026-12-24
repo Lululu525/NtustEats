@@ -1,0 +1,20 @@
+
+> ntust-eats@0.7.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspaces/NtustEats
+
+ ✓ tests/agent/order.agent.test.js (26 tests) 12ms
+ ✓ tests/agent/slots.agent.test.js (19 tests) 15ms
+ ✓ tests/agent/wallet.agent.test.js (15 tests) 9ms
+ ✓ tests/agent/pricing.agent.test.js (16 tests) 15ms
+ ✓ tests/agent/misc.agent.test.js (14 tests) 8ms
+ ✓ tests/agent/suspension.agent.test.js (8 tests) 6ms
+ ✓ tests/agent/promo.agent.test.js (8 tests) 8ms
+
+ Test Files  7 passed (7)
+      Tests  106 passed (106)
+   Start at  18:57:08
+   Duration  1.99s (transform 147ms, setup 0ms, collect 281ms, tests 73ms, environment 1ms, prepare 516ms)
+
