@@ -6,6 +6,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# 測試使用校園所在地的時區，保持本機日期建構與 CI 一致。
+env:
+  TZ: Asia/Taipei
+
 jobs:
   unit:
     runs-on: ubuntu-latest
