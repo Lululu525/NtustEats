@@ -963,7 +963,7 @@ function userSusp(){const u=(DB.users||{})[S.user.id]||{}; if(u.permanent) retur
 function renderMe(){
   const u=S.user; const su=userSusp(); const ns=DB.orders.filter(o=>o.user===u.id&&o.status==='NO_SHOW').length;
   return `<div class="appbar"><h1>${T('我','Me')}</h1></div><div class="scroll">
-    <div class="card"><div class="kv"><b style="font-size:18px">${esc(u.name)}</b><br>${u.type==='member'?(u.role==='student'?`學生 · ${esc(u.no)}<br>${esc(u.dept)}（${esc(u.gradeLabel)}）<br>${esc(u.levelName)} · ${u.entry} 學年入學`:`教職員 · ${esc(u.no)}<br>${esc(u.gradeLabel)}`):'校外人士'+(u.phone?' · '+esc(u.phone):'（付款時輸入手機號碼）')}<br>計價：<b>${u.type==='member'?'校內優惠價':'校外販售價'}</b><br>30 天內未取餐：${ns} 次${su?`<br><span style="color:var(--bad)">線上點餐暫停至 ${new Date(su).toLocaleDateString()}</span>`:''}</div></div>
+    <div class="card"><div class="kv"><b style="font-size:18px">${esc(u.name)}</b><br>${u.type==='member'?(u.role==='student'?`學生 · ${esc(u.no)}<br>${esc(u.dept)}（${esc(u.gradeLabel)}）<br>${esc(u.levelName)} · ${u.entry} 學年入學`:`教職員 · ${esc(u.no)}<br>${esc(u.gradeLabel)}`):'校外人士'+(u.phone?' · '+esc(u.phone):'（付款時輸入手機號碼）')}<br>計價：<b>${u.type==='member'?'校內優惠價':'校外販售價'}</b><br>累計未取餐：${ns} 次${su?`<br><span style="color:var(--bad)">${su==='PERMANENT'?'已永久停用線上點餐':`線上點餐暫停至 ${new Date(su).toLocaleDateString()}`}</span>`:''}</div></div>
     <div class="card">
       ${u.admin?`<div class="setrow"><div class="x"><b>編輯模式</b><small>新增店家、設定菜單與價格</small></div><button class="toggle ${S.editMode?'on':''}" data-act="editmode" aria-label="編輯模式"></button></div>`:''}
       <div class="setrow"><div class="x"><b>介面語言</b><small>${S.lang==='zh'?'中文':'English'}</small></div><button class="btn sec sm" data-act="lang">切換</button></div>

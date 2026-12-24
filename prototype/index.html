@@ -2721,6 +2721,9 @@ function bookedCount(orders, storeId, slot, day) {
   ).length;
 }
 
+const SLOT_MINUTES = 10;
+const MAX_SLOTS_SHOWN = 12;
+
 /**
  * 可選的取餐時段（FR-12）。最早時段 = 現在 + 備餐時間，往上取整到 10 分鐘；
  * 每格 10 分鐘，須整格落在營業時間內；最多列 12 格。
@@ -2730,9 +2733,9 @@ function slotsFor({ windows, prepMin = 10, slotCap = 15, nowMin, booked = () => 
   const earliest = nowMin + prepMin;
   const out = [];
   for (const [a, b] of windows) {
-    let st = Math.max(a, Math.ceil(earliest / 10) * 10);
-    st = Math.ceil(st / 10) * 10;
-    for (let t = st; t + 10 <= b && out.length < 12; t += 10) {
+    let st = Math.max(a, Math.ceil(earliest / SLOT_MINUTES) * SLOT_MINUTES);
+    st = Math.ceil(st / SLOT_MINUTES) * SLOT_MINUTES;
+    for (let t = st; t + SLOT_MINUTES <= b && out.length < MAX_SLOTS_SHOWN; t += SLOT_MINUTES) {
       const used = booked(t);
       out.push({ t, used, cap: slotCap, full: used >= slotCap });
     }
@@ -2842,7 +2845,12 @@ function removeLine(lines, index) {
  */
 function promosFor(promotions, lines, itemOf, at) {
   if (!promotions) return [];
-  const m = at.getHours() * 60 + at.getMinutes();
+  // 校園促銷以台灣時間為準，不依執行環境的預設時區。
+  const clock = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  });
+  const [hour, minute] = clock.format(at).split(':').map(Number);
+  const m = hour * 60 + minute;
   const out = [];
   for (const p of promotions) {
     const [h, mm] = p.before.split(':').map(Number);
@@ -2923,9 +2931,12 @@ function verifyPickup(orders, storeId, input) {
   return { ok: true, order: o };
 }
 
+const PICKUP_SLOT_MINUTES = 10;
+const NO_SHOW_GRACE_MINUTES = 30;
+
 /** FR-20：可取餐的訂單在取餐時段結束 30 分鐘後仍未取，應標記為放鳥 */
 function isNoShowDue(order, nowMin) {
-  return order.status === 'READY' && nowMin > order.slot + 10 + 30;
+  return order.status === 'READY' && nowMin > order.slot + PICKUP_SLOT_MINUTES + NO_SHOW_GRACE_MINUTES;
 }
 
 // ---- src/core/suspension.js ----
@@ -3717,7 +3728,7 @@ function userSusp(){const u=(DB.users||{})[S.user.id]||{}; if(u.permanent) retur
 function renderMe(){
   const u=S.user; const su=userSusp(); const ns=DB.orders.filter(o=>o.user===u.id&&o.status==='NO_SHOW').length;
   return `<div class="appbar"><h1>${T('我','Me')}</h1></div><div class="scroll">
-    <div class="card"><div class="kv"><b style="font-size:18px">${esc(u.name)}</b><br>${u.type==='member'?(u.role==='student'?`學生 · ${esc(u.no)}<br>${esc(u.dept)}（${esc(u.gradeLabel)}）<br>${esc(u.levelName)} · ${u.entry} 學年入學`:`教職員 · ${esc(u.no)}<br>${esc(u.gradeLabel)}`):'校外人士'+(u.phone?' · '+esc(u.phone):'（付款時輸入手機號碼）')}<br>計價：<b>${u.type==='member'?'校內優惠價':'校外販售價'}</b><br>30 天內未取餐：${ns} 次${su?`<br><span style="color:var(--bad)">線上點餐暫停至 ${new Date(su).toLocaleDateString()}</span>`:''}</div></div>
+    <div class="card"><div class="kv"><b style="font-size:18px">${esc(u.name)}</b><br>${u.type==='member'?(u.role==='student'?`學生 · ${esc(u.no)}<br>${esc(u.dept)}（${esc(u.gradeLabel)}）<br>${esc(u.levelName)} · ${u.entry} 學年入學`:`教職員 · ${esc(u.no)}<br>${esc(u.gradeLabel)}`):'校外人士'+(u.phone?' · '+esc(u.phone):'（付款時輸入手機號碼）')}<br>計價：<b>${u.type==='member'?'校內優惠價':'校外販售價'}</b><br>累計未取餐：${ns} 次${su?`<br><span style="color:var(--bad)">${su==='PERMANENT'?'已永久停用線上點餐':`線上點餐暫停至 ${new Date(su).toLocaleDateString()}`}</span>`:''}</div></div>
     <div class="card">
       ${u.admin?`<div class="setrow"><div class="x"><b>編輯模式</b><small>新增店家、設定菜單與價格</small></div><button class="toggle ${S.editMode?'on':''}" data-act="editmode" aria-label="編輯模式"></button></div>`:''}
       <div class="setrow"><div class="x"><b>介面語言</b><small>${S.lang==='zh'?'中文':'English'}</small></div><button class="btn sec sm" data-act="lang">切換</button></div>
