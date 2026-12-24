@@ -1,7 +1,7 @@
 # 會議紀錄 #3：期末 Sprint 整理（12/24 事後整理）
 
 - 類型：期末 Sprint Review／Retrospective（依 GitHub 紀錄與 Daily #2 整理，非實際會議紀錄）
-- 整理人：【填入】
+- 整理人：【吳佳恩】
 - 看板：[NTUST Eats — Agile](https://github.com/users/Lululu525/projects/3)
 
 ## 1. 起點：Sprint 1～3 完成，進入期末 Sprint
@@ -25,7 +25,7 @@
 - 看板：Todo 0、In Progress 0、REVIEW 0、Done 117（Daily #2 紀錄）
 - 待決定：US-27～US-32（#149～#154）仍為 ai-proposed，待 PO 決定
 - 限制：US-07 AC3「同時搶最後一個名額」為批次模擬測試，不是真實併發
-- Demo 與收到的意見：【填入；沒有進行就寫「未進行」】
+- Demo 與收到的意見：尚未執行
 
 ## 4. Retrospective
 
@@ -37,10 +37,10 @@
 
 | 項目 | 內容 |
 |---|---|
-| 做得好的 | 【組員填寫】 |
-| 卡住的地方 | 【組員填寫】 |
-| 下次要改的 | 【組員填寫】 |
+| 做得好的 | 【測試內容】 |
+| 卡住的地方 | 【#175測試時差廷調整問題】 |
+| 下次要改的 | 【完成fina; sprint、demo系統】 |
 
 ## AI 使用
 
-Claude 依 GitHub 紀錄、meeting-02 與 Daily #2 起草；【填入：誰核對、改了什麼】。
+Claude 依 GitHub 紀錄、meeting-02 與 Daily #2 起草
