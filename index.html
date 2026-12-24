@@ -2845,7 +2845,12 @@ function removeLine(lines, index) {
  */
 function promosFor(promotions, lines, itemOf, at) {
   if (!promotions) return [];
-  const m = at.getHours() * 60 + at.getMinutes();
+  // 校園促銷以台灣時間為準，不依執行環境的預設時區。
+  const clock = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  });
+  const [hour, minute] = clock.format(at).split(':').map(Number);
+  const m = hour * 60 + minute;
   const out = [];
   for (const p of promotions) {
     const [h, mm] = p.before.split(':').map(Number);
