@@ -37,6 +37,9 @@ export function bookedCount(orders, storeId, slot, day) {
   ).length;
 }
 
+const SLOT_MINUTES = 10;
+const MAX_SLOTS_SHOWN = 12;
+
 /**
  * 可選的取餐時段（FR-12）。最早時段 = 現在 + 備餐時間，往上取整到 10 分鐘；
  * 每格 10 分鐘，須整格落在營業時間內；最多列 12 格。
@@ -46,9 +49,9 @@ export function slotsFor({ windows, prepMin = 10, slotCap = 15, nowMin, booked =
   const earliest = nowMin + prepMin;
   const out = [];
   for (const [a, b] of windows) {
-    let st = Math.max(a, Math.ceil(earliest / 10) * 10);
-    st = Math.ceil(st / 10) * 10;
-    for (let t = st; t + 10 <= b && out.length < 12; t += 10) {
+    let st = Math.max(a, Math.ceil(earliest / SLOT_MINUTES) * SLOT_MINUTES);
+    st = Math.ceil(st / SLOT_MINUTES) * SLOT_MINUTES;
+    for (let t = st; t + SLOT_MINUTES <= b && out.length < MAX_SLOTS_SHOWN; t += SLOT_MINUTES) {
       const used = booked(t);
       out.push({ t, used, cap: slotCap, full: used >= slotCap });
     }

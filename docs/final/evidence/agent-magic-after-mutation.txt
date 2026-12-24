@@ -1,0 +1,632 @@
+
+> ntust-eats@0.7.0 mutation:agent
+> stryker run stryker.agent.conf.json
+
+[32m17:20:26 (32672) INFO ProjectReader[39m Found 9 of 140 file(s) to be mutated.
+[32m17:20:26 (32672) INFO Instrumenter[39m Instrumented 9 source file(s) with 769 mutant(s)
+[33m17:20:26 (32672) WARN DisableTypeChecksPreprocessor[39m Unable to disable type checking for file "/workspaces/NtustEats/prototype/src/app.html". Shouldn't type checking be disabled for this file? Consider configuring a more restrictive "disableTypeChecks" settings (or turn it completely off with `false`) SyntaxError: /workspaces/NtustEats/prototype/src/app.html: Unexpected token (2:25)
+
+  1 |
+> 2 | const MENU = /*__MENU__*/;
+    |                          ^
+  3 | const LOGO='__LOGO_DATA__', EMBLEM_W='__EMBLEM_WHITE_DATA__';
+  4 |
+  5 | /* ================= state & storage ================= */
+    at constructor (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:369:19)
+    at V8IntrinsicMixin.raise (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:3450:19)
+    at V8IntrinsicMixin.unexpected (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:3470:16)
+    at V8IntrinsicMixin.parseExprAtom (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:8465:22)
+    at V8IntrinsicMixin.parseExprAtom (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:7568:20)
+    at V8IntrinsicMixin.parseExprAtom (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:14771:45)
+    at V8IntrinsicMixin.parseExprSubscripts (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:8087:23)
+    at V8IntrinsicMixin.parseUpdate (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:8072:21)
+    at V8IntrinsicMixin.parseMaybeUnary (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:8052:23)
+    at V8IntrinsicMixin.parseMaybeUnaryOrPrivate (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:7889:61)
+    at V8IntrinsicMixin.parseExprOps (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:7894:23)
+    at V8IntrinsicMixin.parseMaybeConditional (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:7871:23)
+    at V8IntrinsicMixin.parseMaybeAssign (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:7819:21)
+    at /workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:7783:39
+    at V8IntrinsicMixin.allowInAnd (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:9450:16)
+    at V8IntrinsicMixin.parseMaybeAssignAllowIn (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:7783:17)
+    at V8IntrinsicMixin.parseVar (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:10444:91)
+    at V8IntrinsicMixin.parseVarStatement (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:10289:10)
+    at V8IntrinsicMixin.parseStatementContent (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:9898:23)
+    at V8IntrinsicMixin.parseStatementLike (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:9813:17)
+    at V8IntrinsicMixin.parseModuleItem (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:9790:17)
+    at V8IntrinsicMixin.parseBlockOrModuleBlockBody (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:10376:36)
+    at V8IntrinsicMixin.parseBlockBody (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:10369:10)
+    at V8IntrinsicMixin.parseProgram (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:9652:10)
+    at V8IntrinsicMixin.parseTopLevel (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:9642:25)
+    at V8IntrinsicMixin.parse (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:14933:25)
+    at parse (/workspaces/NtustEats/node_modules/@babel/parser/lib/index.js:14967:38)
+    at parser (/workspaces/NtustEats/node_modules/@babel/core/lib/parser/index.js:41:34)
+    at parser.next (<anonymous>)
+    at parse (/workspaces/NtustEats/node_modules/@babel/core/lib/parse.js:25:37)
+    at parse.next (<anonymous>)
+    at step (/workspaces/NtustEats/node_modules/gensync/index.js:261:32)
+    at /workspaces/NtustEats/node_modules/gensync/index.js:273:13
+    at async.call.result.err.err (/workspaces/NtustEats/node_modules/gensync/index.js:223:11) {
+  code: 'BABEL_PARSE_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 2, column: 25, index: 26 },
+  pos: 26,
+  syntaxPlugin: undefined
+}
+[33m17:20:27 (32672) WARN DisableTypeChecksPreprocessor[39m (disable "warnings.preprocessorErrors" to ignore this warning
+[32m17:20:27 (32672) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
+[32m17:20:27 (32672) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m17:20:28 (32672) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m17:20:30 (32672) INFO DryRunExecutor[39m Initial test run succeeded. Ran 106 tests in 1 second (net 62.19310999999925 ms, overhead 1896.8068900000007 ms).
+[33m17:20:30 (32672) WARN MutantTestPlanner[39m Detected 76 static mutants (10% of total) that are estimated to take 76% of the time running the tests!
+  You might want to enable "ignoreStatic" to ignore these static mutants for your next run. 
+  For more information about static mutants visit: https://stryker-mutator.io/docs/mutation-testing-elements/static-mutants
+  (disable "warnings.slow" to ignore this warning)
+Mutation testing 0% (elapsed: <1m, remaining: ~34m) 47/769 tested (4 survived, 0 timed out)
+Mutation testing 4% (elapsed: <1m, remaining: ~7m) 96/769 tested (7 survived, 0 timed out)
+Mutation testing 6% (elapsed: <1m, remaining: ~7m) 144/769 tested (11 survived, 0 timed out)
+Mutation testing 6% (elapsed: <1m, remaining: ~8m) 194/769 tested (14 survived, 0 timed out)
+Mutation testing 8% (elapsed: <1m, remaining: ~9m) 242/769 tested (16 survived, 0 timed out)
+Mutation testing 8% (elapsed: ~1m, remaining: ~10m) 290/769 tested (16 survived, 0 timed out)
+Mutation testing 9% (elapsed: ~1m, remaining: ~11m) 339/769 tested (21 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~1m, remaining: ~11m) 389/769 tested (24 survived, 0 timed out)
+Mutation testing 13% (elapsed: ~1m, remaining: ~9m) 439/769 tested (25 survived, 0 timed out)
+Mutation testing 14% (elapsed: ~1m, remaining: ~10m) 488/769 tested (26 survived, 0 timed out)
+Mutation testing 16% (elapsed: ~1m, remaining: ~9m) 537/769 tested (28 survived, 0 timed out)
+Mutation testing 19% (elapsed: ~2m, remaining: ~8m) 585/769 tested (30 survived, 0 timed out)
+Mutation testing 23% (elapsed: ~2m, remaining: ~7m) 635/769 tested (33 survived, 0 timed out)
+Mutation testing 24% (elapsed: ~2m, remaining: ~7m) 685/769 tested (34 survived, 0 timed out)
+Mutation testing 64% (elapsed: ~2m, remaining: ~1m) 733/769 tested (39 survived, 0 timed out)
+
+All tests
+  misc.agent.test.js
+    ✓ FR-29 線上付款確認與名額保留 TC-29-01 5 分鐘內確認成功 → 已付款、訂單成立 (killed 12)
+    ✓ FR-29 線上付款確認與名額保留 TC-29-02 付款失敗或取消 → 訂單不成立、釋放名額 (killed 18)
+    ✓ FR-29 線上付款確認與名額保留 TC-29-03 結果未確認：5 分鐘內保留名額，超過就釋放並轉付款待處理 (killed 17)
+    ✓ FR-29 線上付款確認與名額保留 TC-29-04 逾時後才確認已扣款 → 訂單不成立，啟動全額退款 (killed 5)
+    ✓ FR-29 線上付款確認與名額保留 TC-29-05 NFR-09：未通過驗證的成功結果不算付款 (killed 9)
+    ✓ FR-29 線上付款確認與名額保留 TC-14-01 CR-06：校內師生可用校園儲值卡或 LINE Pay；校外人士只能 LINE Pay (killed 10)
+    ✓ CR-02 學號與身分證字號 TC-CR02-01 學年度：8 月 1 日起算新學年 (killed 7)
+    ✓ CR-02 學號與身分證字號 TC-CR02-02 解析學號：學制、入學年、系所、年級 (killed 18)
+    ✓ CR-02 學號與身分證字號 TC-CR02-03 格式、學制、系所錯誤分別回報 (killed 9)
+    ✓ CR-02 學號與身分證字號 TC-CR02-04 身分證字號檢查碼 (killed 22)
+    ✓ CR-10 學校代收與撥款 TC-CR10-01 已完成與放鳥轉待撥款；未完成的仍在學校代收；退款與已撥款不計 (killed 28)
+    ✓ CR-10 學校代收與撥款 TC-CR10-02 撥款單：每店一張，扣手續費，訂單標記撥款單號 (killed 17)
+    ~ CR-10 學校代收與撥款 TC-CR10-03 手續費預設 0%，序號預設從 1 開始 (covered 40)
+    ✓ CR-10 學校代收與撥款 TC-CR10-04 對帳：儲值 − 儲值卡付款 ＋ 退款 ＝ 餘額合計；LINE Pay 不影響 (killed 30)
+  order.agent.test.js
+    ✓ FR-15 訂單處理狀態 TC-15-01 正常流程：待接單 → 已接單 → 可取餐 → 已完成 (killed 29)
+    ✓ FR-15 訂單處理狀態 TC-15-02 不能跳過狀態（待接單不能直接可取餐） (killed 2)
+    ✓ FR-15 訂單處理狀態 TC-15-03 CR-11：學生不能自己把訂單設為完成 (killed 1)
+    ~ FR-15 訂單處理狀態 TC-15-04 終止狀態不能再變更 (covered 8)
+    ~ FR-15 訂單處理狀態 TC-15-05 狀態變更不會改到原本的物件 (covered 42)
+    ~ FR-15 訂單處理狀態 TC-15-06 狀態變更時記錄時間與操作者（稽核） (covered 42)
+    ✓ FR-15 訂單處理狀態 TC-15-07 沒有 history 欄位的舊訂單也能變更 (killed 1)
+    ✓ FR-16 店家拒單 TC-16-01 接單前可拒單，須選原因 (killed 11)
+    ✓ FR-16 店家拒單 TC-16-02 拒絕已付款訂單時依原付款方式全額退款 (killed 12)
+    ~ FR-16 店家拒單 TC-16-03 接單後不能拒單 (covered 8)
+    ~ FR-16 店家拒單 TC-16-04 學生不能拒單 (covered 11)
+    ✓ FR-19 學生取消 TC-19-01 接單前可取消，並以校園儲值卡退款 (killed 5)
+    ~ FR-19 學生取消 TC-19-02 接單後不能線上取消 (covered 8)
+    ~ FR-19 學生取消 TC-19-03 店家不能替學生取消 (covered 11)
+    ✓ FR-19 學生取消 TC-19-04 不會重複退款；未付款的訂單沒有退款 (killed 7)
+    ✓ FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-01 掃描本店可取餐的 QR Code 核對成功 (killed 25)
+    ✓ FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-02 輸入 4 碼號碼核對成功（大小寫、前後空白都可） (killed 12)
+    ✓ FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-03 其他店的訂單不能核對 (killed 13)
+    ✓ FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-04 還沒可取餐、已取過餐都不能核對 (killed 7)
+    ✓ FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-05 不是台科學餐的 QR Code、格式錯誤、查無訂單 (killed 5)
+    ✓ FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-06 付款尚未確認成功的訂單不能完成取餐 (killed 6)
+    ✓ FR-20 放鳥與 CR-08 更正 TC-20-01 時段結束 30 分鐘後才算放鳥（12:10 時段 → 12:50 之後） (killed 11)
+    ✓ FR-20 放鳥與 CR-08 更正 TC-20-02 只有可取餐的訂單會被標記 (killed 1)
+    ✓ FR-20 放鳥與 CR-08 更正 TC-20-03 系統排程與店家都可標記未取餐；學生不行 (killed 3)
+    ✓ FR-20 放鳥與 CR-08 更正 TC-20-04 放鳥不退款 (killed 1)
+    ✓ FR-20 放鳥與 CR-08 更正 TC-20-05 CR-08：店家可把未取餐更正回可取餐，之後仍要核對才完成 (killed 3)
+  pricing.agent.test.js
+    ✓ FR-01／FR-02 價格身分 TC-01-01 校內師生以校內價計 (killed 3)
+    ✓ FR-01／FR-02 價格身分 TC-02-01 校外人士以校外價計 (killed 2)
+    ✘ FR-01／FR-02 價格身分 TC-02-02 菜單上每個品項都有校內價與校外價，且校外價不低於校內價 (covered 0)
+    ✓ FR-07 加購 TC-07-01 小碗酸辣湯可加在泰刻便當 (killed 13)
+    ✓ FR-07 加購 TC-07-02 沒有加購群組的主品項不能加購 (killed 3)
+    ✓ FR-07 加購 TC-07-03 不屬於該群組的加購品不能加 (killed 3)
+    ✓ FR-07 加購 TC-07-04 加購金額算進主品項，數量一起乘 (killed 8)
+    ✓ FR-07 加購 TC-07-05 移除主品項時加購一併移除 (killed 6)
+    ✓ FR-08 組合麻辣燙 TC-08-01 沒選湯底不能加入 (killed 6)
+    ✓ FR-08 組合麻辣燙 TC-08-02 火鍋料任選 4 個：3 樣與 5 樣都不行，剛好 4 樣才行 (killed 18)
+    ✓ FR-08 組合麻辣燙 TC-08-03 同一樣火鍋料不能重複選 (killed 3)
+    ✓ FR-08 組合麻辣燙 TC-08-04 不用任選 4 個時，至少要點一樣單點 (killed 10)
+    ✓ FR-08 組合麻辣燙 TC-08-05 任選 4 個以一組計價（校內 25／校外 30），單點另計 (killed 16)
+    ✓ FR-08 組合麻辣燙 TC-08-06 不足 4 樣時不收任選 4 個的錢 (killed 3)
+    ✓ FR-11 跨店拆單 TC-11-01 依店家拆成多筆，各店明細不混在一起 (killed 5)
+    ~ FR-11 跨店拆單 TC-11-02 空購物車沒有訂單 (covered 1)
+  promo.agent.test.js
+    ✓ FR-09 DAKA 早上優惠 TC-09-01 09:59 買美式送厚片一份 (killed 28)
+    ✓ FR-09 DAKA 早上優惠 TC-09-02 10:00:00 整（含）起不送 (killed 3)
+    ~ FR-09 DAKA 早上優惠 TC-09-03 09:59:59 仍適用 (covered 36)
+    ✓ FR-09 DAKA 早上優惠 TC-09-04 買熱壓土司送烏瓦紅茶 (killed 2)
+    ~ FR-09 DAKA 早上優惠 TC-09-05 兩種優惠可同享，各送一份 (covered 37)
+    ~ FR-09 DAKA 早上優惠 TC-09-06 同一種優惠每筆訂單限贈一份：買 3 杯美式＋1 杯鮮奶茶仍只送 1 份厚片 (covered 36)
+    ~ FR-09 DAKA 早上優惠 TC-09-07 熱壓土司買 2 份也只送 1 杯紅茶 (covered 36)
+    ✓ FR-09 DAKA 早上優惠 TC-09-08 買其他品項不送；沒有促銷設定的店回傳空陣列 (killed 3)
+  slots.agent.test.js
+    ✓ 時間工具 toMin／hm 互轉 (killed 10)
+    ✓ 時間工具 時間格式錯誤時丟出錯誤 (killed 17)
+    ✓ 時間工具 解析多段營業時間 (killed 3)
+    ✓ 時間工具 isOpen：開始時間算營業、結束時間不算 (killed 12)
+    ✓ FR-12 取餐時段 TC-12-01 最早時段 = 現在 + 備餐時間，往上取整到 10 分鐘 (killed 14)
+    ~ FR-12 取餐時段 TC-12-02 剛好整點時不再往後推 (covered 61)
+    ~ FR-12 取餐時段 TC-12-03 備餐時間可由店家設定 (covered 61)
+    ✓ FR-12 取餐時段 TC-12-04 每格 10 分鐘，最後一格須整格落在營業時間內 (killed 5)
+    ~ FR-12 取餐時段 TC-12-05 營業前點餐，從開店時間開始 (covered 61)
+    ✓ FR-12 取餐時段 TC-12-06 最多列 12 格，可跨午晚兩段 (killed 2)
+    ~ FR-12 取餐時段 TC-12-07 打烊後沒有時段 (covered 45)
+    ✓ FR-13 時段容量 TC-13-01 有效訂單達容量時該格顯示已滿 (killed 20)
+    ~ FR-13 時段容量 TC-13-02 14 筆時仍可選 (covered 76)
+    ~ FR-13 時段容量 TC-13-03 取消、拒絕的訂單釋放名額 (covered 16)
+    ✓ FR-13 時段容量 TC-13-04 只計同店、同時段、同一天 (killed 2)
+    ✓ FR-13 時段容量 TC-13-05 放鳥與已完成仍占名額 (killed 4)
+    ✓ FR-13 時段容量 TC-13-06 兩人同時搶最後一個名額：只有一筆成立（NFR-02 零超收） (killed 16)
+    ~ FR-13 時段容量 TC-13-07 大量同時預約也不超收 (covered 32)
+    ~ FR-13 時段容量 TC-13-08 不同店各自計算容量 (covered 25)
+  suspension.agent.test.js
+    ✓ FR-21 放鳥停權 TC-21-01 只放鳥 1 次不停權 (killed 10)
+    ✓ FR-21 放鳥停權 TC-21-02 連續 30 天內 2 次 → 從第 2 次起停權 14 天 (killed 16)
+    ✓ FR-21 放鳥停權 TC-21-03 兩次相隔超過 30 天不停權 (killed 2)
+    ~ FR-21 放鳥停權 TC-21-04 已觸發停權的紀錄不重複計入：第 3 次放鳥不會再停權 (covered 28)
+    ~ FR-21 放鳥停權 TC-21-05 第 3、4 次在 30 天內 → 再停權 14 天 (covered 28)
+    ✓ FR-21 放鳥停權 TC-21-06 累積 6 次 → 永久停用線上點餐，不因時間經過而恢復 (killed 4)
+    ~ FR-21 放鳥停權 TC-21-07 累積 5 次不會永久停用 (covered 24)
+    ✓ FR-21 放鳥停權 TC-21-08 紀錄順序不影響結果 (killed 3)
+  wallet.agent.test.js
+    ✓ 校園儲值卡資格 TC-24-00 只有校內師生有校園儲值卡 (killed 7)
+    ✓ FR-24／FR-28 儲值 TC-24-01 儲值成功後增加餘額並建立紀錄 (killed 15)
+    ✓ FR-24／FR-28 儲值 TC-24-02 同一筆儲值交易不重複入帳 (killed 5)
+    ✓ FR-24／FR-28 儲值 TC-28-01 失敗、取消、逾時都不增加餘額 (killed 3)
+    ~ FR-24／FR-28 儲值 TC-28-02 逾時後收到有效的成功確認，只入帳一次 (covered 32)
+    ✓ FR-24／FR-28 儲值 TC-24-03 儲值金額必須大於 0 (killed 3)
+    ✓ FR-25 交易紀錄 TC-25-01 紀錄新到舊，含類型、金額、交易後餘額 (killed 9)
+    ✓ FR-26／FR-27 付款 TC-26-01 餘額剛好等於金額可以付款 (killed 3)
+    ✓ FR-26／FR-27 付款 TC-26-02 同一筆訂單不能重複扣款 (killed 5)
+    ✓ FR-26／FR-27 付款 TC-27-01 餘額不足時拒絕、不扣任何金額，並告知差額 (killed 5)
+    ✓ 退款 TC-19-05 取消或拒單退回原校園儲值卡，只退一次 (killed 3)
+    ✓ FR-30 永久停權者申請退回餘額 TC-30-01 永久停權者可退回剩餘餘額，餘額扣除並留紀錄 (killed 15)
+    ✓ FR-30 永久停權者申請退回餘額 TC-30-02 沒有永久停權不能申請 (killed 4)
+    ✓ FR-30 永久停權者申請退回餘額 TC-30-03 退回金額不能超過餘額、不能是 0 (killed 7)
+    ✓ FR-30 永久停權者申請退回餘額 TC-30-04 同一筆退回申請不重複處理 (killed 1)
+
+[Survived] Regex
+src/core/identity.js:19:8
+-     if (!/^[A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
++     if (!/[A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
+Tests ran:
+    CR-02 學號與身分證字號 TC-CR02-02 解析學號：學制、入學年、系所、年級
+    CR-02 學號與身分證字號 TC-CR02-03 格式、學制、系所錯誤分別回報
+
+
+[Survived] Regex
+src/core/identity.js:19:8
+-     if (!/^[A-Z]\d{8}$/.test(no)) return { err: 'FORMAT' };
++     if (!/^[A-Z]\d{8}/.test(no)) return { err: 'FORMAT' };
+Tests ran:
+    CR-02 學號與身分證字號 TC-CR02-02 解析學號：學制、入學年、系所、年級
+    CR-02 學號與身分證字號 TC-CR02-03 格式、學制、系所錯誤分別回報
+
+
+[Survived] Regex
+src/core/identity.js:31:8
+-     if (!/^[A-Z]\d{9}$/.test(id)) return false;
++     if (!/[A-Z]\d{9}$/.test(id)) return false;
+Tests ran:
+    CR-02 學號與身分證字號 TC-CR02-04 身分證字號檢查碼
+
+
+[Survived] Regex
+src/core/identity.js:31:8
+-     if (!/^[A-Z]\d{9}$/.test(id)) return false;
++     if (!/^[A-Z]\d{9}/.test(id)) return false;
+Tests ran:
+    CR-02 學號與身分證字號 TC-CR02-04 身分證字號檢查碼
+
+
+[Survived] ArithmeticOperator
+src/core/identity.js:35:32
+-     return d.reduce((a, x, i) => a + x * w[i], 0) % 10 === 0;
++     return d.reduce((a, x, i) => a - x * w[i], 0) % 10 === 0;
+Tests ran:
+    CR-02 學號與身分證字號 TC-CR02-04 身分證字號檢查碼
+
+
+[Survived] StringLiteral
+src/core/identity.js:4:47
+-   export const LEVEL = { B: '大學部', M: '碩士班', D: '博士班' };
++   export const LEVEL = { B: '大學部', M: '碩士班', D: "" };
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/core/order.js:25:49
+-     if (!allowed.includes(actor)) throw new Error(`${actor} 不能把訂單從 ${order.status} 改成 ${to}`);
++     if (!allowed.includes(actor)) throw new Error(``);
+Tests ran:
+    FR-15 訂單處理狀態 TC-15-03 CR-11：學生不能自己把訂單設為完成
+    FR-16 店家拒單 TC-16-04 學生不能拒單
+    FR-19 學生取消 TC-19-03 店家不能替學生取消
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/core/order.js:32:7
+-     if (to === 'REJECTED') next.rejectReason = reason;
++     if (true) next.rejectReason = reason;
+Tests ran:
+    FR-15 訂單處理狀態 TC-15-01 正常流程：待接單 → 已接單 → 可取餐 → 已完成
+    FR-15 訂單處理狀態 TC-15-05 狀態變更不會改到原本的物件
+    FR-15 訂單處理狀態 TC-15-06 狀態變更時記錄時間與操作者（稽核）
+  and 8 more tests!
+
+
+[Survived] StringLiteral
+src/core/order.js:46:32
+-     const text = String(input || '').trim();
++     const text = String(input || "Stryker was here!").trim();
+Tests ran:
+    FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-05 不是台科學餐的 QR Code、格式錯誤、查無訂單
+
+
+[Survived] Regex
+src/core/order.js:48:13
+-     const m = /^NTUSTEATS:(.+)$/.exec(text);
++     const m = /NTUSTEATS:(.+)$/.exec(text);
+Tests ran:
+    FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-01 掃描本店可取餐的 QR Code 核對成功
+    FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-02 輸入 4 碼號碼核對成功（大小寫、前後空白都可）
+    FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-03 其他店的訂單不能核對
+  and 3 more tests!
+
+
+[Survived] Regex
+src/core/order.js:48:13
+-     const m = /^NTUSTEATS:(.+)$/.exec(text);
++     const m = /^NTUSTEATS:(.+)/.exec(text);
+Tests ran:
+    FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-01 掃描本店可取餐的 QR Code 核對成功
+    FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-02 輸入 4 碼號碼核對成功（大小寫、前後空白都可）
+    FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-03 其他店的訂單不能核對
+  and 3 more tests!
+
+
+[Survived] Regex
+src/core/order.js:51:14
+-     } else if (/^[A-Z]\d{3}$/i.test(text)) {
++     } else if (/[A-Z]\d{3}$/i.test(text)) {
+Tests ran:
+    FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-02 輸入 4 碼號碼核對成功（大小寫、前後空白都可）
+    FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-03 其他店的訂單不能核對
+    FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-04 還沒可取餐、已取過餐都不能核對
+  and 2 more tests!
+
+
+[Survived] BooleanLiteral
+src/core/order.js:54:18
+-       return { ok: false, reason: 'INVALID_CODE' };
++       return { ok: true, reason: 'INVALID_CODE' };
+Tests ran:
+    FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-05 不是台科學餐的 QR Code、格式錯誤、查無訂單
+
+
+[Survived] BooleanLiteral
+src/core/order.js:58:46
+-     if (o.status === 'PICKED_UP') return { ok: false, reason: 'ALREADY_PICKED_UP', order: o };
++     if (o.status === 'PICKED_UP') return { ok: true, reason: 'ALREADY_PICKED_UP', order: o };
+Tests ran:
+    FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-04 還沒可取餐、已取過餐都不能核對
+
+
+[Survived] BooleanLiteral
+src/core/order.js:59:42
+-     if (o.status !== 'READY') return { ok: false, reason: 'NOT_READY', order: o };
++     if (o.status !== 'READY') return { ok: true, reason: 'NOT_READY', order: o };
+Tests ran:
+    FR-18 取餐核對（CR-11：掃 QR Code 或輸入號碼） TC-18-04 還沒可取餐、已取過餐都不能核對
+
+
+[Survived] StringLiteral
+src/core/order.js:15:56
+-   export const REJECT_REASONS = ['SOLD_OUT', 'TOO_BUSY', 'OTHER'];
++   export const REJECT_REASONS = ['SOLD_OUT', 'TOO_BUSY', ""];
+Ran all tests for this mutant.
+
+[Survived] ConditionalExpression
+src/core/payment.js:17:17
+-     if (result && result.status === 'SUCCESS' && !result.verified) {
++     if (result && true && !result.verified) {
+Tests ran:
+    FR-29 線上付款確認與名額保留 TC-29-02 付款失敗或取消 → 訂單不成立、釋放名額
+    FR-29 線上付款確認與名額保留 TC-29-05 NFR-09：未通過驗證的成功結果不算付款
+
+
+[Survived] ConditionalExpression
+src/core/payment.js:20:18
+-     if (result && (result.status === 'FAILED' || result.status === 'CANCELLED')) {
++     if (result && (true)) {
+Tests ran:
+    FR-29 線上付款確認與名額保留 TC-29-02 付款失敗或取消 → 訂單不成立、釋放名額
+
+
+[NoCoverage] ArrayDeclaration
+src/core/pricing.js:24:34
+-     for (const a of line.addons || []) p += priceOf(itemOf(a), priceType);
++     for (const a of line.addons || ["Stryker was here"]) p += priceOf(itemOf(a), priceType);
+
+[Survived] ArrayDeclaration
+src/core/pricing.js:39:57
+-   export function validateBowl({ broth, usePick4, pick4 = [], extras = {} }) {
++   export function validateBowl({ broth, usePick4, pick4 = ["Stryker was here"], extras = {} }) {
+Tests ran:
+    FR-08 組合麻辣燙 TC-08-04 不用任選 4 個時，至少要點一樣單點
+
+
+[Survived] BooleanLiteral
+src/core/pricing.js:41:52
+-     if (usePick4 && pick4.length !== 4) return { ok: false, error: 'PICK4_NEEDS_EXACTLY_4' };
++     if (usePick4 && pick4.length !== 4) return { ok: true, error: 'PICK4_NEEDS_EXACTLY_4' };
+Tests ran:
+    FR-08 組合麻辣燙 TC-08-02 火鍋料任選 4 個：3 樣與 5 樣都不行，剛好 4 樣才行
+
+
+[Survived] BooleanLiteral
+src/core/pricing.js:42:58
+-     if (new Set(pick4).size !== pick4.length) return { ok: false, error: 'PICK4_DUPLICATE' };
++     if (new Set(pick4).size !== pick4.length) return { ok: true, error: 'PICK4_DUPLICATE' };
+Tests ran:
+    FR-08 組合麻辣燙 TC-08-03 同一樣火鍋料不能重複選
+
+
+[Survived] LogicalOperator
+src/core/pricing.js:43:25
+-     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q > 0);
++     const hasSomething = (usePick4 || pick4.length === 4) || Object.values(extras).some((q) => q > 0);
+Tests ran:
+    FR-08 組合麻辣燙 TC-08-02 火鍋料任選 4 個：3 樣與 5 樣都不行，剛好 4 樣才行
+    FR-08 組合麻辣燙 TC-08-04 不用任選 4 個時，至少要點一樣單點
+
+
+[Survived] ConditionalExpression
+src/core/pricing.js:43:37
+-     const hasSomething = (usePick4 && pick4.length === 4) || Object.values(extras).some((q) => q > 0);
++     const hasSomething = (usePick4 && true) || Object.values(extras).some((q) => q > 0);
+Tests ran:
+    FR-08 組合麻辣燙 TC-08-02 火鍋料任選 4 個：3 樣與 5 樣都不行，剛好 4 樣才行
+
+
+[Survived] BooleanLiteral
+src/core/pricing.js:44:35
+-     if (!hasSomething) return { ok: false, error: 'EMPTY_BOWL' };
++     if (!hasSomething) return { ok: true, error: 'EMPTY_BOWL' };
+Tests ran:
+    FR-08 組合麻辣燙 TC-08-04 不用任選 4 個時，至少要點一樣單點
+
+
+[Survived] MethodExpression
+src/core/pricing.js:58:17
+-     return !!g && g.items.some((it) => it.id === addonId);
++     return !!g && g.items.every(it => it.id === addonId);
+Tests ran:
+    FR-07 加購 TC-07-01 小碗酸辣湯可加在泰刻便當
+    FR-07 加購 TC-07-03 不屬於該群組的加購品不能加
+
+
+[Survived] ArithmeticOperator
+src/core/promo.js:15:13
+-     const m = at.getHours() * 60 + at.getMinutes();
++     const m = at.getHours() * 60 - at.getMinutes();
+Tests ran:
+    FR-09 DAKA 早上優惠 TC-09-01 09:59 買美式送厚片一份
+    FR-09 DAKA 早上優惠 TC-09-02 10:00:00 整（含）起不送
+    FR-09 DAKA 早上優惠 TC-09-03 09:59:59 仍適用
+  and 5 more tests!
+
+
+[Survived] ArithmeticOperator
+src/core/promo.js:19:14
+-       if (m >= h * 60 + mm) continue;
++       if (m >= h * 60 - mm) continue;
+Tests ran:
+    FR-09 DAKA 早上優惠 TC-09-01 09:59 買美式送厚片一份
+    FR-09 DAKA 早上優惠 TC-09-02 10:00:00 整（含）起不送
+    FR-09 DAKA 早上優惠 TC-09-03 09:59:59 仍適用
+  and 5 more tests!
+
+
+[Survived] ConditionalExpression
+src/core/settlement.js:44:14
+-       else if (e.type === 'REFUND' && e.method === 'wallet') expected += e.amt;
++       else if (true && e.method === 'wallet') expected += e.amt;
+Tests ran:
+    CR-10 學校代收與撥款 TC-CR10-04 對帳：儲值 − 儲值卡付款 ＋ 退款 ＝ 餘額合計；LINE Pay 不影響
+
+
+[Survived] StringLiteral
+src/core/settlement.js:4:18
+-   const HOLDING = ['SUBMITTED', 'ACCEPTED', 'READY'];
++   const HOLDING = ["", 'ACCEPTED', 'READY'];
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/core/settlement.js:4:31
+-   const HOLDING = ['SUBMITTED', 'ACCEPTED', 'READY'];
++   const HOLDING = ['SUBMITTED', "", 'READY'];
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/core/slots.js:11:21
+-       throw new Error(`時間格式錯誤：${hhmm}`);
++       throw new Error(``);
+Tests ran:
+    時間工具 時間格式錯誤時丟出錯誤
+
+
+[Survived] ArrowFunction
+src/core/slots.js:48:82
+-   export function slotsFor({ windows, prepMin = 10, slotCap = 15, nowMin, booked = () => 0 }) {
++   export function slotsFor({ windows, prepMin = 10, slotCap = 15, nowMin, booked = () => undefined }) {
+Tests ran:
+    FR-12 取餐時段 TC-12-01 最早時段 = 現在 + 備餐時間，往上取整到 10 分鐘
+    FR-12 取餐時段 TC-12-02 剛好整點時不再往後推
+    FR-12 取餐時段 TC-12-03 備餐時間可由店家設定
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/core/slots.js:10:7
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (true) {
+Ran all tests for this mutant.
+
+[Survived] LogicalOperator
+src/core/slots.js:10:7
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) && !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
+Ran all tests for this mutant.
+
+[Survived] BooleanLiteral
+src/core/slots.js:10:7
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
+Ran all tests for this mutant.
+
+[Survived] BooleanLiteral
+src/core/slots.js:10:31
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
+Ran all tests for this mutant.
+
+[Survived] EqualityOperator
+src/core/slots.js:10:55
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h >= 0 || h > 23 || m < 0 || m > 59) {
+Ran all tests for this mutant.
+
+[Survived] EqualityOperator
+src/core/slots.js:10:64
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h <= 23 || m < 0 || m > 59) {
+Ran all tests for this mutant.
+
+[Survived] EqualityOperator
+src/core/slots.js:10:74
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m <= 0 || m > 59) {
+Ran all tests for this mutant.
+
+[Survived] EqualityOperator
+src/core/slots.js:10:74
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m >= 0 || m > 59) {
+Ran all tests for this mutant.
+
+[Survived] EqualityOperator
+src/core/slots.js:10:83
+-     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
++     if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m <= 59) {
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/core/slots.js:23:29
+-     return String(open).split(',').map((w) => {
++     return String(open).split("").map((w) => {
+Ran all tests for this mutant.
+
+[Survived] MethodExpression
+src/core/slots.js:24:20
+-       const [a, b] = w.trim().split('-');
++       const [a, b] = w.split('-');
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/core/slots.js:24:35
+-       const [a, b] = w.trim().split('-');
++       const [a, b] = w.trim().split("");
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/core/suspension.js:14:16
+-     let window = []; // 尚未觸發過停權的放鳥紀錄
++     let window = ["Stryker was here"]; // 尚未觸發過停權的放鳥紀錄
+Tests ran:
+    FR-21 放鳥停權 TC-21-01 只放鳥 1 次不停權
+    FR-21 放鳥停權 TC-21-02 連續 30 天內 2 次 → 從第 2 次起停權 14 天
+    FR-21 放鳥停權 TC-21-03 兩次相隔超過 30 天不停權
+  and 5 more tests!
+
+
+[Survived] EqualityOperator
+src/core/suspension.js:16:35
+-       window = window.filter((x) => t - x < 30 * DAY);
++       window = window.filter((x) => t - x <= 30 * DAY);
+Tests ran:
+    FR-21 放鳥停權 TC-21-02 連續 30 天內 2 次 → 從第 2 次起停權 14 天
+    FR-21 放鳥停權 TC-21-03 兩次相隔超過 30 天不停權
+    FR-21 放鳥停權 TC-21-04 已觸發停權的紀錄不重複計入：第 3 次放鳥不會再停權
+  and 4 more tests!
+
+
+[Survived] ArrayDeclaration
+src/core/suspension.js:20:16
+-         window = []; // 已觸發停權的紀錄不重複計入
++         window = ["Stryker was here"]; // 已觸發停權的紀錄不重複計入
+Tests ran:
+    FR-21 放鳥停權 TC-21-02 連續 30 天內 2 次 → 從第 2 次起停權 14 天
+    FR-21 放鳥停權 TC-21-04 已觸發停權的紀錄不重複計入：第 3 次放鳥不會再停權
+    FR-21 放鳥停權 TC-21-05 第 3、4 次在 30 天內 → 再停權 14 天
+  and 1 more test!
+
+
+[Survived] EqualityOperator
+src/core/suspension.js:29:37
+-     return !(status.suspendedUntil && now < status.suspendedUntil);
++     return !(status.suspendedUntil && now <= status.suspendedUntil);
+Tests ran:
+    FR-21 放鳥停權 TC-21-02 連續 30 天內 2 次 → 從第 2 次起停權 14 天
+
+
+[Survived] StringLiteral
+src/core/wallet.js:26:40
+-     if (!(r.amount > 0)) throw new Error('儲值金額必須大於 0');
++     if (!(r.amount > 0)) throw new Error("");
+Tests ran:
+    FR-24／FR-28 儲值 TC-24-03 儲值金額必須大於 0
+
+
+[Survived] BooleanLiteral
+src/core/wallet.js:57:58
+-     if (!suspension || !suspension.permanent) return { ok: false, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
++     if (!suspension || !suspension.permanent) return { ok: true, reason: 'NOT_PERMANENTLY_SUSPENDED', balance: w.balance };
+Tests ran:
+    FR-30 永久停權者申請退回餘額 TC-30-02 沒有永久停權不能申請
+
+
+[Survived] BooleanLiteral
+src/core/wallet.js:60:57
+-     if (!(amount > 0) || amount > w.balance) return { ok: false, reason: 'INVALID_AMOUNT', balance: w.balance };
++     if (!(amount > 0) || amount > w.balance) return { ok: true, reason: 'INVALID_AMOUNT', balance: w.balance };
+Tests ran:
+    FR-30 永久停權者申請退回餘額 TC-30-03 退回金額不能超過餘額、不能是 0
+
+
+Ran 2.14 tests per mutant on average.
+---------------|------------------|----------|-----------|------------|----------|----------|
+               | % Mutation score |          |           |            |          |          |
+File           |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+---------------|--------|---------|----------|-----------|------------|----------|----------|
+All files      |  93.24 |   93.36 |      717 |         0 |         51 |        1 |        0 |
+ identity.js   |  90.32 |   90.32 |       56 |         0 |          6 |        0 |        0 |
+ order.js      |  93.94 |   93.94 |      155 |         0 |         10 |        0 |        0 |
+ payment.js    |  97.26 |   97.26 |       71 |         0 |          2 |        0 |        0 |
+ pricing.js    |  92.52 |   93.40 |       99 |         0 |          7 |        1 |        0 |
+ promo.js      |  94.74 |   94.74 |       36 |         0 |          2 |        0 |        0 |
+ settlement.js |  96.15 |   96.15 |       75 |         0 |          3 |        0 |        0 |
+ slots.js      |  88.24 |   88.24 |      105 |         0 |         14 |        0 |        0 |
+ suspension.js |  89.74 |   89.74 |       35 |         0 |          4 |        0 |        0 |
+ wallet.js     |  96.59 |   96.59 |       85 |         0 |          3 |        0 |        0 |
+---------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m17:23:08 (32672) INFO JsonReporter[39m Your report can be found at: file:///workspaces/NtustEats/reports/mutation/agent.json
+[32m17:23:08 (32672) INFO HtmlReporter[39m Your report can be found at: file:///workspaces/NtustEats/reports/mutation/agent.html
+[32m17:23:08 (32672) INFO MutationTestExecutor[39m Done in 2 minutes and 42 seconds.
