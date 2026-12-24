@@ -4,10 +4,9 @@
 /**
  * 依放鳥紀錄判斷停權。
  * @param {Date[]} noShows  該帳號每次放鳥的時間（已撤銷的更正紀錄不列入）
- * @param {Date} now
  * @returns {{suspendedUntil: Date|null, permanent: boolean, total: number}}
  */
-export function evaluateSuspension(noShows, now) {
+export function evaluateSuspension(noShows) {
   const DAY = 86400000;
   const list = [...noShows].sort((a, b) => a - b);
   let suspendedUntil = null;
