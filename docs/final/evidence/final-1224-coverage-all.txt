@@ -1,0 +1,44 @@
+# main 052ba23 / 2026-12-24 14:35 +08 / npm run coverage
+
+ RUN  v3.2.7 /home/claude/ne
+      Coverage enabled with v8
+
+ ✓ tests/agent/menu-e2e.agent.test.js (5 tests) 47ms
+ ✓ tests/agent/promo.agent.test.js (8 tests) 18ms
+ ✓ tests/agent/order.agent.test.js (26 tests) 13ms
+ ✓ tests/human/promo.human.test.js (3 tests) 16ms
+ ✓ tests/agent/slots.agent.test.js (19 tests) 9ms
+ ✓ tests/agent/pricing.agent.test.js (16 tests) 8ms
+ ✓ tests/agent/wallet.agent.test.js (15 tests) 6ms
+ ✓ tests/human/slots.human.test.js (8 tests) 6ms
+ ✓ tests/human/order-flow.human.test.js (12 tests) 7ms
+ ✓ tests/human/wallet.human.test.js (7 tests) 6ms
+ ✓ tests/agent/misc.agent.test.js (14 tests) 10ms
+ ✓ tests/human/identity.human.test.js (8 tests) 4ms
+ ✓ tests/human/settlement.human.test.js (5 tests) 5ms
+ ✓ tests/agent/suspension.agent.test.js (8 tests) 3ms
+ ✓ tests/human/suspension.human.test.js (5 tests) 3ms
+ ✓ tests/human/payment.human.test.js (9 tests) 3ms
+ ✓ tests/human/pricing.human.test.js (11 tests) 7ms
+ ✓ tests/human/order.human.test.js (3 tests) 3ms
+
+ Test Files  18 passed (18)
+      Tests  182 passed (182)
+   Start at  14:35:12
+   Duration  3.97s (transform 119ms, setup 0ms, collect 280ms, tests 174ms, environment 4ms, prepare 1.21s)
+
+ % Coverage report from v8
+---------------|---------|----------|---------|---------|-------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------|---------|----------|---------|---------|-------------------
+All files      |     100 |    99.58 |     100 |     100 |                   
+ identity.js   |     100 |      100 |     100 |     100 |                   
+ order.js      |     100 |    97.56 |     100 |     100 | 23                
+ payment.js    |     100 |      100 |     100 |     100 |                   
+ pricing.js    |     100 |      100 |     100 |     100 |                   
+ promo.js      |     100 |      100 |     100 |     100 |                   
+ settlement.js |     100 |      100 |     100 |     100 |                   
+ slots.js      |     100 |      100 |     100 |     100 |                   
+ suspension.js |     100 |      100 |     100 |     100 |                   
+ wallet.js     |     100 |      100 |     100 |     100 |                   
+---------------|---------|----------|---------|---------|-------------------

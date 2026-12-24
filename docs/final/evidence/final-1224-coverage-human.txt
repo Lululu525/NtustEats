@@ -1,0 +1,36 @@
+# main 052ba23 / 2026-12-24 14:35 +08 / npm run coverage:human
+
+ RUN  v3.2.7 /home/claude/ne
+      Coverage enabled with v8
+
+ ✓ tests/human/promo.human.test.js (3 tests) 16ms
+ ✓ tests/human/wallet.human.test.js (7 tests) 7ms
+ ✓ tests/human/order-flow.human.test.js (12 tests) 7ms
+ ✓ tests/human/identity.human.test.js (8 tests) 5ms
+ ✓ tests/human/slots.human.test.js (8 tests) 7ms
+ ✓ tests/human/settlement.human.test.js (5 tests) 5ms
+ ✓ tests/human/pricing.human.test.js (11 tests) 3ms
+ ✓ tests/human/suspension.human.test.js (5 tests) 4ms
+ ✓ tests/human/payment.human.test.js (9 tests) 4ms
+ ✓ tests/human/order.human.test.js (3 tests) 3ms
+
+ Test Files  10 passed (10)
+      Tests  71 passed (71)
+   Start at  14:35:07
+   Duration  2.34s (transform 97ms, setup 0ms, collect 161ms, tests 60ms, environment 2ms, prepare 712ms)
+
+ % Coverage report from v8
+---------------|---------|----------|---------|---------|-------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------|---------|----------|---------|---------|-------------------
+All files      |   99.03 |    96.55 |   97.22 |   99.03 |                   
+ identity.js   |     100 |      100 |     100 |     100 |                   
+ order.js      |     100 |       95 |     100 |     100 | 23,46             
+ payment.js    |     100 |      100 |     100 |     100 |                   
+ pricing.js    |     100 |    91.17 |     100 |     100 | 20-24,57          
+ promo.js      |     100 |    93.75 |     100 |     100 | 14                
+ settlement.js |     100 |      100 |     100 |     100 |                   
+ slots.js      |   94.44 |    95.23 |    87.5 |   94.44 | 11-12,18-19       
+ suspension.js |     100 |      100 |     100 |     100 |                   
+ wallet.js     |     100 |      100 |     100 |     100 |                   
+---------------|---------|----------|---------|---------|-------------------

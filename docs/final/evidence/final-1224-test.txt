@@ -1,0 +1,32 @@
+# main 052ba23 / 2026-12-24 14:35 +08 / npm test
+
+> ntust-eats@0.7.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /home/claude/ne
+
+ ✓ tests/agent/promo.agent.test.js (8 tests) 36ms
+ ✓ tests/human/promo.human.test.js (3 tests) 16ms
+ ✓ tests/agent/menu-e2e.agent.test.js (5 tests) 46ms
+ ✓ tests/agent/slots.agent.test.js (19 tests) 8ms
+ ✓ tests/human/order-flow.human.test.js (12 tests) 6ms
+ ✓ tests/agent/order.agent.test.js (26 tests) 9ms
+ ✓ tests/agent/wallet.agent.test.js (15 tests) 7ms
+ ✓ tests/human/pricing.human.test.js (11 tests) 4ms
+ ✓ tests/agent/misc.agent.test.js (14 tests) 7ms
+ ✓ tests/human/wallet.human.test.js (7 tests) 7ms
+ ✓ tests/human/identity.human.test.js (8 tests) 5ms
+ ✓ tests/agent/pricing.agent.test.js (16 tests) 6ms
+ ✓ tests/human/suspension.human.test.js (5 tests) 3ms
+ ✓ tests/human/slots.human.test.js (8 tests) 4ms
+ ✓ tests/human/settlement.human.test.js (5 tests) 4ms
+ ✓ tests/human/payment.human.test.js (9 tests) 3ms
+ ✓ tests/agent/suspension.agent.test.js (8 tests) 4ms
+ ✓ tests/human/order.human.test.js (3 tests) 2ms
+
+ Test Files  18 passed (18)
+      Tests  182 passed (182)
+   Start at  14:35:03
+   Duration  3.30s (transform 157ms, setup 0ms, collect 340ms, tests 179ms, environment 4ms, prepare 803ms)
+
