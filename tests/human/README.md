@@ -17,11 +17,18 @@ npm run mutation:human     # 只跑這個資料夾的突變分數 → reports/mu
 ```
 agent 測試的分數：`npm run coverage:agent`、`npm run mutation:agent`。
 
-## 建議分工（請組員自行決定）
-| 模組 | 對應需求 | 建議 |
-|---|---|---|
-| `slots.js` | FR-12、FR-13 | 【組員姓名】 |
-| `order.js` | FR-15、FR-16、FR-18～FR-20 | 【組員姓名】 |
-| `suspension.js` | FR-21 | 【組員姓名】 |
-| `wallet.js` | FR-24～FR-28、FR-30 | 【組員姓名】 |
-| `promo.js`、`pricing.js` | FR-07～FR-09 | 【組員姓名】 |
+## 分工與進度
+| 模組 | 對應需求 | 測試檔 | 負責人 | 測試數 |
+|---|---|---|---|---|
+| `slots.js` | FR-12、FR-13 | `slots.human.test.js` | 陳庭瑜 | 8 |
+| `order.js` | FR-15、FR-16、FR-18～FR-20 | `order-flow.human.test.js` | 陳庭瑜 | 12 |
+| `order.js` | FR-20 | `order.human.test.js` | 劉佩諭 | 3 |
+| `pricing.js` | FR-07、FR-08、FR-11 | `pricing.human.test.js` | 陳庭瑜 | 11 |
+| `promo.js` | FR-09 | `promo.human.test.js` | 陳庭瑜 | 3 |
+| `suspension.js` | FR-21 | `suspension.human.test.js` | 陳庭瑜 | 5 |
+| `wallet.js` | FR-24～FR-28、FR-30 | `wallet.human.test.js` | 陳庭瑜 | 7 |
+| `payment.js` | FR-14、FR-29、CR-06 | `payment.human.test.js` | 陳庭瑜 | 9 |
+| `identity.js` | CR-02 | `identity.human.test.js` | 陳庭瑜 | 8 |
+| `settlement.js` | CR-10 | `settlement.human.test.js` | 陳庭瑜 | 5 |
+
+合計 10 個檔案、71 個測試（陳庭瑜 68、劉佩諭 3），9 個核心模組皆有涵蓋。
