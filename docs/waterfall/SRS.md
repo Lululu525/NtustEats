@@ -281,7 +281,7 @@ NTUST Eats 為獨立系統，校內師生以學號／教職員編號及身分證
 | 審查者 1 | 夏予珊 |  |  |
 | 審查者 2 | 游廷楀 |  |  |
 | Scrum Master | 連儷芳 |  |  |
-| Product Owner | 陳庭瑜 |  |  |
+| Product Owner | 陳庭瑜 | 12/24 | √ |
 
 ---
 
