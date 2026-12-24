@@ -391,6 +391,7 @@ table.t input.p{width:64px;padding:5px 6px;border:1px solid var(--line);border-r
 
 <script>/*__QR__*/</script>
 <script>/*__JSQR__*/</script>
+<script>/*__CORE__*/</script>
 <script>
 const MENU = /*__MENU__*/;
 const LOGO='__LOGO_DATA__', EMBLEM_W='__EMBLEM_WHITE_DATA__';
@@ -533,17 +534,8 @@ function cartCount(){return S.cart.reduce((a,l)=>a+l.qty,0);}
 
 /* promotions (DAKA, before 10:00 by submit time) */
 function promosFor(sid,lines,at=now()){
-  const s=storeById(sid); if(!s.promotions) return [];
-  const m=minOf(at), out=[];
-  s.promotions.forEach(p=>{
-    const [h,mm]=p.before.split(':').map(Number); if(m>=h*60+mm) return;
-    let n=0;
-    lines.forEach(l=>{ if(l.kind!=='item') return; const it=item(l.id);
-      if(p.triggerMatch && p.triggerMatch.some(k=>it.name.includes(k))) n+=l.qty;
-      if(p.triggerPromoTag && it.promoTag===p.triggerPromoTag) n+=l.qty; });
-    if(n>0) out.push({promo:p,count:n});
-  });
-  return out;
+  // FR-09：交給 src/core/promo.js（每種優惠每筆訂單限贈一份）
+  return NECore.promosFor(storeById(sid).promotions,lines,item,at);
 }
 
 /* ================= notifications between tabs ================= */
@@ -880,7 +872,7 @@ function renderCheckout(){
   return `<div class="appbar"><button class="iconbtn" data-go="cart">←</button><h1>選擇取餐時段</h1></div>
   <div class="scroll">
     ${blockBanner()}
-    ${susp?`<div class="promo" style="background:var(--bad-bg);color:var(--bad)">⛔ 你的帳號因 30 天內 2 次未取餐，線上點餐暫停至 ${new Date(susp).toLocaleDateString()}（FR-21）</div>`:''}
+    ${susp?`<div class="promo" style="background:var(--bad-bg);color:var(--bad)">⛔ ${susp==='PERMANENT'?'你的帳號累積 6 次未取餐，已永久停用線上點餐':`你的帳號因 30 天內 2 次未取餐，線上點餐暫停至 ${new Date(susp).toLocaleDateString()}`}（FR-21）</div>`:''}
     ${html}
     <div class="cgroup"><div class="field"><label>備註（選填）</label><input id="note" placeholder="例：不要香菜、少辣" maxlength="40" value="${esc(S.note||'')}"></div></div>
     ${payBlock(total)}
@@ -967,7 +959,7 @@ function renderOrders(){
       ${o.status==='PICKED_UP'&&o.scannedAt?`<div class="promo" style="background:var(--ok-bg);color:var(--ok);margin-top:10px">✅ <div>店家已於 ${esc(o.scannedAt)} ${o.pickupMethod==='NO'?'核對訂單號碼':'掃描 QR Code'}，取餐完成</div></div>`:''}
     </div>`;}).join('')}</div>`;
 }
-function userSusp(){const u=(DB.users||{})[S.user.id]||{}; return u.suspendedUntil&&new Date(u.suspendedUntil)>now()?u.suspendedUntil:null;}
+function userSusp(){const u=(DB.users||{})[S.user.id]||{}; if(u.permanent) return 'PERMANENT'; return u.suspendedUntil&&new Date(u.suspendedUntil)>now()?u.suspendedUntil:null;}
 function renderMe(){
   const u=S.user; const su=userSusp(); const ns=DB.orders.filter(o=>o.user===u.id&&o.status==='NO_SHOW').length;
   return `<div class="appbar"><h1>${T('我','Me')}</h1></div><div class="scroll">
@@ -1193,15 +1185,19 @@ function setStatus(id,to,extra={}){
   save(); render();
 }
 function applyNoShow(uid){
-  const u=DB.users[uid]||{}; const n=DB.orders.filter(o=>o.user===uid&&o.status==='NO_SHOW').length;
-  if(n>=2){const d=now(); d.setDate(d.getDate()+14); u.suspendedUntil=d.toISOString(); DB.users[uid]=u; if(S.user&&S.user.id===uid) S.user.suspendedUntil=u.suspendedUntil;}
+  // FR-21：交給 src/core/suspension.js（連續 30 天內 2 次停 14 天、已觸發不重複計、累積 6 次永久停用）
+  const u=DB.users[uid]||{};
+  const dates=DB.orders.filter(o=>o.user===uid&&o.status==='NO_SHOW').map(o=>new Date(`${o.day}T${hm(o.slot)}:00`));
+  const r=NECore.evaluateSuspension(dates,now());
+  if(r.suspendedUntil) u.suspendedUntil=r.suspendedUntil.toISOString(); else delete u.suspendedUntil;
+  u.permanent=r.permanent; DB.users[uid]=u;
+  if(S.user&&S.user.id===uid){S.user.suspendedUntil=u.suspendedUntil; S.user.permanent=u.permanent;}
 }
 function correctNoShow(id){
   DB=load()||DB; const o=DB.orders.find(x=>x.id===id); if(!o||o.status!=='NO_SHOW') return;
   o.status='READY'; o.corrected=true; (o.history=o.history||[]).push({s:'NO_SHOW_CORRECTED',at:hm(minOf(now()))});
-  // 重新計算停權：撤銷因這筆放鳥造成的停權
-  const u=DB.users[o.user]; const n=DB.orders.filter(x=>x.user===o.user&&x.status==='NO_SHOW').length;
-  if(u&&n<2&&u.suspendedUntil){delete u.suspendedUntil;}
+  // 重新計算停權：撤銷這筆放鳥後依 FR-21 重算
+  applyNoShow(o.user);
   save(); render();
 }
 /* ---------- QR 掃描取餐（CR-11）：店家掃描學生訂單 QR Code 才算取餐完成 ---------- */
@@ -1238,19 +1234,24 @@ async function startScan(){
   tick();
 }
 function stopScan(){clearTimeout(scanTimer); if(scanStream){scanStream.getTracks().forEach(t=>t.stop()); scanStream=null;}}
+// FR-18／CR-11：掃 QR 與輸入號碼共用 src/core/order.js 的 verifyPickup()
+function verifyAndPickup(input,method){
+  DB=load()||DB;
+  const todays=DB.orders.filter(x=>x.day===today()).map(x=>({...x,payment:x.payment?{...x.payment,status:x.payment.status||'PAID'}:x.payment}));
+  const v=NECore.verifyPickup(todays,S.vendorStore,input), o=v.order;
+  if(v.ok){ setStatus(o.id,'PICKED_UP',{scannedAt:hm(minOf(now())),pickupMethod:method}); return {ok:true,o,msg:`<b>${o.no}</b> ${method==='QR'?'掃描':'核對'}成功，取餐完成（${o.lines.map(l=>esc(l.name)+'×'+l.qty).join('、')}）`}; }
+  const msg={INVALID_CODE:method==='QR'?'這不是台科學餐的訂單 QR Code':'號碼格式不對，請輸入 4 碼號碼（如 T101）',
+    NOT_FOUND:method==='QR'?'查無此訂單':'找不到這個號碼（或不是本店訂單）',
+    OTHER_STORE:o?`訂單 ${o.no} 不是本店的訂單（${esc(storeById(o.store).name)}）`:'',
+    ALREADY_PICKED_UP:o?`訂單 ${o.no} 已經取過餐了`:'',
+    NOT_READY:o?`訂單 ${o.no} 目前是「${ST_LABEL[o.status]}」，還不能取餐`:'',
+    NOT_PAID:o?`訂單 ${o.no} 付款尚未確認，還不能取餐`:''}[v.reason];
+  return {ok:false,o,msg};
+}
 function onScan(text){
-  stopScan(); DB=load()||DB;
-  const m=/^NTUSTEATS:(.+)$/.exec(text||''); let r;
-  if(!m) r={ok:false,msg:'這不是台科學餐的訂單 QR Code'};
-  else{
-    const o=DB.orders.find(x=>x.token===m[1]);
-    if(!o) r={ok:false,msg:'查無此訂單'};
-    else if(o.store!==S.vendorStore) r={ok:false,msg:`訂單 ${o.no} 不是本店的訂單（${esc(storeById(o.store).name)}）`};
-    else if(o.status==='READY'){ const at=hm(minOf(now())); setStatus(o.id,'PICKED_UP',{scannedAt:at,pickupMethod:'QR'}); r={ok:true,msg:`<b>${o.no}</b> 掃描成功，取餐完成（${o.lines.map(l=>esc(l.name)+'×'+l.qty).join('、')}）`}; }
-    else if(o.status==='PICKED_UP') r={ok:false,msg:`訂單 ${o.no} 已經取過餐了`};
-    else r={ok:false,msg:`訂單 ${o.no} 目前是「${ST_LABEL[o.status]}」，還不能取餐`};
-  }
-  S.sheet={type:'scan',result:r}; render();
+  stopScan();
+  const r=verifyAndPickup(text||'','QR');
+  S.sheet={type:'scan',result:{ok:r.ok,msg:r.msg}}; render();
 }
 function handOver(id){DB=load()||DB; const o=DB.orders.find(x=>x.id===id); if(!o) return; o.handedOver=true; (o.history=o.history||[]).push({s:'HANDED_OVER',at:hm(minOf(now()))}); save(); render();}
 function noShowCheck(){
@@ -1328,7 +1329,7 @@ document.addEventListener('click',e=>{
     case 'addBowl': S.cart.push({key:rid().slice(0,8),store:'mala',kind:'bowl',qty:sh.qty,broth:sh.broth,pick4:sh.usePick4?[...sh.pick4]:[],extras:{...sh.extras}}); S.sheet=null; render(); toast('已加入組合麻辣燙','ok'); break;
     case 'submit': startPayment(); break;
     case 'lpConfirm': submitOrders(); break;
-    case 'find':{const no=($('#findNo').value||'').trim().toUpperCase(); const o=DB.orders.find(x=>x.no===no&&x.store===S.vendorStore&&x.day===today()); if(!o) toast('找不到這個號碼（或不是本店訂單）','bad'); else if(o.status==='READY'){setStatus(o.id,'PICKED_UP',{scannedAt:hm(minOf(now())),pickupMethod:'NO'}); toast(`${o.no} 核對成功，取餐完成`,'ok',3500);} else if(o.status==='PICKED_UP') toast(`${o.no} 已經取過餐了`); else toast(`${o.no} 目前狀態：${ST_LABEL[o.status]}，還不能取餐`); break;}
+    case 'find':{const r=verifyAndPickup(($('#findNo').value||'').trim(),'NO'); toast(r.ok?r.msg.replace(/<[^>]+>/g,''):r.msg,r.ok?'ok':(r.o?'':'bad'),r.ok?3500:undefined); break;}
     case 'noshowcheck': noShowCheck(); break;
     case 'saveCfg':{const p=parseInt($('#cfgPrep').value,10), c=parseInt($('#cfgCap').value,10); if(!(p>=0&&p<=60&&c>=1&&c<=99)){toast('數值不合理','bad');return;} DB.storeCfg[S.vendorStore]={prepMin:p,slotCap:c}; save(); render(); toast('已儲存','ok'); break;}
     case 'csv': exportCsv(); break;
