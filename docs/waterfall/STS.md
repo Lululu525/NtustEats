@@ -7,7 +7,7 @@
 | 受測項目 | `src/core/` 核心商業邏輯；另規劃原型介面、整合與正式環境驗收 |
 | 測試框架 | Vitest 3（單元測試）、@vitest/coverage-v8（覆蓋率）、StrykerJS 9（突變測試） |
 | 執行方式 | `npm ci && npm test`；GitHub Actions `.github/workflows/test.yml` 在每個 PR 自動執行 |
-| 狀態 | 待審查（簽核見第 8 節） |
+| 狀態 | 已審查 |
 
 ## 1. 目的與範圍
 
@@ -337,8 +337,8 @@ refactor/human-magic-literal 分支 106 項測試全部通過；該分支前後 
 
 | 角色 | 姓名 | 日期 | 簽核 |
 |---|---|---|---|
-| 測試負責人 | 【】 |  |  |
-| 審查者 1 | 夏予珊 |  |  |
-| 審查者 2 | 游廷楀 |  |  |
-| Scrum Master | 連儷芳 |  |  |
-| Product Owner | 陳庭瑜 |  |  |
+| 測試負責人 | 劉佩諭 | 12/24 | 通過 |
+| 審查者 1 | 夏予珊 | 12/24 | 通過 |
+| 審查者 2 | 游廷楀 | 12/24 | 通過 |
+| Scrum Master | 連儷芳 | 12/23 | 通過 |
+| Product Owner | 陳庭瑜 | 12/23 | 通過 |
